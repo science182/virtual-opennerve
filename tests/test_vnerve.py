@@ -69,8 +69,17 @@ def test_packet_numbers_recover_exact_loss(tmp_path, loss):
 def test_refused_stim_is_not_logged(tmp_path, dev):
     dev.fail_stim = True
     record(dev, tmp_path / "r.csv", 3, stim=(1, 2))
-    text = (tmp_path / "r.csv").read_text()
-    assert "STIM_ON" not in text
+    assert "STIM_ON" not in (tmp_path / "r.csv").read_text()
+
+
+def test_second_recording_starts_with_leftover_samples(tmp_path, dev):
+    record(dev, tmp_path / "a.csv", 1)
+    record(dev, tmp_path / "b.csv", 1)
+    a, b = ([l for l in (tmp_path / f).read_text().splitlines() if l[:1].isdigit()] for f in ("a.csv", "b.csv"))
+    assert b[0].endswith(",packet,0")
+    assert b[1].split(",")[1:] == a[-2].split(",")[1:]
+    assert check(tmp_path / "b.csv") | {"timestamp_estimate_pct": 0} == {
+        "received": 64, "lost": 0, "loss_pct": 0, "timestamp_estimate_pct": 0, "starts_with_stale_packet": True}
 
 
 def test_stim_response_is_in_the_data(tmp_path):
@@ -79,6 +88,6 @@ def test_stim_response_is_in_the_data(tmp_path):
     for d, stim in ((quiet, None), (active, (0, 10))):
         record(d, tmp_path / "r.csv", 5, stim=stim)
         rows = [l.split(",") for l in (tmp_path / "r.csv").read_text().split("-" * 52 + "\n")[1].splitlines()]
-        x = np.concatenate([np.array(r[1:], float) for r in rows if r[1] not in ("packet", "event")][0::2])
+        x = np.concatenate([np.array(r[1:], float) for r in rows if r[1] not in ("packet", "event")][2::2])
         amp.append(np.ptp(x))
     assert amp[1] > amp[0] + 300

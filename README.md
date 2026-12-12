@@ -6,21 +6,32 @@ A simulated OpenNerve IPG, so people without a board can develop and test agains
 
 ```bash
 pip install numpy pytest
+python -m vnerve serve                        # puts a virtual device on a serial port
 python -m vnerve record demo.csv --seconds 30 --stim 10 20 --loss 0.08 --jitter-ms 12
-python -m vnerve check demo.csv
+python -m vnerve check demo.csv               # reports lost packets
 python -m pytest
 ```
 
-## What it does
+On Windows, `serve` needs `pip install pyserial`, a virtual COM port pair, and `--port COM5`. That setup has not been tried yet.
 
-- Speaks the IPG's packet format: CRC, status codes, login-first rule, sensor streaming, stim on/off, battery, impedance and clock
-- Numbers sensor packets the way the firmware does (first packet is 1, then up to 99, then 0)
-- Drops packets on purpose and delays timestamps, so analysis code can be checked against a known answer
-- Writes recordings in the CSV format proposed in OpenNerve-Windows-App PR #31
+## How we know it matches
 
-## What it does not do yet
+`firmware_check/` compiles four unmodified files of the Gen2 firmware (commands, settings, login and connected mode) on an ordinary computer, with fake hardware underneath. The tests send the same commands to that code and to the simulator and expect identical bytes back: 20,000 random commands, plus every step of every numeric setting.
 
-- Connect to ONrecorder. It runs inside Python only; a serial or BLE link is the next step.
-- Check the login signature. It only checks the message length.
-- Model the analog front end, the radio, power, therapy schedules, the accelerometer, logs, or firmware updates
-- Match a real board in testing. The rules were read from the Gen2 firmware source, not measured.
+Those tests need a C compiler and a copy of `OpenNerve-Implantable-Pulse-Generator` next to this folder, or its path in `OPENNERVE_FW`. Without it they are skipped.
+
+This covers the command logic only. Timing, radio, analog circuits and stimulation output have not been compared with a real board.
+
+## What is simulated
+
+- Login, settings, clock, stim on/off, schedules, battery, impedance, sensor streaming and packet numbering
+- Firmware quirks, on purpose: a few settings read back one step low, and the first packet of a recording holds leftover samples
+- Lost packets and late timestamps, so analysis code can be checked against a known answer
+
+## What is not
+
+- Login signatures (only the length is checked), the accelerometer, firmware updates and start-state changes
+- Log entries (the log is always empty), BLE, power and sleep, and automatic stim schedules
+- Real biology: the "response" in the signal is a made-up shape
+
+Sensor data streams over the serial port here. On the current firmware it goes out over BLE only, and streaming over USB is still on the roadmap in `USB_COMMUNICATION.md`.

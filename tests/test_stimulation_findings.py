@@ -1,0 +1,37 @@
+"""Pins down what the firmware does today. If the firmware is fixed, these are expected to fail."""
+import pathlib
+import sys
+
+import pytest
+
+sys.path.insert(0, str(pathlib.Path(__file__).parent.parent / "firmware_check"))
+import firmware                                                                     # noqa: E402
+import study                                                                        # noqa: E402
+
+pytestmark = pytest.mark.skipif(not firmware.FW.exists(), reason="firmware source not found")
+BUS_A, BUS_B = {"CH1", "CH2", "ENCL"}, {"CH3", "CH4"}
+
+
+def same_bus(a, c):
+    return {a, c} <= BUS_A or {a, c} <= BUS_B
+
+
+def test_second_phase_exists_only_within_one_bus():
+    for a, c, kind in study.electrode_pairs():
+        assert kind == ("no current path" if a == c else "two phases" if same_bus(a, c) else "one phase"), (a, c)
+
+
+def test_impedance_reads_half_across_buses_and_blocks_therapy():
+    for a, c, ohm, starts in study.impedance():
+        assert ohm == pytest.approx(1000 if same_bus(a, c) else 500, rel=0.01)
+        assert starts == same_bus(a, c)
+
+
+def test_overlapping_ramps_drop_suddenly():
+    falls = {(u, d): v for u, d, v in study.ramps()}
+    assert falls[10, 5] == 1.0                                  # ramp-down skipped completely
+    assert all(v < 0.2 for (u, d), v in falls.items() if u + d <= 10)
+
+
+def test_log_timestamp_writes_past_its_buffer():
+    assert "stack-buffer-overflow" in study.log_overflow()

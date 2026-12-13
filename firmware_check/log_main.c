@@ -1,0 +1,12 @@
+/* Writes one log entry with the firmware's own log code, to run under AddressSanitizer. */
+#include "app_config.h"
+#include <stdio.h>
+RTC_HandleTypeDef hrtc;
+HAL_StatusTypeDef HAL_RTC_GetTime(RTC_HandleTypeDef *h, RTC_TimeTypeDef *t, uint32_t f) { (void)h; (void)f; memset(t, 0, sizeof *t); return HAL_OK; }
+HAL_StatusTypeDef HAL_RTC_GetDate(RTC_HandleTypeDef *h, RTC_DateTypeDef *d, uint32_t f) { (void)h; (void)f; memset(d, 1, sizeof *d); return HAL_OK; }
+void bsp_fram_write(uint32_t a, const uint8_t *d, uint16_t n, bool w) { (void)a; (void)n; (void)w; printf("entry: %.41s\n", (const char *)d); }
+void bsp_fram_read(uint32_t a, uint8_t *d, uint16_t n) { (void)a; memset(d, 0, n); }
+void bsp_fram_erase(uint32_t a, uint32_t n) { (void)a; (void)n; }
+void bsp_wdg_refresh(void) {}
+void Error_Handler(void) { __builtin_trap(); }
+int main(void) { app_func_logs_event_write(EVENT_STIM_START, NULL); return 0; }

@@ -15,8 +15,13 @@ static uint16_t state;
 void HAL_GPIO_WritePin(GPIO_TypeDef *p, uint16_t pin, GPIO_PinState s) { pins[p - fake_ports][__builtin_ctz(pin)] = s; }
 #define PIN(name) pins[name##_GPIO_Port - fake_ports][__builtin_ctz(name##_Pin)]
 
+/* Every supply and enable the output stage needs before it can source current. */
+static bool output_on(void) {
+	return PIN(STIM_EN) && !PIN(MUX_ENn) && PIN(VDDS_EN) && PIN(HVSW_EN) && PIN(HV_EN) && PIN(VPPSW_EN);
+}
+
 static int electrode(bool mux_low, bool bus_is_stim1, bool snk) {
-	if (mux_low) return (bus_is_stim1 ? PIN(SRC1) : PIN(SRC2)) ? (bus_is_stim1 ? 1 : 2) : 0;
+	if (mux_low) return !output_on() ? 0 : (bus_is_stim1 ? PIN(SRC1) : PIN(SRC2)) ? (bus_is_stim1 ? 1 : 2) : 0;
 	return snk ? -1 : 0;
 }
 static void snapshot(double t, double *row) {
@@ -57,7 +62,7 @@ int st_run(int halves, double *rows) {
 	return halves;
 }
 
-/* ---- impedance test: an ideal resistor between the two electrodes, and a perfect amplifier ---- */
+/* ---- impedance test: an ideal resistor between the two electrodes, and an ideal amplifier ---- */
 extern PulseWave_t pulseWave1;
 static double load_ohm;
 static bool short_logged;
@@ -73,21 +78,52 @@ static void advance(uint32_t us) {          /* let the pulse timer run, firing i
 }
 void HAL_Delay(uint32_t ms) { advance(ms * 1000); }
 
+/* Output current (mA) for the DAC voltage now set, from the current-mirror equation in the firmware's own comments. */
+static double output_mA(void) {
+	double iref = (dac_reg[DAC8050x_REG_DAC1][0] * 256 + dac_reg[DAC8050x_REG_DAC1][1]) / 1000.0 / BSP_STIM_RREF;
+	double lo = 1e-12, hi = 0.05;
+	for (int i = 0; i < 60 && iref > 0; i++) {
+		double io = (lo + hi) / 2;
+		if (io * BSP_MIRROR_ROUT + BSP_VT * log(io / iref) < iref * BSP_MIRROR_RREF) lo = io; else hi = io;
+	}
+	return iref > 0 ? lo * 1000 : 0;
+}
+
+/* Voltage between the amplifier's two inputs, following schematic pages 9, 11 and 15 (version 2.1).
+ * + input: bus STIMA or STIMB. - input: one SINK_CHn node, which is at ground while SNKn is on.
+ * If the driven bus has no path to ground, an ideal current source rises to its supply: open_mv. */
+static double open_mv = 4200;                /* IMP_MEAS_HV_SUPPLY_MV in app_mode_impedance_test.c */
+void st_open_mv(double mv) { open_mv = mv; }
+
+static double amplifier_mv(double mA) {
+	double r[7];
+	bool path_src = false, path_snk = false;
+	bool sunk[5] = {PIN(SNK1), PIN(SNK2), PIN(SNK3), PIN(SNK4), PIN(SNK5)};
+	int n = PIN(IMP_IN_N_SEL0) + 2 * PIN(IMP_IN_N_SEL1) + 4 * PIN(IMP_IN_N_SEL2);
+	bool bus_on_stim1 = PIN(IMP_IN_P_SEL) ? !PIN(STIMB_SELn) : PIN(STIMA_SELn);
+	bool pulse = htim3.CNT < htim3.CCR[0];   /* the timer's PWM pin (PH1_EN) gates the current */
+	snapshot(0, r);
+	for (int e = 1; e <= 5; e++) { path_src |= r[e] == 1; path_snk |= r[e] < 0; }
+	if (!PIN(IMP_EN) || !output_on() || !PIN(SRC1) || !pulse || !bus_on_stim1 || n > 4 || !sunk[n]) return 0;
+	return path_src && path_snk ? fmin(mA * load_ohm, 4200) : open_mv;
+}
+
 void bsp_adc_single_sampling(uint8_t id, uint32_t ch, uint16_t v[], uint16_t n, uint16_t fs) {
 	(void)id;
-	_Float64 mA = 0;
-	app_func_para_data_get((const uint8_t *)SPID_MAX_SAFE_AMPLITUDE, (uint8_t *)&mA, sizeof mA);
+	double mA = output_mA();
 	for (int i = 0; i < n; i++) {
-		double r[7];
-		bool src = false, snk = false;
-		snapshot(0, r);
-		for (int e = 1; e <= 5; e++) { src |= r[e] > 0; snk |= r[e] < 0; }
-		/* the timer's PWM pin also gates the current source, so current flows only during the pulse */
-		double load_mv = (src && snk && htim3.CNT < htim3.CCR[0]) ? mA * load_ohm : 0;
-		v[i] = (uint16_t)(1500 + (ch == IMPIN_CH_P ? 1 : -1) * load_mv / BSP_IMP_FACTOR / 2 + 0.5);
+		double out = 1500 + (ch == IMPIN_CH_P ? 1 : -1) * amplifier_mv(mA) / BSP_IMP_FACTOR / 2;
+		v[i] = (uint16_t)(fmax(0, fmin(3300, out)) + 0.5);           /* the amplifier runs from 3.3 V */
 		advance(1000000 / fs);
 	}
 }
+
+/* Timer settings: period, pulse end, and the moment the electrodes are set up for the next pulse. */
+void st_timer(double *t) { t[0] = htim3.ARR + 1.0; t[1] = htim3.CCR[0]; t[2] = htim3.CCR[1]; }
+
+/* Stops therapy and reports the electrodes. Returns true if the pulse timer is still running. */
+bool st_stop(double *row) { app_mode_therapy_stop(); snapshot(0, row); return pulseWave1.is_running; }
+double st_get(const char *id) { _Float64 v = NAN; app_func_para_data_get((const uint8_t *)id, (uint8_t *)&v, sizeof v); return v; }
 
 double st_impedance(double ohm) {
 	load_ohm = ohm;

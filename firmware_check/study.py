@@ -46,13 +46,14 @@ def ramps(on=10, hz=5):
     return out
 
 
-def impedance(ohm=1000, therapy_ohm=800):
-    """Reported impedance for an ideal resistor, and whether therapy still starts after the scheduled test."""
+def impedance():
+    """Reported impedance of a 1000 ohm resistor if the unloaded source rises to its supply, or stays at zero,
+    and whether therapy still starts after the scheduled test finds a dead short."""
     out = []
     for anode, cathode in itertools.permutations(range(1, 6), 2):
         make = lambda: Stimulator(SP09=cathode, SP10=anode)
-        out.append((NAMES[anode - 1], NAMES[cathode - 1], round(make().impedance(ohm)),
-                    make().therapy_starts_after_impedance_test(therapy_ohm)))
+        out.append((NAMES[anode - 1], NAMES[cathode - 1], round(make().impedance(1000)), round(make().impedance(1000, open_mv=0)),
+                    make().therapy_starts_after_impedance_test(0)))
     return out
 
 
@@ -75,13 +76,13 @@ if __name__ == "__main__":
     print("  all of the large falls have up+down > train-on:", all(u + d > 10 for u, d, _ in bad))
     print("  examples (up, down, biggest fall):", [(u, d, round(v, 2)) for u, d, v in sorted(bad, key=lambda x: -x[2])[:5]])
     imp = impedance()
-    print("\nimpedance reported for an ideal 1000 ohm resistor; does therapy start after a scheduled test at 800 ohm?")
-    for value in sorted({(z, ok) for _, _, z, ok in imp}):
-        print(f"  {value[0]:5} ohm, starts: {value[1]!s:5}", ", ".join(f"{a}+/{c}-" for a, c, z, ok in imp if (z, ok) == value))
+    print("\nideal 1000 ohm resistor reads (source rises to supply / stays at zero); therapy starts after a dead short?")
+    for value in sorted({x[2:] for x in imp}):
+        print(f"  {value[0]} / {value[1]} ohm, starts after short: {value[2]}:", ", ".join(f"{x[0]}+/{x[1]}-" for x in imp if x[2:] == value))
     print("\nlog entry under AddressSanitizer:")
     print("\n".join(l for l in log_overflow().splitlines() if "ERROR" in l or "WRITE" in l or "app_func_logs.c" in l or "<==" in l)[:900])
     res = HERE.parent / "results"
     res.mkdir(exist_ok=True)
-    for name, head, rows in (("electrode_pairs", ("anode", "cathode", "result"), pairs), ("impedance", ("anode", "cathode", "reported_ohm_for_1000", "therapy_starts_after_test_at_800"), imp), ("ramps", ("up_s", "down_s", "largest_step_fall"), ramp)):
+    for name, head, rows in (("electrode_pairs", ("anode", "cathode", "result"), pairs), ("impedance", ("anode", "cathode", "reads_if_source_rises", "reads_if_source_stays_at_zero", "therapy_starts_after_short"), imp), ("ramps", ("up_s", "down_s", "largest_step_fall"), ramp)):
         with open(res / f"{name}.csv", "w", newline="") as f:
             csv.writer(f).writerows([head, *rows])

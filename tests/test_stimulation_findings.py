@@ -21,10 +21,12 @@ def test_second_phase_exists_only_within_one_bus():
         assert kind == ("no current path" if a == c else "two phases" if same_bus(a, c) else "one phase"), (a, c)
 
 
-def test_impedance_reads_half_across_buses_and_blocks_therapy():
-    for a, c, ohm, starts in study.impedance():
-        assert ohm == pytest.approx(1000 if same_bus(a, c) else 500, rel=0.01)
-        assert starts == same_bus(a, c)
+def test_impedance_is_wrong_across_buses():
+    for a, c, rises, zero, starts_after_short in study.impedance():
+        if same_bus(a, c):
+            assert rises == zero == pytest.approx(1000, rel=0.01) and not starts_after_short
+        else:
+            assert rises > 2500 and zero == pytest.approx(500, rel=0.01) and starts_after_short
 
 
 def test_overlapping_ramps_drop_suddenly():

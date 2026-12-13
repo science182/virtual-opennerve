@@ -113,7 +113,8 @@ static inline DAC8050x_format_t DAC8050x_format_get(uint8_t reg, uint16_t d) {
 #define DAC8050x_FIE_GAIN_REF_DIV_2 256U
 #define DAC8050x_FIE_GAIN_BUFF1_GAIN_2 1U
 #define DAC8050x_FIE_GAIN_BUFF2_GAIN_2 2U
-#define LT1615_R2_calculate(r1, v) (0.0)
+double fake_supply_request(double volts);
+#define LT1615_R2_calculate(r1, v) fake_supply_request(v)
 #define ISL23315T_RHW_to_WR_data(r) ((uint8_t)0)
 #define ISL23315T_MEM_ADDR_WR 0U
 #define ADC_CHANNEL_1 1U

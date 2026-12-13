@@ -1,5 +1,6 @@
 /* Fake hardware for the IPG's own command code, plus four functions Python calls (fw_*). */
 #include "app_config.h"
+#include "reset.c"
 
 GPIO_TypeDef fake_ports[8];
 static CRC_TypeDef crc_regs = {0xFFFF};

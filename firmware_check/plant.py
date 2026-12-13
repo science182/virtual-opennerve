@@ -45,6 +45,9 @@ OPERATORS = {
 }
 
 
+OTHER_MODE = re.compile(r"src2|SRC2|STIM2|stim2|sine_|SINE|VNSB|vnsb|pulseWave2")     # nerve-block mode
+
+
 def functions(text, names):
     """Line numbers inside the named functions."""
     lines, inside = text.split("\n"), []
@@ -61,10 +64,17 @@ def mistakes(root):
     out = []
     for file, names in SCOPE.items():
         lines, inside = functions((root / FW_DIR / file).read_text(), names)
-        in_vns = False
+        skipping = None                                                # code these checks never run, or that is not compiled
         for i in inside:
             code = re.split(r"/\*|//", lines[i])[0].rstrip()
-            if not code.strip() or code.strip().startswith(("case", "default", "#")):
+            if skipping:
+                skipping = None if code.rstrip() == skipping else skipping
+                continue
+            if code.startswith("#ifdef"):
+                skipping = "#endif"
+            elif code.strip() == "if (vnsb_en) {":
+                skipping = code[:len(code) - len(code.lstrip())] + "}"
+            if skipping or not code.strip() or code.strip().startswith(("case", "default", "#")) or OTHER_MODE.search(code):
                 continue
             for kind, rules in OPERATORS.items():
                 for pattern, new in rules:
@@ -92,7 +102,7 @@ def tools(root, file):
     return ok, sorted(said)
 
 
-def try_one(m, clean, quiet):
+def try_one(m, clean, quiet, same):
     with tempfile.TemporaryDirectory(prefix="plant-") as d:
         root = pathlib.Path(d)
         shutil.copytree(clean, root, dirs_exist_ok=True)
@@ -107,12 +117,16 @@ def try_one(m, clean, quiet):
         proc = subprocess.Popen([sys.executable, str(HERE / "rules.py")], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, env=env)
         try:
             text, _ = proc.communicate(timeout=240)
-            how = "" if proc.returncode in (0, 1) and len(text.splitlines()) == 9 else "crash"
+            how = "" if proc.returncode in (0, 1) and len(text.splitlines()) == 12 else "crash"
         except subprocess.TimeoutExpired:
             proc.kill()
             text, how = proc.communicate()[0], "hang"
         noticed = [k for x in text.splitlines() for k, v in json.loads(x).items() if v] + ([how] if how else [])
-        return {**m, "result": "caught" if noticed else "missed", "noticed_by": " ".join(noticed), "tools": "caught" if said != quiet[m["file"]] else "missed"}
+        changed = "yes"
+        if not noticed:
+            r = subprocess.run([sys.executable, str(HERE / "rules.py"), "fingerprint"], capture_output=True, text=True, env=env, timeout=240)
+            changed = "no" if r.stdout == same else "yes"
+        return {**m, "result": "caught" if noticed else "missed", "noticed_by": " ".join(noticed), "changes_behaviour": changed, "tools": "caught" if said != quiet[m["file"]] else "missed"}
 
 
 if __name__ == "__main__":
@@ -125,14 +139,19 @@ if __name__ == "__main__":
             todo = todo[::int(sys.argv[2])]
         print(f"{len(every)} mistakes, {len(todo)} in this run", flush=True)
         quiet = {f: tools(clean, f)[1] for f in SCOPE}
+        same = {subprocess.run([sys.executable, str(HERE / "rules.py"), "fingerprint"], capture_output=True, text=True,
+                               env={**os.environ, "OPENNERVE_FW": str(clean)}).stdout for _ in range(3)}
+        assert len(same) == 1, "fingerprint is not repeatable"
+        same = same.pop()
         with concurrent.futures.ThreadPoolExecutor(10) as pool:
-            done = list(pool.map(lambda m: try_one(m, clean, quiet), todo))
+            done = list(pool.map(lambda m: try_one(m, clean, quiet, same), todo))
     out = HERE.parent / "results" / f"planted_{half}.csv"
     out.parent.mkdir(exist_ok=True)
     with open(out, "w", newline="") as f:
-        w = csv.DictWriter(f, ["id", "file", "line", "kind", "old", "new", "result", "noticed_by", "tools"], extrasaction="ignore", restval="")
+        w = csv.DictWriter(f, ["id", "file", "line", "kind", "old", "new", "result", "noticed_by", "changes_behaviour", "tools"], extrasaction="ignore", restval="")
         w.writeheader()
         w.writerows(done)
     ran = [m for m in done if m["result"] != "does not compile"]
+    real = [m for m in ran if m["changes_behaviour"] == "yes"]
     for who in ("result", "tools"):
-        print(who, sum(m[who] == "caught" for m in ran), "of", len(ran))
+        print(who, "caught", sum(m[who] == "caught" for m in ran), "of", len(ran), "planted;", sum(m[who] == "caught" for m in real), "of", len(real), "that change behaviour")

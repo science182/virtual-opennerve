@@ -21,13 +21,13 @@ def broken(root):
 
 
 def test_original():
-    assert broken(firmware.REPO) == {"polarity", "ramp", "impedance", "settings", "recording", "memory"}
+    assert broken(firmware.REPO) == {"polarity", "ramp", "impedance", "switching", "handover", "settings", "recording", "memory"}
 
 
 def test_fixed(tmp_path):
     assert broken(fixes.make_copy(tmp_path)) == set()
 
 
-@pytest.mark.parametrize("n, rule", [(1, "settings"), (2, "recording"), (3, "memory"), (4, "polarity"), (5, "impedance"), (6, "ramp"), (7, "memory")])
+@pytest.mark.parametrize("n, rule", [(1, "settings"), (2, "recording"), (3, "memory"), (4, "polarity handover"), (5, "impedance switching handover"), (6, "ramp"), (7, "memory")])
 def test_each_fix_is_needed(tmp_path, n, rule):
-    assert broken(fixes.make_copy(tmp_path, [k for k in fixes.FIXES if k != n])) == {rule}
+    assert broken(fixes.make_copy(tmp_path, [k for k in fixes.FIXES if k != n])) == set(rule.split())

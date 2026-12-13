@@ -11,11 +11,12 @@ import struct
 import subprocess
 import sys
 import tempfile
+import zlib
 
 import numpy as np
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent.parent))
-from firmware import FW, HERE, SOURCES, Firmware, Stimulator                        # noqa: E402
+from firmware import FW, HERE, SOURCES, STIM_SOURCES, Firmware, Stimulator                        # noqa: E402
 from vnerve import protocol as p                                                    # noqa: E402
 from vnerve.device import AUTH_LEN                                                  # noqa: E402
 from vnerve.parameters import VALUES                                                # noqa: E402
@@ -63,6 +64,8 @@ def timing():
         half = 5e5 / hz
         want = min(width, half)                                       # a pulse can't outlast its half of the cycle
         period, end, setup = s.timer()
+        if s.get("SP03") > want + 1:
+            yield f"{hz} Hz: stores {s.get('SP03')} us but uses {want}"
         if abs(period - half) > 1 or abs(end - want) > 1:
             yield f"{hz} Hz {width} us: period {period}, pulse {end}"
         if not end <= setup <= period:
@@ -120,18 +123,71 @@ def impedance():
                 yield f"{a}/{c}: {ohm} ohm reads {got:.0f}"
         if not Stimulator(SP10=a, SP09=c).therapy_starts_after_impedance_test(800):
             yield f"{a}/{c}: therapy blocked by a healthy 800 ohm load"
-    if Stimulator().therapy_starts_after_impedance_test(100):
-        yield "therapy starts after a short circuit"
+        if Stimulator(SP10=a, SP09=c).therapy_starts_after_impedance_test(20):
+            yield f"{a}/{c}: therapy starts after a short circuit"
 
 
 def stop():
-    """After stopping, the timer is off and nothing drives current."""
+    """After therapy or an impedance test, every supply, switch, source and timer is off."""
     s = Stimulator()
     if s.run(20) is None:
         yield "refused"
     running, row = s.stop()
-    if running or (row[1:6] != 0).any():
-        yield f"still connected: running {running}, {row[1:6]}"
+    if running or (row[1:6] > 0).any() or s.still_on():
+        yield f"after therapy: {s.still_on()} things still on"
+    s.impedance(1000)
+    if s.still_on():
+        yield f"after impedance test: {s.still_on()} things still on"
+
+
+def switching():
+    """Electrodes are only switched while the current source is off, at the right supply voltage."""
+    for a, c in ((2, 1), (1, 3), (4, 5), (3, 4), (5, 2)):
+        s = Stimulator(SP10=a, SP09=c)
+        s.run(40)
+        if s.facts()["supply_v"] != 11.633:
+            yield f"{a}/{c} therapy supply {s.facts()['supply_v']}"
+        s.stop()
+        s.impedance(1000)
+        if s.facts()["supply_v"] != 4.2:
+            yield f"{a}/{c} impedance supply {s.facts()['supply_v']}"
+        if s.facts()["switched_live"]:
+            yield f"{a}/{c}: switched {s.facts()['switched_live']:.0f} times with a source or its own sink on"
+        if s.facts()["source2_used"]:
+            yield f"{a}/{c}: turned on the second source, which pulse mode doesn't use"
+        if s.facts()["wrong_electrode"]:
+            yield f"{a}/{c}: the amplifier watched the wrong electrode"
+
+
+def handover():
+    """Changing electrodes between sessions leaves nothing behind from the previous session."""
+    s = Stimulator(SP05=0, SP06=0)
+    for a, c in ((2, 1), (3, 4), (1, 3), (5, 2), (4, 5), (2, 4), (1, 2)):
+        s.set("SP10", a), s.set("SP09", c)
+        if not abs(s.impedance(1000) - 1000) <= 30:
+            yield f"impedance wrong after changing to {a}/{c}"
+        r = s.run(6)
+        if r is None:
+            yield f"{a}/{c} refused"
+            continue
+        for i in range(6):
+            want = np.zeros(5)
+            src, snk = (a, c) if i % 2 == 0 else (c, a)
+            want[src - 1], want[snk - 1] = 1, -1
+            if i and not np.array_equal(r[i, 0, 1:6], want):
+                yield f"{a}/{c} pulse {i} after a change: {r[i, 0, 1:6]}"
+        s.stop()
+
+
+def logged():
+    """Starting, stopping and measuring impedance each leave one log entry."""
+    s = Stimulator()
+    s.run(4)
+    s.stop()
+    s.impedance(1000)
+    f = s.facts()
+    if (f["starts_logged"], f["stops_logged"], f["impedances_logged"]) != (1, 1, 1):
+        yield str(f)
 
 
 def settings():
@@ -163,6 +219,26 @@ def recording():
         yield f"packet numbers {numbers[:5]}..."
 
 
+def fingerprint():
+    """A hash of every pin change, converter write, delay and log entry over many settings."""
+    import random
+    r, out = random.Random(1), []
+    s = Stimulator()
+    for i in range(60):
+        s = s if i % 3 else Stimulator()
+        for key in ("SP02", "SP03", "SP04", "SP05", "SP06", "SP07", "SP08", "SP09", "SP10", "SP13"):
+            low, high, _, step = VALUES[key]
+            high = {"SP04": 100, "SP07": 20, "SP08": 20}.get(key, high)
+            s.set(key, low + step * r.randrange(round((high - low) / step) + 1))
+        got = s.run(int(min(4000, 2.4 * s.get("SP04") * (s.get("SP07") + s.get("SP08")))))
+        out += [None if got is None else zlib.crc32(got.tobytes()), s.timer()]
+        s.stop()
+        out += [round(s.impedance(r.choice((0, 300, 800, 1500, 3000)))), s.therapy_starts_after_impedance_test(r.choice((0, 300, 440, 460, 800, 3000)))]
+        out += [s.get("SP02"), s.get("SP03"), s.get("SP13"), s.history()]
+    out.append(_sanitized("log_main.c", FW / "App/Functions/Src/app_func_logs.c")().stdout)
+    return repr(out)
+
+
 def _sanitized(main, *sources):
     exe = pathlib.Path(tempfile.mkdtemp(prefix="vnerve-")) / "check"
     inc = [HERE / "stubs", *[FW / q for q in ("App/Config", "App/Functions/Inc", "App/Inc", "App/Inc/DVT", "App/Bsp/Inc", "Core/Inc")]]
@@ -177,8 +253,11 @@ def memory():
     r = _sanitized("log_main.c", FW / "App/Functions/Src/app_func_logs.c")()
     if r.returncode:
         yield "log: " + next((x for x in r.stderr.splitlines() if "ERROR" in x), "crash")[:120]
-    elif "[2026-12-31T23:45:56Z(200)]<EV>SS" not in r.stdout:
+    elif "[2026-12-31T23:45:56Z(123)]<EV>SS" not in r.stdout or "[2026-12-31T01:02:03Z(009)]<EV>" not in r.stdout:
         yield "log entry: " + r.stdout[:60]
+    r = _sanitized("stim_main.c", HERE / "stim_harness.c", *[FW / "App" / q for q in STIM_SOURCES])()
+    if r.returncode:
+        yield "stimulation: " + next((x for x in r.stderr.splitlines() if "ERROR" in x), "crash")[:120]
     run = _sanitized("acc_main.c", HERE / "harness.c", *[FW / "App" / s for s in SOURCES])
     for args, want in (((), "18 5a 5a 5a 5a 5a 5a"), (("get",), "18 5a 5a 5a 5a 5a 5a")):
         r = run(*args)
@@ -188,7 +267,7 @@ def memory():
             yield f"accelerometer {args}: {r.stdout[:40]}"
 
 
-RULES = (polarity, timing, amplitude, ramp, impedance, stop, settings, recording, memory)
+RULES = (polarity, timing, amplitude, ramp, impedance, stop, switching, handover, logged, settings, recording, memory)
 
 
 def check():
@@ -202,4 +281,8 @@ def check():
 
 
 if __name__ == "__main__":
-    sys.exit(bool(check()))
+    if sys.argv[1:] == ["fingerprint"]:
+        import hashlib
+        print(hashlib.sha256(fingerprint().encode()).hexdigest())
+    else:
+        sys.exit(bool(check()))

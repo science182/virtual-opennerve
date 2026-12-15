@@ -1,0 +1,448 @@
+id,file,line,kind,old,new,result,noticed_by,changes_behaviour,tools
+db811132e1,App/Functions/Src/app_func_stimulation.c,44,arithmetic,uint32_t half_points = total_points / 2;,uint32_t half_points = total_points * 2;,missed,,no,missed
+7340c76f6b,App/Functions/Src/app_func_stimulation.c,44,off by one,uint32_t half_points = total_points / 2;,uint32_t half_points = total_points / 3;,missed,,no,missed
+85dc55b849,App/Functions/Src/app_func_stimulation.c,45,arithmetic,uint32_t zero_hold_points = (uint32_t)(ZERO_HOLD * half_points);,uint32_t zero_hold_points = (uint32_t)(ZERO_HOLD / half_points);,missed,,no,missed
+b414bfe629,App/Functions/Src/app_func_stimulation.c,48,comparison,if (pos_in_half < zero_hold_points),if (pos_in_half <= zero_hold_points),missed,,no,missed
+cb46bbff57,App/Functions/Src/app_func_stimulation.c,51,arithmetic,_Float64 effective_points = (half_points - zero_hold_points);,_Float64 effective_points = (half_points + zero_hold_points);,missed,,no,missed
+e6a25fc41f,App/Functions/Src/app_func_stimulation.c,53,arithmetic,_Float64 angle = M_PI * phase;,_Float64 angle = M_PI / phase;,missed,,no,missed
+5a949463e5,App/Functions/Src/app_func_stimulation.c,69,wrong channel,if (change.ch1) {,if (change.ch2) {,missed,,yes,missed
+e3c17c4247,App/Functions/Src/app_func_stimulation.c,70,wrong channel,if (stimSel.stimA == STIMA_SEL_STIM1),if (stimSel.stimA == STIMA_SEL_STIM2),caught,switching,yes,missed
+c7e652c24d,App/Functions/Src/app_func_stimulation.c,71,missing line,"HAL_GPIO_WritePin(SRC1_GPIO_Port, 	SRC1_Pin, 	(connect)?GPIO_PIN_SET:GPIO_PIN_RESET);",(removed),does not compile,,,
+02c3c5931f,App/Functions/Src/app_func_stimulation.c,75,wrong channel,if (change.ch2) {,if (change.ch3) {,missed,,yes,missed
+c3642a41c3,App/Functions/Src/app_func_stimulation.c,76,comparison,if (stimSel.stimA == STIMA_SEL_STIM1),if (stimSel.stimA != STIMA_SEL_STIM1),caught,switching,yes,missed
+7523d57cd1,App/Functions/Src/app_func_stimulation.c,76,wrong channel,if (stimSel.stimA == STIMA_SEL_STIM1),if (stimSel.stimA == STIMA_SEL_STIM2),caught,switching,yes,missed
+24d0061c65,App/Functions/Src/app_func_stimulation.c,77,true/false,"HAL_GPIO_WritePin(SRC1_GPIO_Port, 	SRC1_Pin, 	(connect)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(SRC1_GPIO_Port, 	SRC1_Pin, 	(connect)?GPIO_PIN_SET:GPIO_PIN_SET);",caught,switching,yes,missed
+19e5a44965,App/Functions/Src/app_func_stimulation.c,81,wrong channel,if (change.ch3) {,if (change.ch4) {,missed,,yes,missed
+011f3341d5,App/Functions/Src/app_func_stimulation.c,82,comparison,if (stimSel.stimB == STIMB_SEL_STIM1),if (stimSel.stimB != STIMB_SEL_STIM1),caught,switching,yes,missed
+3c0c92495b,App/Functions/Src/app_func_stimulation.c,83,true/false,"HAL_GPIO_WritePin(SRC1_GPIO_Port, 	SRC1_Pin, 	(connect)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(SRC1_GPIO_Port, 	SRC1_Pin, 	(connect)?GPIO_PIN_RESET:GPIO_PIN_RESET);",caught,polarity impedance handover,yes,missed
+5322980363,App/Functions/Src/app_func_stimulation.c,83,missing line,"HAL_GPIO_WritePin(SRC1_GPIO_Port, 	SRC1_Pin, 	(connect)?GPIO_PIN_SET:GPIO_PIN_RESET);",(removed),does not compile,,,
+3c99935c19,App/Functions/Src/app_func_stimulation.c,87,wrong channel,if (change.ch4) {,if (change.ch1) {,missed,,yes,missed
+2458782301,App/Functions/Src/app_func_stimulation.c,88,comparison,if (stimSel.stimB == STIMB_SEL_STIM1),if (stimSel.stimB != STIMB_SEL_STIM1),caught,switching,yes,missed
+2e17581545,App/Functions/Src/app_func_stimulation.c,88,wrong channel,if (stimSel.stimB == STIMB_SEL_STIM1),if (stimSel.stimB == STIMB_SEL_STIM2),caught,switching,yes,missed
+de77193167,App/Functions/Src/app_func_stimulation.c,89,true/false,"HAL_GPIO_WritePin(SRC1_GPIO_Port, 	SRC1_Pin, 	(connect)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(SRC1_GPIO_Port, 	SRC1_Pin, 	(connect)?GPIO_PIN_SET:GPIO_PIN_SET);",caught,switching,yes,missed
+4732dfee03,App/Functions/Src/app_func_stimulation.c,89,missing line,"HAL_GPIO_WritePin(SRC1_GPIO_Port, 	SRC1_Pin, 	(connect)?GPIO_PIN_SET:GPIO_PIN_RESET);",(removed),does not compile,,,
+8536f9e7b7,App/Functions/Src/app_func_stimulation.c,94,comparison,if (stimSel.stimA == STIMA_SEL_STIM1),if (stimSel.stimA != STIMA_SEL_STIM1),caught,switching,yes,missed
+8db9b24949,App/Functions/Src/app_func_stimulation.c,108,wrong channel,if (change.ch1) {,if (change.ch2) {,caught,polarity switching handover,yes,missed
+bc4d2f51c5,App/Functions/Src/app_func_stimulation.c,109,true/false,"HAL_GPIO_WritePin(SNK1_GPIO_Port, 	SNK1_Pin, 	(connect)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(SNK1_GPIO_Port, 	SNK1_Pin, 	(connect)?GPIO_PIN_RESET:GPIO_PIN_RESET);",caught,polarity impedance handover,yes,missed
+390d221133,App/Functions/Src/app_func_stimulation.c,109,true/false,"HAL_GPIO_WritePin(SNK1_GPIO_Port, 	SNK1_Pin, 	(connect)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(SNK1_GPIO_Port, 	SNK1_Pin, 	(connect)?GPIO_PIN_SET:GPIO_PIN_SET);",caught,switching,yes,missed
+33d6020da1,App/Functions/Src/app_func_stimulation.c,109,wrong channel,"HAL_GPIO_WritePin(SNK1_GPIO_Port, 	SNK1_Pin, 	(connect)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(SNK2_GPIO_Port, 	SNK1_Pin, 	(connect)?GPIO_PIN_SET:GPIO_PIN_RESET);",missed,,no,missed
+a6a0ef3ac9,App/Functions/Src/app_func_stimulation.c,109,missing line,"HAL_GPIO_WritePin(SNK1_GPIO_Port, 	SNK1_Pin, 	(connect)?GPIO_PIN_SET:GPIO_PIN_RESET);",(removed),caught,switching,yes,missed
+f9fbfa97c9,App/Functions/Src/app_func_stimulation.c,111,wrong channel,if (change.ch2) {,if (change.ch3) {,caught,polarity switching handover,yes,missed
+e910b1bf83,App/Functions/Src/app_func_stimulation.c,112,true/false,"HAL_GPIO_WritePin(SNK2_GPIO_Port, 	SNK2_Pin, 	(connect)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(SNK2_GPIO_Port, 	SNK2_Pin, 	(connect)?GPIO_PIN_RESET:GPIO_PIN_RESET);",caught,polarity impedance handover,yes,missed
+c54c15fa21,App/Functions/Src/app_func_stimulation.c,112,true/false,"HAL_GPIO_WritePin(SNK2_GPIO_Port, 	SNK2_Pin, 	(connect)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(SNK2_GPIO_Port, 	SNK2_Pin, 	(connect)?GPIO_PIN_SET:GPIO_PIN_SET);",caught,switching,yes,missed
+7e54ee294b,App/Functions/Src/app_func_stimulation.c,112,wrong channel,"HAL_GPIO_WritePin(SNK2_GPIO_Port, 	SNK2_Pin, 	(connect)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(SNK3_GPIO_Port, 	SNK2_Pin, 	(connect)?GPIO_PIN_SET:GPIO_PIN_RESET);",missed,,no,missed
+c46f342f63,App/Functions/Src/app_func_stimulation.c,112,wrong channel,"HAL_GPIO_WritePin(SNK2_GPIO_Port, 	SNK2_Pin, 	(connect)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(SNK2_GPIO_Port, 	SNK3_Pin, 	(connect)?GPIO_PIN_SET:GPIO_PIN_RESET);",caught,polarity switching handover,yes,missed
+0bf58d0c77,App/Functions/Src/app_func_stimulation.c,114,wrong channel,if (change.ch3) {,if (change.ch4) {,caught,polarity switching handover,yes,missed
+26c15bb7c7,App/Functions/Src/app_func_stimulation.c,115,true/false,"HAL_GPIO_WritePin(SNK3_GPIO_Port, 	SNK3_Pin, 	(connect)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(SNK3_GPIO_Port, 	SNK3_Pin, 	(connect)?GPIO_PIN_RESET:GPIO_PIN_RESET);",caught,polarity impedance handover,yes,missed
+bb0244cc53,App/Functions/Src/app_func_stimulation.c,115,true/false,"HAL_GPIO_WritePin(SNK3_GPIO_Port, 	SNK3_Pin, 	(connect)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(SNK3_GPIO_Port, 	SNK3_Pin, 	(connect)?GPIO_PIN_SET:GPIO_PIN_SET);",caught,switching,yes,missed
+27f1af5ed5,App/Functions/Src/app_func_stimulation.c,115,wrong channel,"HAL_GPIO_WritePin(SNK3_GPIO_Port, 	SNK3_Pin, 	(connect)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(SNK3_GPIO_Port, 	SNK4_Pin, 	(connect)?GPIO_PIN_SET:GPIO_PIN_RESET);",caught,polarity switching handover,yes,missed
+2c5e09cd23,App/Functions/Src/app_func_stimulation.c,118,true/false,"HAL_GPIO_WritePin(SNK4_GPIO_Port, 	SNK4_Pin, 	(connect)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(SNK4_GPIO_Port, 	SNK4_Pin, 	(connect)?GPIO_PIN_RESET:GPIO_PIN_RESET);",caught,polarity impedance handover,yes,missed
+e53bb67cdf,App/Functions/Src/app_func_stimulation.c,118,true/false,"HAL_GPIO_WritePin(SNK4_GPIO_Port, 	SNK4_Pin, 	(connect)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(SNK4_GPIO_Port, 	SNK4_Pin, 	(connect)?GPIO_PIN_SET:GPIO_PIN_SET);",caught,switching,yes,missed
+b65ffe2d91,App/Functions/Src/app_func_stimulation.c,121,true/false,"HAL_GPIO_WritePin(SNK5_GPIO_Port, 	SNK5_Pin, 	(connect)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(SNK5_GPIO_Port, 	SNK5_Pin, 	(connect)?GPIO_PIN_RESET:GPIO_PIN_RESET);",caught,polarity impedance handover,yes,missed
+2f2437a14d,App/Functions/Src/app_func_stimulation.c,121,true/false,"HAL_GPIO_WritePin(SNK5_GPIO_Port, 	SNK5_Pin, 	(connect)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(SNK5_GPIO_Port, 	SNK5_Pin, 	(connect)?GPIO_PIN_SET:GPIO_PIN_SET);",caught,switching,yes,missed
+357e585301,App/Functions/Src/app_func_stimulation.c,121,missing line,"HAL_GPIO_WritePin(SNK5_GPIO_Port, 	SNK5_Pin, 	(connect)?GPIO_PIN_SET:GPIO_PIN_RESET);",(removed),caught,switching,yes,missed
+4f00627855,App/Functions/Src/app_func_stimulation.c,133,true/false,"HAL_GPIO_WritePin(STIM_SEL_CH1n_GPIO_Port, STIM_SEL_CH1n_Pin, (newState.ch1)?GPIO_PIN_RESET:GPIO_PIN_SET);","HAL_GPIO_WritePin(STIM_SEL_CH1n_GPIO_Port, STIM_SEL_CH1n_Pin, (newState.ch1)?GPIO_PIN_RESET:GPIO_PIN_RESET);",caught,polarity timing impedance handover,yes,missed
+041af0c445,App/Functions/Src/app_func_stimulation.c,133,true/false,"HAL_GPIO_WritePin(STIM_SEL_CH1n_GPIO_Port, STIM_SEL_CH1n_Pin, (newState.ch1)?GPIO_PIN_RESET:GPIO_PIN_SET);","HAL_GPIO_WritePin(STIM_SEL_CH1n_GPIO_Port, STIM_SEL_CH1n_Pin, (newState.ch1)?GPIO_PIN_SET:GPIO_PIN_SET);",caught,polarity timing impedance handover,yes,missed
+c7d3be57eb,App/Functions/Src/app_func_stimulation.c,133,wrong channel,"HAL_GPIO_WritePin(STIM_SEL_CH1n_GPIO_Port, STIM_SEL_CH1n_Pin, (newState.ch1)?GPIO_PIN_RESET:GPIO_PIN_SET);","HAL_GPIO_WritePin(STIM_SEL_CH1n_GPIO_Port, STIM_SEL_CH1n_Pin, (newState.ch2)?GPIO_PIN_RESET:GPIO_PIN_SET);",caught,polarity timing impedance handover,yes,missed
+a404996c11,App/Functions/Src/app_func_stimulation.c,134,wrong channel,stimSel.sel_ch.ch1 = newState.ch1;,stimSel.sel_ch.ch2 = newState.ch1;,missed,,no,missed
+2ba56fd02f,App/Functions/Src/app_func_stimulation.c,134,missing line,stimSel.sel_ch.ch1 = newState.ch1;,(removed),missed,,no,missed
+9459e5ff21,App/Functions/Src/app_func_stimulation.c,136,wrong channel,if (change.ch2) {,if (change.ch3) {,caught,polarity timing impedance handover,yes,missed
+7fca1ddca1,App/Functions/Src/app_func_stimulation.c,137,wrong channel,"HAL_GPIO_WritePin(STIM_SEL_CH2n_GPIO_Port, STIM_SEL_CH2n_Pin, (newState.ch2)?GPIO_PIN_RESET:GPIO_PIN_SET);","HAL_GPIO_WritePin(STIM_SEL_CH2n_GPIO_Port, STIM_SEL_CH2n_Pin, (newState.ch3)?GPIO_PIN_RESET:GPIO_PIN_SET);",caught,polarity timing impedance handover,yes,missed
+dba620d1cd,App/Functions/Src/app_func_stimulation.c,138,wrong channel,stimSel.sel_ch.ch2 = newState.ch2;,stimSel.sel_ch.ch3 = newState.ch2;,missed,,no,missed
+481299cc97,App/Functions/Src/app_func_stimulation.c,141,wrong channel,"HAL_GPIO_WritePin(STIM_SEL_CH3n_GPIO_Port, STIM_SEL_CH3n_Pin, (newState.ch3)?GPIO_PIN_RESET:GPIO_PIN_SET);","HAL_GPIO_WritePin(STIM_SEL_CH3n_GPIO_Port, STIM_SEL_CH3n_Pin, (newState.ch4)?GPIO_PIN_RESET:GPIO_PIN_SET);",caught,polarity impedance handover,yes,missed
+3fa3b415dd,App/Functions/Src/app_func_stimulation.c,142,wrong channel,stimSel.sel_ch.ch3 = newState.ch3;,stimSel.sel_ch.ch4 = newState.ch3;,missed,,no,missed
+5ce27ba587,App/Functions/Src/app_func_stimulation.c,142,missing line,stimSel.sel_ch.ch3 = newState.ch3;,(removed),missed,,no,missed
+91c863f00f,App/Functions/Src/app_func_stimulation.c,144,wrong channel,if (change.ch4) {,if (change.ch1) {,caught,polarity impedance handover,yes,missed
+82810a7f0f,App/Functions/Src/app_func_stimulation.c,145,true/false,"HAL_GPIO_WritePin(STIM_SEL_CH4n_GPIO_Port, STIM_SEL_CH4n_Pin, (newState.ch4)?GPIO_PIN_RESET:GPIO_PIN_SET);","HAL_GPIO_WritePin(STIM_SEL_CH4n_GPIO_Port, STIM_SEL_CH4n_Pin, (newState.ch4)?GPIO_PIN_SET:GPIO_PIN_SET);",caught,polarity impedance handover,yes,missed
+2ceac9a1d3,App/Functions/Src/app_func_stimulation.c,145,missing line,"HAL_GPIO_WritePin(STIM_SEL_CH4n_GPIO_Port, STIM_SEL_CH4n_Pin, (newState.ch4)?GPIO_PIN_RESET:GPIO_PIN_SET);",(removed),caught,polarity impedance handover,yes,missed
+e84e3a44cf,App/Functions/Src/app_func_stimulation.c,146,missing line,stimSel.sel_ch.ch4 = newState.ch4;,(removed),missed,,no,missed
+d097c82165,App/Functions/Src/app_func_stimulation.c,149,true/false,"HAL_GPIO_WritePin(STIM_SEL_ENCLn_GPIO_Port, STIM_SEL_ENCLn_Pin, (newState.encl)?GPIO_PIN_RESET:GPIO_PIN_SET);","HAL_GPIO_WritePin(STIM_SEL_ENCLn_GPIO_Port, STIM_SEL_ENCLn_Pin, (newState.encl)?GPIO_PIN_SET:GPIO_PIN_SET);",caught,polarity impedance handover,yes,missed
+6f33a6eae1,App/Functions/Src/app_func_stimulation.c,150,missing line,stimSel.sel_ch.encl = newState.encl;,(removed),missed,,no,missed
+02edb283d7,App/Functions/Src/app_func_stimulation.c,161,true/false,"sel_ch_src_set(change, false);","sel_ch_src_set(change, true);",caught,switching,yes,missed
+0c40584585,App/Functions/Src/app_func_stimulation.c,162,true/false,"sel_ch_snk_set(change, false);","sel_ch_snk_set(change, true);",caught,switching,yes,missed
+f84ba8eb8f,App/Functions/Src/app_func_stimulation.c,164,missing line,"sel_ch_set(newState, change);",(removed),caught,polarity timing switching handover,yes,caught
+a87f600f45,App/Functions/Src/app_func_stimulation.c,166,true/false,"sel_ch_snk_set(change, true);","sel_ch_snk_set(change, false);",caught,polarity impedance handover,yes,missed
+7ee02950d9,App/Functions/Src/app_func_stimulation.c,166,missing line,"sel_ch_snk_set(change, true);",(removed),caught,polarity impedance handover,yes,missed
+77344cf18b,App/Functions/Src/app_func_stimulation.c,167,true/false,"sel_ch_src_set(change, true);","sel_ch_src_set(change, false);",caught,polarity timing impedance handover,yes,missed
+8e7020bc5f,App/Functions/Src/app_func_stimulation.c,179,true/false,bool imp_n_sel1 = false;,bool imp_n_sel1 = true;,missed,,no,missed
+5ca04366f9,App/Functions/Src/app_func_stimulation.c,181,true/false,if (change.ch1 == true && newState.ch1 == false) {,if (change.ch1 == false && newState.ch1 == false) {,caught,switching,yes,missed
+ecdb6989df,App/Functions/Src/app_func_stimulation.c,181,wrong channel,if (change.ch1 == true && newState.ch1 == false) {,if (change.ch2 == true && newState.ch1 == false) {,caught,switching,yes,missed
+4585d67c87,App/Functions/Src/app_func_stimulation.c,181,wrong channel,if (change.ch1 == true && newState.ch1 == false) {,if (change.ch1 == true && newState.ch2 == false) {,caught,switching,yes,missed
+eacd2201ef,App/Functions/Src/app_func_stimulation.c,182,missing line,snkN_select = 1;,(removed),caught,switching,yes,missed
+310ebcef37,App/Functions/Src/app_func_stimulation.c,184,comparison,if (change.ch2 == true && newState.ch2 == false) {,if (change.ch2 == true && newState.ch2 != false) {,caught,switching,yes,missed
+d2f895db59,App/Functions/Src/app_func_stimulation.c,184,true/false,if (change.ch2 == true && newState.ch2 == false) {,if (change.ch2 == true && newState.ch2 == true) {,caught,switching,yes,missed
+97b220fc05,App/Functions/Src/app_func_stimulation.c,184,arithmetic,if (change.ch2 == true && newState.ch2 == false) {,if (change.ch2 == true || newState.ch2 == false) {,caught,impedance switching,yes,missed
+8619e08cb7,App/Functions/Src/app_func_stimulation.c,185,off by one,snkN_select = 2;,snkN_select = 3;,caught,impedance switching handover,yes,missed
+c5841aa82d,App/Functions/Src/app_func_stimulation.c,187,comparison,if (change.ch3 == true && newState.ch3 == false) {,if (change.ch3 != true && newState.ch3 == false) {,caught,impedance switching handover,yes,missed
+5ea05f2877,App/Functions/Src/app_func_stimulation.c,187,comparison,if (change.ch3 == true && newState.ch3 == false) {,if (change.ch3 == true && newState.ch3 != false) {,caught,switching,yes,missed
+52ed0bf0e7,App/Functions/Src/app_func_stimulation.c,187,true/false,if (change.ch3 == true && newState.ch3 == false) {,if (change.ch3 == false && newState.ch3 == false) {,caught,impedance switching handover,yes,missed
+9ec04de305,App/Functions/Src/app_func_stimulation.c,187,true/false,if (change.ch3 == true && newState.ch3 == false) {,if (change.ch3 == true && newState.ch3 == true) {,caught,switching,yes,missed
+32f401610b,App/Functions/Src/app_func_stimulation.c,188,off by one,snkN_select = 3;,snkN_select = 4;,caught,impedance switching handover,yes,missed
+cb0fd80c0b,App/Functions/Src/app_func_stimulation.c,190,comparison,if (change.ch4 == true && newState.ch4 == false) {,if (change.ch4 == true && newState.ch4 != false) {,caught,switching,yes,missed
+2ae5e94ead,App/Functions/Src/app_func_stimulation.c,190,true/false,if (change.ch4 == true && newState.ch4 == false) {,if (change.ch4 == true && newState.ch4 == true) {,caught,switching,yes,missed
+4e9c9e8e8d,App/Functions/Src/app_func_stimulation.c,190,arithmetic,if (change.ch4 == true && newState.ch4 == false) {,if (change.ch4 == true || newState.ch4 == false) {,caught,impedance switching handover,yes,missed
+4177c98471,App/Functions/Src/app_func_stimulation.c,190,wrong channel,if (change.ch4 == true && newState.ch4 == false) {,if (change.ch1 == true && newState.ch4 == false) {,caught,impedance switching handover,yes,missed
+0c549cc291,App/Functions/Src/app_func_stimulation.c,193,true/false,if (change.encl == true && newState.encl == false) {,if (change.encl == false && newState.encl == false) {,caught,impedance switching handover,yes,missed
+048388706f,App/Functions/Src/app_func_stimulation.c,193,true/false,if (change.encl == true && newState.encl == false) {,if (change.encl == true && newState.encl == true) {,caught,switching,yes,missed
+cfcae4e6f3,App/Functions/Src/app_func_stimulation.c,193,arithmetic,if (change.encl == true && newState.encl == false) {,if (change.encl == true || newState.encl == false) {,caught,impedance switching handover,yes,missed
+ef4bd77c49,App/Functions/Src/app_func_stimulation.c,194,missing line,snkN_select = 5;,(removed),caught,switching,yes,missed
+5fcfb31c97,App/Functions/Src/app_func_stimulation.c,197,comparison,if (snkN_select <= 5) {,if (snkN_select < 5) {,caught,switching,yes,missed
+43e682be9d,App/Functions/Src/app_func_stimulation.c,198,off by one,imp_n_sel0 = ((snkN_select - 1) >> 0) & 0x01;,imp_n_sel0 = ((snkN_select - 1) >> 1) & 0x01;,caught,impedance switching handover,yes,missed
+f1d02a1665,App/Functions/Src/app_func_stimulation.c,198,missing line,imp_n_sel0 = ((snkN_select - 1) >> 0) & 0x01;,(removed),caught,impedance switching handover,yes,missed
+a046593063,App/Functions/Src/app_func_stimulation.c,200,arithmetic,imp_n_sel2 = ((snkN_select - 1) >> 2) & 0x01;,imp_n_sel2 = ((snkN_select + 1) >> 2) & 0x01;,caught,impedance switching handover,yes,missed
+7d788f11eb,App/Functions/Src/app_func_stimulation.c,200,off by one,imp_n_sel2 = ((snkN_select - 1) >> 2) & 0x01;,imp_n_sel2 = ((snkN_select - 2) >> 2) & 0x01;,caught,impedance switching handover,yes,missed
+97e7e5ff0b,App/Functions/Src/app_func_stimulation.c,200,off by one,imp_n_sel2 = ((snkN_select - 1) >> 2) & 0x01;,imp_n_sel2 = ((snkN_select - 1) >> 3) & 0x01;,caught,impedance switching handover,yes,missed
+06e87a3525,App/Functions/Src/app_func_stimulation.c,201,missing line,"HAL_GPIO_WritePin(IMP_IN_N_SEL0_GPIO_Port, IMP_IN_N_SEL0_Pin, (imp_n_sel0)?GPIO_PIN_SET:GPIO_PIN_RESET);",(removed),caught,impedance switching handover,yes,caught
+26a5727727,App/Functions/Src/app_func_stimulation.c,202,true/false,"HAL_GPIO_WritePin(IMP_IN_N_SEL1_GPIO_Port, IMP_IN_N_SEL1_Pin, (imp_n_sel1)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(IMP_IN_N_SEL1_GPIO_Port, IMP_IN_N_SEL1_Pin, (imp_n_sel1)?GPIO_PIN_RESET:GPIO_PIN_RESET);",caught,impedance switching handover,yes,missed
+bcd24bf3d9,App/Functions/Src/app_func_stimulation.c,202,missing line,"HAL_GPIO_WritePin(IMP_IN_N_SEL1_GPIO_Port, IMP_IN_N_SEL1_Pin, (imp_n_sel1)?GPIO_PIN_SET:GPIO_PIN_RESET);",(removed),caught,impedance switching handover,yes,caught
+755c84e0e9,App/Functions/Src/app_func_stimulation.c,203,true/false,"HAL_GPIO_WritePin(IMP_IN_N_SEL2_GPIO_Port, IMP_IN_N_SEL2_Pin, (imp_n_sel2)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(IMP_IN_N_SEL2_GPIO_Port, IMP_IN_N_SEL2_Pin, (imp_n_sel2)?GPIO_PIN_SET:GPIO_PIN_SET);",caught,impedance switching handover,yes,missed
+7645c4eeb7,App/Functions/Src/app_func_stimulation.c,214,true/false,"HAL_GPIO_WritePin(HVSW_EN_GPIO_Port, HVSW_EN_Pin, (turnon)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(HVSW_EN_GPIO_Port, HVSW_EN_Pin, (turnon)?GPIO_PIN_SET:GPIO_PIN_SET);",caught,stop,yes,missed
+6c0639c25d,App/Functions/Src/app_func_stimulation.c,214,missing line,"HAL_GPIO_WritePin(HVSW_EN_GPIO_Port, HVSW_EN_Pin, (turnon)?GPIO_PIN_SET:GPIO_PIN_RESET);",(removed),caught,polarity timing impedance handover,yes,caught
+9bdb97c559,App/Functions/Src/app_func_stimulation.c,215,missing line,HAL_Delay(10);,(removed),missed,,yes,missed
+417ba995c9,App/Functions/Src/app_func_stimulation.c,216,true/false,"HAL_GPIO_WritePin(HV_EN_GPIO_Port, HV_EN_Pin, (enable)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(HV_EN_GPIO_Port, HV_EN_Pin, (enable)?GPIO_PIN_RESET:GPIO_PIN_RESET);",missed,,yes,missed
+b37df24e97,App/Functions/Src/app_func_stimulation.c,216,missing line,"HAL_GPIO_WritePin(HV_EN_GPIO_Port, HV_EN_Pin, (enable)?GPIO_PIN_SET:GPIO_PIN_RESET);",(removed),caught,stop,yes,missed
+18c6a59b95,App/Functions/Src/app_func_stimulation.c,217,missing line,HAL_Delay(10);,(removed),missed,,yes,missed
+a4a40fd2ff,App/Functions/Src/app_func_stimulation.c,218,true/false,"HAL_GPIO_WritePin(VPPSW_EN_GPIO_Port, VPPSW_EN_Pin, (enable)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(VPPSW_EN_GPIO_Port, VPPSW_EN_Pin, (enable)?GPIO_PIN_SET:GPIO_PIN_SET);",caught,stop,yes,missed
+209e92fedd,App/Functions/Src/app_func_stimulation.c,219,off by one,HAL_Delay(10);,HAL_Delay(11);,missed,,yes,missed
+7e029114e5,App/Functions/Src/app_func_stimulation.c,246,true/false,"HAL_GPIO_WritePin(VDDS_EN_GPIO_Port, VDDS_EN_Pin, (enable)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(VDDS_EN_GPIO_Port, VDDS_EN_Pin, (enable)?GPIO_PIN_RESET:GPIO_PIN_RESET);",caught,polarity timing impedance handover,yes,missed
+1835373285,App/Functions/Src/app_func_stimulation.c,246,missing line,"HAL_GPIO_WritePin(VDDS_EN_GPIO_Port, VDDS_EN_Pin, (enable)?GPIO_PIN_SET:GPIO_PIN_RESET);",(removed),caught,polarity timing impedance handover,yes,caught
+07ed48a3b9,App/Functions/Src/app_func_stimulation.c,284,off by one,uint16_t data = 0U;,uint16_t data = 1U;,missed,,no,missed
+c2c6f0832f,App/Functions/Src/app_func_stimulation.c,293,off by one,"if (memcmp(&dac_write, &dac_read, sizeof(DAC8050x_format_t)) != 0) {","if (memcmp(&dac_write, &dac_read, sizeof(DAC8050x_format_t)) != 1) {",caught,crash,yes,missed
+1570477c63,App/Functions/Src/app_func_stimulation.c,297,missing line,"data = DAC8050x_dac_vout_to_data(voltageB_mv, DAC8050x_VREF_INT_MV, DAC8050x_VREF_DIV_2, DAC8050x_GAIN_2);",(removed),missed,,yes,caught
+70f6b2db5d,App/Functions/Src/app_func_stimulation.c,324,off by one,pulseWave1.ramp.rampUpDuration_us 	= ramp_up_duration_ms * 1000;,pulseWave1.ramp.rampUpDuration_us 	= ramp_up_duration_ms * 1001;,missed,,yes,missed
+f624997e2d,App/Functions/Src/app_func_stimulation.c,327,off by one,pulseWave1.ramp.curr_amplitude_mV 	= 0;,pulseWave1.ramp.curr_amplitude_mV 	= 1;,missed,,yes,missed
+7a58cfdc9d,App/Functions/Src/app_func_stimulation.c,329,missing line,pulseWave1.ramp.rampUpStart_us = 0;,(removed),missed,,no,missed
+a4d11e313f,App/Functions/Src/app_func_stimulation.c,331,missing line,pulseWave1.ramp.rampDownStart_us = pulseWave1.train_on_duration_us - pulseWave1.ramp.rampDownDuration_us;,(removed),caught,amplitude ramp,yes,missed
+29ceb6db67,App/Functions/Src/app_func_stimulation.c,332,missing line,pulseWave1.ramp.rampDownEnd_us = pulseWave1.train_on_duration_us;,(removed),caught,ramp,yes,missed
+0ccdaec049,App/Functions/Src/app_func_stimulation.c,345,arithmetic,_Float64 iout_target = iout_mA / 1000.0f;,_Float64 iout_target = iout_mA * 1000.0f;,caught,amplitude ramp impedance handover,yes,missed
+77732b50f5,App/Functions/Src/app_func_stimulation.c,346,comparison,if (iout_target <= 0.0f),if (iout_target < 0.0f),missed,,no,missed
+0628755fab,App/Functions/Src/app_func_stimulation.c,349,arithmetic,_Float64 vdac = iout_target * (BSP_MIRROR_ROUT / BSP_MIRROR_RREF) * BSP_STIM_RREF;,_Float64 vdac = iout_target / (BSP_MIRROR_ROUT / BSP_MIRROR_RREF) * BSP_STIM_RREF;,missed,,no,missed
+818c33c50b,App/Functions/Src/app_func_stimulation.c,349,arithmetic,_Float64 vdac = iout_target * (BSP_MIRROR_ROUT / BSP_MIRROR_RREF) * BSP_STIM_RREF;,_Float64 vdac = iout_target * (BSP_MIRROR_ROUT / BSP_MIRROR_RREF) / BSP_STIM_RREF;,missed,,no,missed
+48cb27ec9d,App/Functions/Src/app_func_stimulation.c,349,arithmetic,_Float64 vdac = iout_target * (BSP_MIRROR_ROUT / BSP_MIRROR_RREF) * BSP_STIM_RREF;,_Float64 vdac = iout_target * (BSP_MIRROR_ROUT * BSP_MIRROR_RREF) * BSP_STIM_RREF;,caught,amplitude ramp impedance handover,yes,missed
+cc423de6ed,App/Functions/Src/app_func_stimulation.c,351,comparison,for (int iter = 0; iter < 20; iter++) {,for (int iter = 0; iter <= 20; iter++) {,missed,,no,missed
+9d24ed7c3f,App/Functions/Src/app_func_stimulation.c,351,off by one,for (int iter = 0; iter < 20; iter++) {,for (int iter = 0; iter < 21; iter++) {,missed,,no,missed
+794186af69,App/Functions/Src/app_func_stimulation.c,353,arithmetic,_Float64 f = iout_target * BSP_MIRROR_ROUT - BSP_VT * logf(iref / iout_target) - iref * BSP_MIRROR_RREF;,_Float64 f = iout_target * BSP_MIRROR_ROUT + BSP_VT * logf(iref / iout_target) - iref * BSP_MIRROR_RREF;,caught,amplitude ramp impedance handover,yes,missed
+ef7737f71f,App/Functions/Src/app_func_stimulation.c,353,arithmetic,_Float64 f = iout_target * BSP_MIRROR_ROUT - BSP_VT * logf(iref / iout_target) - iref * BSP_MIRROR_RREF;,_Float64 f = iout_target * BSP_MIRROR_ROUT - BSP_VT / logf(iref / iout_target) - iref * BSP_MIRROR_RREF;,caught,amplitude ramp,yes,missed
+aa3d4b0839,App/Functions/Src/app_func_stimulation.c,354,arithmetic,_Float64 df = -BSP_VT / vdac - 1.0 / BSP_STIM_RREF * BSP_MIRROR_RREF;,_Float64 df = -BSP_VT * vdac - 1.0 / BSP_STIM_RREF * BSP_MIRROR_RREF;,missed,,no,missed
+691594a88b,App/Functions/Src/app_func_stimulation.c,354,arithmetic,_Float64 df = -BSP_VT / vdac - 1.0 / BSP_STIM_RREF * BSP_MIRROR_RREF;,_Float64 df = -BSP_VT / vdac - 1.0 * BSP_STIM_RREF * BSP_MIRROR_RREF;,caught,amplitude ramp,yes,missed
+86553f13d9,App/Functions/Src/app_func_stimulation.c,357,missing line,vdac -= delta;,(removed),caught,amplitude ramp,yes,missed
+22ce9b1295,App/Functions/Src/app_func_stimulation.c,369,missing line,vdac = BSP_DAC80502_VREF;,(removed),caught,amplitude ramp impedance handover,yes,caught
+5271e91b2d,App/Functions/Src/app_func_stimulation.c,371,arithmetic,return (vdac * 1000.0f);,return (vdac / 1000.0f);,caught,amplitude ramp impedance handover,yes,missed
+7525a4f5b1,App/Functions/Src/app_func_stimulation.c,389,true/false,"HAL_GPIO_WritePin(STIM_EN_GPIO_Port, STIM_EN_Pin, (enable)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(STIM_EN_GPIO_Port, STIM_EN_Pin, (enable)?GPIO_PIN_RESET:GPIO_PIN_RESET);",caught,polarity timing impedance handover,yes,missed
+0dfffc682b,App/Functions/Src/app_func_stimulation.c,398,true/false,"HAL_GPIO_WritePin(MUX_ENn_GPIO_Port, MUX_ENn_Pin, (enable)?GPIO_PIN_RESET:GPIO_PIN_SET);","HAL_GPIO_WritePin(MUX_ENn_GPIO_Port, MUX_ENn_Pin, (enable)?GPIO_PIN_RESET:GPIO_PIN_RESET);",caught,stop switching,yes,missed
+4d0d751e0d,App/Functions/Src/app_func_stimulation.c,398,true/false,"HAL_GPIO_WritePin(MUX_ENn_GPIO_Port, MUX_ENn_Pin, (enable)?GPIO_PIN_RESET:GPIO_PIN_SET);","HAL_GPIO_WritePin(MUX_ENn_GPIO_Port, MUX_ENn_Pin, (enable)?GPIO_PIN_SET:GPIO_PIN_SET);",caught,polarity timing impedance handover,yes,missed
+c86181326b,App/Functions/Src/app_func_stimulation.c,398,missing line,"HAL_GPIO_WritePin(MUX_ENn_GPIO_Port, MUX_ENn_Pin, (enable)?GPIO_PIN_RESET:GPIO_PIN_SET);",(removed),caught,stop switching,yes,caught
+6e64a6259d,App/Functions/Src/app_func_stimulation.c,407,true/false,"HAL_GPIO_WritePin(STIMA_SELn_GPIO_Port, STIMA_SELn_Pin, (sel.stimA)?GPIO_PIN_RESET:GPIO_PIN_SET);","HAL_GPIO_WritePin(STIMA_SELn_GPIO_Port, STIMA_SELn_Pin, (sel.stimA)?GPIO_PIN_RESET:GPIO_PIN_RESET);",caught,polarity timing impedance handover,yes,missed
+57170c04b9,App/Functions/Src/app_func_stimulation.c,408,true/false,"HAL_GPIO_WritePin(STIMB_SELn_GPIO_Port, STIMB_SELn_Pin, (sel.stimB)?GPIO_PIN_RESET:GPIO_PIN_SET);","HAL_GPIO_WritePin(STIMB_SELn_GPIO_Port, STIMB_SELn_Pin, (sel.stimB)?GPIO_PIN_RESET:GPIO_PIN_RESET);",missed,,no,missed
+928d008a51,App/Functions/Src/app_func_stimulation.c,408,missing line,"HAL_GPIO_WritePin(STIMB_SELn_GPIO_Port, STIMB_SELn_Pin, (sel.stimB)?GPIO_PIN_RESET:GPIO_PIN_SET);",(removed),missed,,no,missed
+2a6539c94b,App/Functions/Src/app_func_stimulation.c,409,true/false,"HAL_GPIO_WritePin(STIM_SEL_CH1n_GPIO_Port, STIM_SEL_CH1n_Pin, (sel.sel_ch.ch1)?GPIO_PIN_RESET:GPIO_PIN_SET);","HAL_GPIO_WritePin(STIM_SEL_CH1n_GPIO_Port, STIM_SEL_CH1n_Pin, (sel.sel_ch.ch1)?GPIO_PIN_RESET:GPIO_PIN_RESET);",caught,polarity handover,yes,missed
+450c84e331,App/Functions/Src/app_func_stimulation.c,409,wrong channel,"HAL_GPIO_WritePin(STIM_SEL_CH1n_GPIO_Port, STIM_SEL_CH1n_Pin, (sel.sel_ch.ch1)?GPIO_PIN_RESET:GPIO_PIN_SET);","HAL_GPIO_WritePin(STIM_SEL_CH1n_GPIO_Port, STIM_SEL_CH1n_Pin, (sel.sel_ch.ch2)?GPIO_PIN_RESET:GPIO_PIN_SET);",caught,polarity handover,yes,missed
+a4e8c12493,App/Functions/Src/app_func_stimulation.c,410,wrong channel,"HAL_GPIO_WritePin(STIM_SEL_CH2n_GPIO_Port, STIM_SEL_CH2n_Pin, (sel.sel_ch.ch2)?GPIO_PIN_RESET:GPIO_PIN_SET);","HAL_GPIO_WritePin(STIM_SEL_CH2n_GPIO_Port, STIM_SEL_CH2n_Pin, (sel.sel_ch.ch3)?GPIO_PIN_RESET:GPIO_PIN_SET);",caught,polarity handover,yes,missed
+a69546fd15,App/Functions/Src/app_func_stimulation.c,411,true/false,"HAL_GPIO_WritePin(STIM_SEL_CH3n_GPIO_Port, STIM_SEL_CH3n_Pin, (sel.sel_ch.ch3)?GPIO_PIN_RESET:GPIO_PIN_SET);","HAL_GPIO_WritePin(STIM_SEL_CH3n_GPIO_Port, STIM_SEL_CH3n_Pin, (sel.sel_ch.ch3)?GPIO_PIN_SET:GPIO_PIN_SET);",missed,,yes,missed
+3b6ccf4397,App/Functions/Src/app_func_stimulation.c,412,true/false,"HAL_GPIO_WritePin(STIM_SEL_CH4n_GPIO_Port, STIM_SEL_CH4n_Pin, (sel.sel_ch.ch4)?GPIO_PIN_RESET:GPIO_PIN_SET);","HAL_GPIO_WritePin(STIM_SEL_CH4n_GPIO_Port, STIM_SEL_CH4n_Pin, (sel.sel_ch.ch4)?GPIO_PIN_SET:GPIO_PIN_SET);",missed,,yes,missed
+ee0f51e407,App/Functions/Src/app_func_stimulation.c,412,wrong channel,"HAL_GPIO_WritePin(STIM_SEL_CH4n_GPIO_Port, STIM_SEL_CH4n_Pin, (sel.sel_ch.ch4)?GPIO_PIN_RESET:GPIO_PIN_SET);","HAL_GPIO_WritePin(STIM_SEL_CH4n_GPIO_Port, STIM_SEL_CH4n_Pin, (sel.sel_ch.ch1)?GPIO_PIN_RESET:GPIO_PIN_SET);",caught,polarity handover,yes,missed
+51bfe2c639,App/Functions/Src/app_func_stimulation.c,412,missing line,"HAL_GPIO_WritePin(STIM_SEL_CH4n_GPIO_Port, STIM_SEL_CH4n_Pin, (sel.sel_ch.ch4)?GPIO_PIN_RESET:GPIO_PIN_SET);",(removed),caught,polarity timing handover,yes,missed
+3f71625625,App/Functions/Src/app_func_stimulation.c,413,true/false,"HAL_GPIO_WritePin(STIM_SEL_ENCLn_GPIO_Port, STIM_SEL_ENCLn_Pin, (sel.sel_ch.encl)?GPIO_PIN_RESET:GPIO_PIN_SET);","HAL_GPIO_WritePin(STIM_SEL_ENCLn_GPIO_Port, STIM_SEL_ENCLn_Pin, (sel.sel_ch.encl)?GPIO_PIN_SET:GPIO_PIN_SET);",missed,,yes,missed
+9d797d7337,App/Functions/Src/app_func_stimulation.c,424,missing line,srcSnk = current_sources;,(removed),caught,polarity timing handover,yes,missed
+47517b89cd,App/Functions/Src/app_func_stimulation.c,426,true/false,"HAL_GPIO_WritePin(SRC1_GPIO_Port, 	SRC1_Pin, 	(current_sources.src1)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(SRC1_GPIO_Port, 	SRC1_Pin, 	(current_sources.src1)?GPIO_PIN_SET:GPIO_PIN_SET);",caught,stop,yes,missed
+25cf7a8a1d,App/Functions/Src/app_func_stimulation.c,428,true/false,"HAL_GPIO_WritePin(SNK1_GPIO_Port, 	SNK1_Pin, 	(current_sources.snk1)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(SNK1_GPIO_Port, 	SNK1_Pin, 	(current_sources.snk1)?GPIO_PIN_RESET:GPIO_PIN_RESET);",missed,,yes,missed
+e13cff825d,App/Functions/Src/app_func_stimulation.c,428,wrong channel,"HAL_GPIO_WritePin(SNK1_GPIO_Port, 	SNK1_Pin, 	(current_sources.snk1)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(SNK2_GPIO_Port, 	SNK1_Pin, 	(current_sources.snk1)?GPIO_PIN_SET:GPIO_PIN_RESET);",missed,,no,missed
+86ba760d95,App/Functions/Src/app_func_stimulation.c,428,wrong channel,"HAL_GPIO_WritePin(SNK1_GPIO_Port, 	SNK1_Pin, 	(current_sources.snk1)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(SNK1_GPIO_Port, 	SNK2_Pin, 	(current_sources.snk1)?GPIO_PIN_SET:GPIO_PIN_RESET);",caught,stop handover,yes,missed
+85541275e3,App/Functions/Src/app_func_stimulation.c,428,wrong channel,"HAL_GPIO_WritePin(SNK1_GPIO_Port, 	SNK1_Pin, 	(current_sources.snk1)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(SNK1_GPIO_Port, 	SNK1_Pin, 	(current_sources.snk2)?GPIO_PIN_SET:GPIO_PIN_RESET);",caught,polarity handover,yes,missed
+34210cb939,App/Functions/Src/app_func_stimulation.c,428,missing line,"HAL_GPIO_WritePin(SNK1_GPIO_Port, 	SNK1_Pin, 	(current_sources.snk1)?GPIO_PIN_SET:GPIO_PIN_RESET);",(removed),caught,stop handover,yes,missed
+9de029bead,App/Functions/Src/app_func_stimulation.c,429,true/false,"HAL_GPIO_WritePin(SNK2_GPIO_Port, 	SNK2_Pin, 	(current_sources.snk2)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(SNK2_GPIO_Port, 	SNK2_Pin, 	(current_sources.snk2)?GPIO_PIN_RESET:GPIO_PIN_RESET);",missed,,yes,missed
+1de196b1a5,App/Functions/Src/app_func_stimulation.c,429,wrong channel,"HAL_GPIO_WritePin(SNK2_GPIO_Port, 	SNK2_Pin, 	(current_sources.snk2)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(SNK2_GPIO_Port, 	SNK2_Pin, 	(current_sources.snk3)?GPIO_PIN_SET:GPIO_PIN_RESET);",caught,polarity handover,yes,missed
+836591f18b,App/Functions/Src/app_func_stimulation.c,430,true/false,"HAL_GPIO_WritePin(SNK3_GPIO_Port, 	SNK3_Pin, 	(current_sources.snk3)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(SNK3_GPIO_Port, 	SNK3_Pin, 	(current_sources.snk3)?GPIO_PIN_SET:GPIO_PIN_SET);",caught,polarity stop handover,yes,missed
+f128d78411,App/Functions/Src/app_func_stimulation.c,430,wrong channel,"HAL_GPIO_WritePin(SNK3_GPIO_Port, 	SNK3_Pin, 	(current_sources.snk3)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(SNK3_GPIO_Port, 	SNK4_Pin, 	(current_sources.snk3)?GPIO_PIN_SET:GPIO_PIN_RESET);",caught,handover,yes,missed
+de5ee80021,App/Functions/Src/app_func_stimulation.c,430,missing line,"HAL_GPIO_WritePin(SNK3_GPIO_Port, 	SNK3_Pin, 	(current_sources.snk3)?GPIO_PIN_SET:GPIO_PIN_RESET);",(removed),caught,handover,yes,missed
+9fea340e4f,App/Functions/Src/app_func_stimulation.c,431,true/false,"HAL_GPIO_WritePin(SNK4_GPIO_Port, 	SNK4_Pin, 	(current_sources.snk4)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(SNK4_GPIO_Port, 	SNK4_Pin, 	(current_sources.snk4)?GPIO_PIN_RESET:GPIO_PIN_RESET);",missed,,yes,missed
+3f03f08d79,App/Functions/Src/app_func_stimulation.c,431,wrong channel,"HAL_GPIO_WritePin(SNK4_GPIO_Port, 	SNK4_Pin, 	(current_sources.snk4)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(SNK4_GPIO_Port, 	SNK1_Pin, 	(current_sources.snk4)?GPIO_PIN_SET:GPIO_PIN_RESET);",caught,polarity handover,yes,missed
+66f0bd28a1,App/Functions/Src/app_func_stimulation.c,431,missing line,"HAL_GPIO_WritePin(SNK4_GPIO_Port, 	SNK4_Pin, 	(current_sources.snk4)?GPIO_PIN_SET:GPIO_PIN_RESET);",(removed),caught,handover,yes,missed
+d191b7ba77,App/Functions/Src/app_func_stimulation.c,432,missing line,"HAL_GPIO_WritePin(SNK5_GPIO_Port, 	SNK5_Pin, 	(current_sources.snk5)?GPIO_PIN_SET:GPIO_PIN_RESET);",(removed),caught,handover,yes,missed
+1cb7b69dcf,App/Functions/Src/app_func_stimulation.c,442,missing line,pulseWave1.pwm_pulse_width_us = stimulus_waveform.pulseWidth_us;,(removed),caught,timing impedance handover,yes,missed
+645287ff75,App/Functions/Src/app_func_stimulation.c,443,arithmetic,pulseWave1.pwm_period_us = stimulus_waveform.pulsePeriod_us / 2;,pulseWave1.pwm_period_us = stimulus_waveform.pulsePeriod_us * 2;,caught,timing amplitude ramp impedance handover,yes,missed
+15fe53dfdf,App/Functions/Src/app_func_stimulation.c,445,arithmetic,pulseWave1.train_period_us = (stimulus_waveform.trainOnDuration_ms + stimulus_waveform.trainOffDuration_ms) * 1000;,pulseWave1.train_period_us = (stimulus_waveform.trainOnDuration_ms - stimulus_waveform.trainOffDuration_ms) * 1000;,caught,timing ramp,yes,missed
+ca19674585,App/Functions/Src/app_func_stimulation.c,445,off by one,pulseWave1.train_period_us = (stimulus_waveform.trainOnDuration_ms + stimulus_waveform.trainOffDuration_ms) * 1000;,pulseWave1.train_period_us = (stimulus_waveform.trainOnDuration_ms + stimulus_waveform.trainOffDuration_ms) * 1001;,caught,timing,yes,missed
+7a6a760197,App/Functions/Src/app_func_stimulation.c,446,off by one,pulseWave1.train_on_duration_us = stimulus_waveform.trainOnDuration_ms * 1000;,pulseWave1.train_on_duration_us = stimulus_waveform.trainOnDuration_ms * 1001;,caught,timing,yes,missed
+826c272b8f,App/Functions/Src/app_func_stimulation.c,446,missing line,pulseWave1.train_on_duration_us = stimulus_waveform.trainOnDuration_ms * 1000;,(removed),caught,polarity timing amplitude ramp impedance handover,yes,missed
+aa04dcb0bf,App/Functions/Src/app_func_stimulation.c,449,off by one,"__HAL_TIM_SET_AUTORELOAD(&HANDLE_PULSE1_TIM, pulseWave1.pwm_period_us - 1);","__HAL_TIM_SET_AUTORELOAD(&HANDLE_PULSE1_TIM, pulseWave1.pwm_period_us - 2);",missed,,no,missed
+04027c4153,App/Functions/Src/app_func_stimulation.c,450,missing line,"__HAL_TIM_SET_COMPARE(&HANDLE_PULSE1_TIM, TIM_CHANNEL_1, pulseWave1.pwm_pulse_width_us);",(removed),missed,,no,missed
+e338ac4ba5,App/Functions/Src/app_func_stimulation.c,486,missing line,pulseWave1.is_positive 		= true;,(removed),caught,polarity handover,yes,missed
+6def1f208f,App/Functions/Src/app_func_stimulation.c,487,missing line,pulseWave1.pause_output 	= false;,(removed),missed,,no,missed
+6d966fb3dd,App/Functions/Src/app_func_stimulation.c,490,missing line,pulseWave1.train_period_us = pulseWave1.train_on_duration_us;,(removed),missed,,no,missed
+336bfe9c49,App/Functions/Src/app_func_stimulation.c,493,wrong channel,pulseWave1.sel_positive 	= stimSel.sel_ch;,pulseWave1.sel_negative 	= stimSel.sel_ch;,caught,polarity timing impedance handover,yes,missed
+71ad6e7d7b,App/Functions/Src/app_func_stimulation.c,493,missing line,pulseWave1.sel_positive 	= stimSel.sel_ch;,(removed),caught,polarity timing impedance handover,yes,missed
+de9a8c8ff1,App/Functions/Src/app_func_stimulation.c,495,wrong channel,pulseWave1.sel_negative.ch1 = !pulseWave1.sel_positive.ch1;,pulseWave1.sel_negative.ch2 = !pulseWave1.sel_positive.ch1;,caught,polarity timing impedance handover,yes,missed
+ab91c46af1,App/Functions/Src/app_func_stimulation.c,495,wrong channel,pulseWave1.sel_negative.ch1 = !pulseWave1.sel_positive.ch1;,pulseWave1.sel_negative.ch1 = !pulseWave1.sel_negative.ch1;,caught,polarity impedance handover,yes,missed
+46452cead1,App/Functions/Src/app_func_stimulation.c,496,wrong channel,pulseWave1.sel_negative.ch2 = !pulseWave1.sel_positive.ch2;,pulseWave1.sel_negative.ch2 = !pulseWave1.sel_positive.ch3;,caught,polarity impedance handover,yes,missed
+ef9bb8a31f,App/Functions/Src/app_func_stimulation.c,496,missing line,pulseWave1.sel_negative.ch2 = !pulseWave1.sel_positive.ch2;,(removed),caught,polarity impedance handover,yes,missed
+b14dade061,App/Functions/Src/app_func_stimulation.c,497,wrong channel,pulseWave1.sel_negative.ch3 = !pulseWave1.sel_positive.ch3;,pulseWave1.sel_negative.ch3 = !pulseWave1.sel_positive.ch4;,caught,polarity impedance handover,yes,missed
+8f6ba81e9f,App/Functions/Src/app_func_stimulation.c,498,wrong channel,pulseWave1.sel_negative.ch4 = !pulseWave1.sel_positive.ch4;,pulseWave1.sel_positive.ch4 = !pulseWave1.sel_positive.ch4;,caught,polarity impedance handover,yes,missed
+4e8b9ddbad,App/Functions/Src/app_func_stimulation.c,498,missing line,pulseWave1.sel_negative.ch4 = !pulseWave1.sel_positive.ch4;,(removed),caught,polarity impedance handover,yes,missed
+5ca13aeb7b,App/Functions/Src/app_func_stimulation.c,499,wrong channel,pulseWave1.sel_negative.encl = !pulseWave1.sel_positive.encl;,pulseWave1.sel_negative.encl = !pulseWave1.sel_negative.encl;,caught,polarity impedance handover,yes,missed
+72ef64ad2d,App/Functions/Src/app_func_stimulation.c,501,missing line,pulseWave1.sel_discharge.ch1 = STIM_SEL_CH1_SINK_CH1;,(removed),missed,,no,missed
+e9564ec335,App/Functions/Src/app_func_stimulation.c,502,wrong channel,pulseWave1.sel_discharge.ch2 = STIM_SEL_CH2_SINK_CH2;,pulseWave1.sel_discharge.ch3 = STIM_SEL_CH2_SINK_CH2;,missed,,no,missed
+9e5e9b86bb,App/Functions/Src/app_func_stimulation.c,504,missing line,pulseWave1.sel_discharge.ch4 = STIM_SEL_CH4_SINK_CH4;,(removed),missed,,no,missed
+ce079c0d25,App/Functions/Src/app_func_stimulation.c,507,off by one,"memset(&pulseWave1.sel_enabled, 0, sizeof(Stim_Sel_Ch_t));","memset(&pulseWave1.sel_enabled, 1, sizeof(Stim_Sel_Ch_t));",missed,,no,missed
+623075d427,App/Functions/Src/app_func_stimulation.c,508,true/false,if (srcSnk.src1 == true) {,if (srcSnk.src1 == false) {,caught,polarity timing handover,yes,missed
+20bc090985,App/Functions/Src/app_func_stimulation.c,509,comparison,if (stimSel.stimA == STIMA_SEL_STIM1) {,if (stimSel.stimA != STIMA_SEL_STIM1) {,caught,polarity timing impedance switching handover,yes,missed
+dd47e572d1,App/Functions/Src/app_func_stimulation.c,509,wrong channel,if (stimSel.stimA == STIMA_SEL_STIM1) {,if (stimSel.stimA == STIMA_SEL_STIM2) {,caught,polarity timing impedance switching handover,yes,missed
+02e32de305,App/Functions/Src/app_func_stimulation.c,510,wrong channel,pulseWave1.sel_enabled.ch1 = srcSnk.snk1;,pulseWave1.sel_enabled.ch2 = srcSnk.snk1;,caught,polarity timing impedance switching handover,yes,missed
+b2f0adaf53,App/Functions/Src/app_func_stimulation.c,510,wrong channel,pulseWave1.sel_enabled.ch1 = srcSnk.snk1;,pulseWave1.sel_enabled.ch1 = srcSnk.snk2;,caught,polarity impedance handover,yes,missed
+8f0ecda73b,App/Functions/Src/app_func_stimulation.c,510,missing line,pulseWave1.sel_enabled.ch1 = srcSnk.snk1;,(removed),caught,polarity timing impedance switching handover,yes,missed
+ca91e0fae1,App/Functions/Src/app_func_stimulation.c,511,wrong channel,pulseWave1.sel_enabled.ch2 = srcSnk.snk2;,pulseWave1.sel_enabled.ch3 = srcSnk.snk2;,caught,polarity timing impedance switching handover,yes,missed
+301fd6cf49,App/Functions/Src/app_func_stimulation.c,511,wrong channel,pulseWave1.sel_enabled.ch2 = srcSnk.snk2;,pulseWave1.sel_enabled.ch2 = srcSnk.snk3;,caught,polarity timing impedance switching handover,yes,missed
+41248b32bd,App/Functions/Src/app_func_stimulation.c,514,wrong channel,if (stimSel.stimB == STIMB_SEL_STIM1) {,if (stimSel.stimB == STIMB_SEL_STIM2) {,caught,polarity impedance switching handover,yes,missed
+e0a1b9404d,App/Functions/Src/app_func_stimulation.c,515,missing line,pulseWave1.sel_enabled.ch3 = srcSnk.snk3;,(removed),caught,polarity impedance switching handover,yes,missed
+3508dd8625,App/Functions/Src/app_func_stimulation.c,516,wrong channel,pulseWave1.sel_enabled.ch4 = srcSnk.snk4;,pulseWave1.sel_enabled.ch1 = srcSnk.snk4;,caught,polarity timing impedance switching handover,yes,missed
+80f6661143,App/Functions/Src/app_func_stimulation.c,521,comparison,if (pulseWave1.pwm_period_us >= BER_HI_TIME_US) {,if (pulseWave1.pwm_period_us > BER_HI_TIME_US) {,missed,,no,missed
+6f8f33660b,App/Functions/Src/app_func_stimulation.c,523,comparison,if (switching_time < pulseWave1.pwm_pulse_width_us) {,if (switching_time <= pulseWave1.pwm_pulse_width_us) {,missed,,no,missed
+f69c0264fd,App/Functions/Src/app_func_stimulation.c,528,off by one,"__HAL_TIM_SET_AUTORELOAD(&HANDLE_PULSE1_TIM, pulseWave1.pwm_period_us - 1);","__HAL_TIM_SET_AUTORELOAD(&HANDLE_PULSE1_TIM, pulseWave1.pwm_period_us - 2);",caught,timing,yes,missed
+c6865c3533,App/Functions/Src/app_func_stimulation.c,532,missing line,"HAL_ERROR_CHECK(HAL_TIM_PWM_Start_IT(&HANDLE_PULSE1_TIM, TIM_CH_PULSE1_TO_LOW));",(removed),caught,polarity amplitude ramp handover,yes,missed
+1e9759224f,App/Functions/Src/app_func_stimulation.c,535,missing line,"HAL_ERROR_CHECK(HAL_TIM_OC_Start_IT(&HANDLE_PULSE1_TIM, TIM_CH_PULSE1_BEF_HI));",(removed),caught,polarity timing handover,yes,missed
+aab8fd85d5,App/Functions/Src/app_func_stimulation.c,538,true/false,pulseWave1.is_running = true;,pulseWave1.is_running = false;,caught,impedance stop handover,yes,missed
+ffb39cdce3,App/Functions/Src/app_func_stimulation.c,538,missing line,pulseWave1.is_running = true;,(removed),caught,impedance stop handover,yes,missed
+9ea2950f79,App/Functions/Src/app_func_stimulation.c,637,off by one,uint32_t arr = __HAL_TIM_GET_AUTORELOAD(&HANDLE_PULSE1_TIM) + 1;,uint32_t arr = __HAL_TIM_GET_AUTORELOAD(&HANDLE_PULSE1_TIM) + 2;,caught,timing,yes,missed
+a22af2c0f9,App/Functions/Src/app_func_stimulation.c,640,arithmetic,pulseWave1.train_timer_us = (pulseWave1.train_timer_us + arr) % pulseWave1.train_period_us;,pulseWave1.train_timer_us = (pulseWave1.train_timer_us - arr) % pulseWave1.train_period_us;,caught,polarity timing handover,yes,missed
+0b8efb498b,App/Functions/Src/app_func_stimulation.c,642,arithmetic,if (curr_timer < pulseWave1.train_on_duration_us && !pulseWave1.pause_output) {,if (curr_timer < pulseWave1.train_on_duration_us || !pulseWave1.pause_output) {,caught,timing,yes,missed
+73f37441a1,App/Functions/Src/app_func_stimulation.c,644,wrong channel,"sel_ch_srcsnk_set(pulseWave1.sel_positive, pulseWave1.sel_enabled);","sel_ch_srcsnk_set(pulseWave1.sel_negative, pulseWave1.sel_enabled);",caught,polarity switching handover,yes,missed
+9de08a6c01,App/Functions/Src/app_func_stimulation.c,644,missing line,"sel_ch_srcsnk_set(pulseWave1.sel_positive, pulseWave1.sel_enabled);",(removed),caught,polarity timing switching handover,yes,missed
+05ceee2fff,App/Functions/Src/app_func_stimulation.c,646,missing line,"imp_sel_set(pulseWave1.sel_positive, pulseWave1.sel_enabled);",(removed),caught,switching,yes,missed
+a8fc928025,App/Functions/Src/app_func_stimulation.c,652,wrong channel,"imp_sel_set(pulseWave1.sel_negative, pulseWave1.sel_enabled);","imp_sel_set(pulseWave1.sel_positive, pulseWave1.sel_enabled);",caught,switching,yes,missed
+faba681591,App/Functions/Src/app_func_stimulation.c,657,missing line,"sel_ch_srcsnk_set(pulseWave1.sel_discharge, pulseWave1.sel_enabled);",(removed),missed,,yes,missed
+005f75bd05,App/Functions/Src/app_func_stimulation.c,663,comparison,else if (state == TO_LOW) {,else if (state != TO_LOW) {,caught,polarity amplitude ramp handover,yes,missed
+6c379c62ed,App/Functions/Src/app_func_stimulation.c,665,missing line,"sel_ch_srcsnk_set(pulseWave1.sel_discharge, pulseWave1.sel_enabled);",(removed),caught,polarity,yes,missed
+aa92c88da7,App/Functions/Src/app_func_stimulation.c,669,off by one,"if (memcmp(&pulseWave1.ramp, &(Ramp_t){0}, sizeof(Ramp_t)) != 0) {","if (memcmp(&pulseWave1.ramp, &(Ramp_t){1}, sizeof(Ramp_t)) != 0) {",missed,,no,caught
+dc4be2d4e3,App/Functions/Src/app_func_stimulation.c,671,arithmetic,pulseWave1.ramp.timer_us = (pulseWave1.ramp.timer_us + arr) % pulseWave1.ramp.period_us;,pulseWave1.ramp.timer_us = (pulseWave1.ramp.timer_us - arr) % pulseWave1.ramp.period_us;,caught,amplitude ramp,yes,missed
+5e2b863189,App/Functions/Src/app_func_stimulation.c,671,missing line,pulseWave1.ramp.timer_us = (pulseWave1.ramp.timer_us + arr) % pulseWave1.ramp.period_us;,(removed),caught,amplitude ramp,yes,caught
+aaaa2f38cf,App/Functions/Src/app_func_stimulation.c,673,comparison,if (pulseWave1.ramp.timer_us >= pulseWave1.ramp.rampUpStart_us && pulseWave1.ramp.timer_us < pulseWave1.ramp.rampUpEnd_us) {,if (pulseWave1.ramp.timer_us >= pulseWave1.ramp.rampUpStart_us && pulseWave1.ramp.timer_us <= pulseWave1.ramp.rampUpEnd_us) {,missed,,no,missed
+47aa63bedb,App/Functions/Src/app_func_stimulation.c,673,arithmetic,if (pulseWave1.ramp.timer_us >= pulseWave1.ramp.rampUpStart_us && pulseWave1.ramp.timer_us < pulseWave1.ramp.rampUpEnd_us) {,if (pulseWave1.ramp.timer_us >= pulseWave1.ramp.rampUpStart_us || pulseWave1.ramp.timer_us < pulseWave1.ramp.rampUpEnd_us) {,caught,amplitude ramp,yes,missed
+ec6a326263,App/Functions/Src/app_func_stimulation.c,677,comparison,else if (pulseWave1.ramp.timer_us >= pulseWave1.ramp.rampUpEnd_us && pulseWave1.ramp.timer_us < pulseWave1.ramp.rampDownStart_us) {,else if (pulseWave1.ramp.timer_us >= pulseWave1.ramp.rampUpEnd_us && pulseWave1.ramp.timer_us <= pulseWave1.ramp.rampDownStart_us) {,missed,,no,missed
+34bbceb145,App/Functions/Src/app_func_stimulation.c,677,comparison,else if (pulseWave1.ramp.timer_us >= pulseWave1.ramp.rampUpEnd_us && pulseWave1.ramp.timer_us < pulseWave1.ramp.rampDownStart_us) {,else if (pulseWave1.ramp.timer_us > pulseWave1.ramp.rampUpEnd_us && pulseWave1.ramp.timer_us < pulseWave1.ramp.rampDownStart_us) {,caught,ramp,yes,missed
+53023197af,App/Functions/Src/app_func_stimulation.c,678,missing line,ramp_amplitude = pulseWave1.ramp.max_amplitude_mV;,(removed),caught,amplitude,yes,missed
+6256e37d5d,App/Functions/Src/app_func_stimulation.c,680,arithmetic,else if (pulseWave1.ramp.timer_us >= pulseWave1.ramp.rampDownStart_us && pulseWave1.ramp.timer_us < pulseWave1.ramp.rampDownEnd_us) {,else if (pulseWave1.ramp.timer_us >= pulseWave1.ramp.rampDownStart_us || pulseWave1.ramp.timer_us < pulseWave1.ramp.rampDownEnd_us) {,missed,,no,missed
+3b6c17b04b,App/Functions/Src/app_func_stimulation.c,691,missing line,"dac_write = DAC8050x_format_get(DAC8050x_REG_DAC1, data);",(removed),caught,amplitude ramp,yes,caught
+06334f1a11,App/Functions/Src/app_func_stimulation.c,692,missing line,"bsp_sp_DAC80502_write_IT(dac_write.Register, &dac_write.Data_MSB);",(removed),caught,amplitude ramp,yes,missed
+9693a5bfaf,App/Functions/Src/app_func_stimulation.c,902,missing line,app_func_stim_stim1_stop();,(removed),caught,stop handover,yes,missed
+7c63952cff,App/Functions/Src/app_func_stimulation.c,910,true/false,app_func_stim_vdds_sup_enable(false);,app_func_stim_vdds_sup_enable(true);,caught,stop,yes,missed
+066ff0ac21,App/Functions/Src/app_func_stimulation.c,910,missing line,app_func_stim_vdds_sup_enable(false);,(removed),caught,stop,yes,missed
+80b2acabb9,App/Functions/Src/app_func_stimulation.c,911,true/false,"app_func_stim_hv_supply_set(false, false);","app_func_stim_hv_supply_set(true, false);",caught,stop,yes,missed
+1241336793,App/Functions/Src/app_func_stimulation.c,911,true/false,"app_func_stim_hv_supply_set(false, false);","app_func_stim_hv_supply_set(false, true);",caught,stop,yes,missed
+c5b70d1621,App/Functions/Src/app_func_stimulation.c,911,missing line,"app_func_stim_hv_supply_set(false, false);",(removed),caught,stop,yes,missed
+6fd9cb0ba1,App/Functions/Src/app_func_stimulation.c,913,true/false,"Current_Sources_t off = {false, false, false, false, false, false, false};","Current_Sources_t off = {true, false, false, false, false, false, false};",caught,stop,yes,missed
+3acb81c4b9,App/Functions/Src/app_func_stimulation.c,913,true/false,"Current_Sources_t off = {false, false, false, false, false, false, false};","Current_Sources_t off = {false, true, false, false, false, false, false};",caught,stop switching,yes,missed
+e17a0ca749,App/Functions/Src/app_func_stimulation.c,913,true/false,"Current_Sources_t off = {false, false, false, false, false, false, false};","Current_Sources_t off = {false, false, true, false, false, false, false};",caught,stop,yes,missed
+41960ac75f,App/Functions/Src/app_func_stimulation.c,913,true/false,"Current_Sources_t off = {false, false, false, false, false, false, false};","Current_Sources_t off = {false, false, false, false, true, false, false};",caught,stop,yes,missed
+37a836c937,App/Functions/Src/app_func_stimulation.c,913,true/false,"Current_Sources_t off = {false, false, false, false, false, false, false};","Current_Sources_t off = {false, false, false, false, false, false, true};",caught,stop,yes,missed
+297a2fda37,App/Src/app_mode_therapy_session.c,41,missing line,"app_func_para_data_get((const uint8_t*)SPID_RAMP_UP_DURATION, (uint8_t*)&ramp_up_duration_s, (uint8_t)sizeof(_Float64));",(removed),caught,ramp,yes,missed
+7b706d6173,App/Src/app_mode_therapy_session.c,43,missing line,"app_func_para_data_get((const uint8_t*)SPID_TRAIN_ON_DURATION, (uint8_t*)&train_on_duration_s, (uint8_t)sizeof(_Float64));",(removed),caught,polarity timing amplitude ramp handover,yes,missed
+195add1313,App/Src/app_mode_therapy_session.c,46,missing line,"app_func_para_data_get((const uint8_t*)SPID_SNS_ANODE_ELECTRODE_NUMBER, (uint8_t*)&sns_anode_electrode_number, (uint8_t)sizeof(_Float64));",(removed),caught,polarity timing handover,yes,missed
+b55d1656ed,App/Src/app_mode_therapy_session.c,47,missing line,"app_func_para_data_get((const uint8_t*)SPID_MAX_SAFE_AMPLITUDE, (uint8_t*)&max_safe_amplitude_mA, (uint8_t)sizeof(_Float64));",(removed),caught,amplitude ramp,yes,missed
+f7f9aab397,App/Src/app_mode_therapy_session.c,56,missing line,"app_func_para_data_set((const uint8_t*)SPID_PULSE_AMPLITUDE, (uint8_t*)&pulse_amplitude_mA);",(removed),caught,amplitude,yes,missed
+97cd7b011d,App/Src/app_mode_therapy_session.c,61,arithmetic,_Float64 pulse_period_us = 1.0 / pulse_frequency_hz * 1000000.0;,_Float64 pulse_period_us = 1.0 * pulse_frequency_hz * 1000000.0;,caught,polarity timing amplitude ramp handover,yes,missed
+6aadeb5d65,App/Src/app_mode_therapy_session.c,63,comparison,if (pulse_width_us > max_pulse_width_us) {,if (pulse_width_us >= max_pulse_width_us) {,missed,,no,missed
+fe6135a837,App/Src/app_mode_therapy_session.c,65,missing line,"app_func_para_data_set((const uint8_t*)SPID_PULSE_WIDTH, (uint8_t*)&pulse_width_us);",(removed),caught,timing,yes,missed
+b6e8c6afdb,App/Src/app_mode_therapy_session.c,71,arithmetic,".trainOnDuration_ms 	= (uint32_t)(train_on_duration_s * 1000.0),",".trainOnDuration_ms 	= (uint32_t)(train_on_duration_s / 1000.0),",caught,polarity timing amplitude ramp handover,yes,missed
+2d5696d6c7,App/Src/app_mode_therapy_session.c,72,arithmetic,".trainOffDuration_ms	= (uint32_t)(train_off_duration_s * 1000.0),",".trainOffDuration_ms	= (uint32_t)(train_off_duration_s / 1000.0),",caught,timing ramp,yes,missed
+7031b881f7,App/Src/app_mode_therapy_session.c,75,arithmetic,uint32_t rampUpDuration_ms = (uint32_t)(ramp_up_duration_s * 1000.0);,uint32_t rampUpDuration_ms = (uint32_t)(ramp_up_duration_s / 1000.0);,caught,ramp,yes,missed
+c0038bbb05,App/Src/app_mode_therapy_session.c,95,true/false,".src1 = true,",".src1 = false,",caught,polarity timing handover,yes,missed
+6e59c1ce5f,App/Src/app_mode_therapy_session.c,97,true/false,".snk1 = false,",".snk1 = true,",caught,polarity handover,yes,missed
+1600b4dabd,App/Src/app_mode_therapy_session.c,97,wrong channel,".snk1 = false,",".snk2 = false,",missed,,no,caught
+7e903e6f79,App/Src/app_mode_therapy_session.c,98,wrong channel,".snk2 = false,",".snk3 = false,",missed,,no,caught
+e06b831355,App/Src/app_mode_therapy_session.c,99,wrong channel,".snk3 = false,",".snk4 = false,",missed,,no,caught
+89b4a363df,App/Src/app_mode_therapy_session.c,100,wrong channel,".snk4 = false,",".snk1 = false,",missed,,no,caught
+cbeac835eb,App/Src/app_mode_therapy_session.c,106,wrong channel,".stimB 			= STIMB_SEL_STIM1,",".stimB 			= STIMB_SEL_STIM2,",missed,,no,missed
+f8de05c957,App/Src/app_mode_therapy_session.c,110,wrong channel,".sel_ch.ch3 	= STIM_SEL_CH3_SINK_CH3,",".sel_ch.ch4 	= STIM_SEL_CH3_SINK_CH3,",missed,,no,caught
+385a172edd,App/Src/app_mode_therapy_session.c,111,wrong channel,".sel_ch.ch4 	= STIM_SEL_CH4_SINK_CH4,",".sel_ch.ch1 	= STIM_SEL_CH4_SINK_CH4,",missed,,no,caught
+5d49d422a7,App/Src/app_mode_therapy_session.c,131,true/false,configuration.snk1 = true;,configuration.snk1 = false;,caught,polarity handover,yes,missed
+b4a76d8687,App/Src/app_mode_therapy_session.c,132,wrong channel,sel.stimA = STIMA_SEL_STIM1;,sel.stimA = STIMA_SEL_STIM2;,caught,polarity handover,yes,missed
+735739b527,App/Src/app_mode_therapy_session.c,132,missing line,sel.stimA = STIMA_SEL_STIM1;,(removed),missed,,no,missed
+845e8bd27b,App/Src/app_mode_therapy_session.c,133,wrong channel,sel.stimB = STIMB_SEL_STIM1;,sel.stimB = STIMB_SEL_STIM2;,caught,polarity handover,yes,missed
+8476e2aa79,App/Src/app_mode_therapy_session.c,133,missing line,sel.stimB = STIMB_SEL_STIM1;,(removed),missed,,no,missed
+93422a4ed5,App/Src/app_mode_therapy_session.c,137,wrong channel,configuration.snk2 = true;,configuration.snk3 = true;,caught,polarity timing handover,yes,missed
+8e9e600da7,App/Src/app_mode_therapy_session.c,137,missing line,configuration.snk2 = true;,(removed),caught,polarity timing handover,yes,missed
+2ec9892135,App/Src/app_mode_therapy_session.c,138,wrong channel,sel.stimA = STIMA_SEL_STIM1;,sel.stimA = STIMA_SEL_STIM2;,caught,polarity timing handover,yes,missed
+f31e8b6ce3,App/Src/app_mode_therapy_session.c,138,missing line,sel.stimA = STIMA_SEL_STIM1;,(removed),missed,,no,missed
+854bb137fd,App/Src/app_mode_therapy_session.c,139,wrong channel,sel.stimB = STIMB_SEL_STIM1;,sel.stimB = STIMB_SEL_STIM2;,caught,polarity handover,yes,missed
+fd50ddf209,App/Src/app_mode_therapy_session.c,140,missing line,sel.sel_ch.ch2 = STIM_SEL_CH2_STIMA;,(removed),caught,polarity timing handover,yes,missed
+62b250236b,App/Src/app_mode_therapy_session.c,143,wrong channel,configuration.snk3 = true;,configuration.snk4 = true;,caught,polarity handover,yes,missed
+da83e25389,App/Src/app_mode_therapy_session.c,144,wrong channel,sel.stimA = STIMA_SEL_STIM1;,sel.stimA = STIMA_SEL_STIM2;,caught,polarity,yes,missed
+d2db918c13,App/Src/app_mode_therapy_session.c,144,missing line,sel.stimA = STIMA_SEL_STIM1;,(removed),missed,,no,missed
+855ee90cb5,App/Src/app_mode_therapy_session.c,145,wrong channel,sel.stimB = STIMB_SEL_STIM1;,sel.stimB = STIMB_SEL_STIM2;,caught,polarity handover,yes,missed
+4f160909e1,App/Src/app_mode_therapy_session.c,145,missing line,sel.stimB = STIMB_SEL_STIM1;,(removed),missed,,no,missed
+78e937eb63,App/Src/app_mode_therapy_session.c,146,wrong channel,sel.sel_ch.ch3 = STIM_SEL_CH3_STIMB;,sel.sel_ch.ch4 = STIM_SEL_CH3_STIMB;,caught,polarity handover,yes,missed
+f77ba5319b,App/Src/app_mode_therapy_session.c,149,true/false,configuration.snk4 = true;,configuration.snk4 = false;,caught,polarity handover,yes,missed
+5a947253e9,App/Src/app_mode_therapy_session.c,149,wrong channel,configuration.snk4 = true;,configuration.snk1 = true;,caught,polarity handover,yes,missed
+7191177f97,App/Src/app_mode_therapy_session.c,149,missing line,configuration.snk4 = true;,(removed),caught,polarity handover,yes,missed
+55146ab63f,App/Src/app_mode_therapy_session.c,150,wrong channel,sel.stimA = STIMA_SEL_STIM1;,sel.stimA = STIMA_SEL_STIM2;,caught,polarity handover,yes,missed
+e530c17039,App/Src/app_mode_therapy_session.c,152,wrong channel,sel.sel_ch.ch4 = STIM_SEL_CH4_STIMB;,sel.sel_ch.ch1 = STIM_SEL_CH4_STIMB;,caught,polarity handover,yes,missed
+1c5f0713e5,App/Src/app_mode_therapy_session.c,156,wrong channel,sel.stimA = STIMA_SEL_STIM1;,sel.stimA = STIMA_SEL_STIM2;,caught,polarity handover,yes,missed
+92eb11be5f,App/Src/app_mode_therapy_session.c,157,wrong channel,sel.stimB = STIMB_SEL_STIM1;,sel.stimB = STIMB_SEL_STIM2;,caught,polarity,yes,missed
+42bb1c252d,App/Src/app_mode_therapy_session.c,158,missing line,sel.sel_ch.encl = STIM_SEL_ENCL_STIMA;,(removed),caught,polarity handover,yes,missed
+f3992c22f3,App/Src/app_mode_therapy_session.c,164,true/false,configuration.snk1 = true;,configuration.snk1 = false;,caught,polarity timing handover,yes,missed
+a622ec25c5,App/Src/app_mode_therapy_session.c,167,true/false,configuration.snk2 = true;,configuration.snk2 = false;,caught,polarity handover,yes,missed
+04624c48e9,App/Src/app_mode_therapy_session.c,170,wrong channel,configuration.snk3 = true;,configuration.snk4 = true;,caught,polarity handover,yes,missed
+ff542b9a33,App/Src/app_mode_therapy_session.c,170,missing line,configuration.snk3 = true;,(removed),caught,polarity handover,yes,missed
+16942801a9,App/Src/app_mode_therapy_session.c,173,true/false,configuration.snk4 = true;,configuration.snk4 = false;,caught,polarity handover,yes,missed
+c92c3a29d7,App/Src/app_mode_therapy_session.c,173,wrong channel,configuration.snk4 = true;,configuration.snk1 = true;,caught,polarity handover,yes,missed
+6066b4ef7d,App/Src/app_mode_therapy_session.c,176,true/false,configuration.snk5 = true;,configuration.snk5 = false;,caught,polarity handover,yes,missed
+6f5e3dff77,App/Src/app_mode_therapy_session.c,182,missing line,app_func_stim_off();,(removed),missed,,yes,missed
+7d703eb3fb,App/Src/app_mode_therapy_session.c,183,off by one,HAL_Delay(100);,HAL_Delay(101);,missed,,yes,missed
+fc52324213,App/Src/app_mode_therapy_session.c,189,true/false,"app_func_stim_hv_supply_set(true, true);","app_func_stim_hv_supply_set(false, true);",caught,polarity timing handover,yes,missed
+ff9d3d887b,App/Src/app_mode_therapy_session.c,189,true/false,"app_func_stim_hv_supply_set(true, true);","app_func_stim_hv_supply_set(true, false);",caught,polarity timing handover,yes,missed
+00b70216d9,App/Src/app_mode_therapy_session.c,190,missing line,HAL_ERROR_CHECK(app_func_stim_hv_sup_volt_set((uint16_t)HV_SUPPLY_MV));,(removed),caught,switching,yes,missed
+4b0b15e0d3,App/Src/app_mode_therapy_session.c,191,true/false,app_func_stim_vdds_sup_enable(true);,app_func_stim_vdds_sup_enable(false);,caught,polarity timing handover,yes,missed
+b3f06848ab,App/Src/app_mode_therapy_session.c,191,missing line,app_func_stim_vdds_sup_enable(true);,(removed),caught,polarity timing handover,yes,missed
+4a57faf419,App/Src/app_mode_therapy_session.c,192,missing line,HAL_Delay(100);,(removed),missed,,yes,missed
+7ac4f0eacd,App/Src/app_mode_therapy_session.c,194,missing line,HAL_ERROR_CHECK(app_func_stim_dac_init());,(removed),missed,,yes,missed
+3959ec6af9,App/Src/app_mode_therapy_session.c,195,off by one,"HAL_ERROR_CHECK(app_func_stim_dac_volt_set(0U, 0U));","HAL_ERROR_CHECK(app_func_stim_dac_volt_set(0U, 1U));",missed,,yes,missed
+74e617333f,App/Src/app_mode_therapy_session.c,195,missing line,"HAL_ERROR_CHECK(app_func_stim_dac_volt_set(0U, 0U));",(removed),missed,,yes,missed
+ff0449b525,App/Src/app_mode_therapy_session.c,196,missing line,"app_func_stim_dac1_ramp_set(rampUpDuration_ms, rampDownDuration_ms, pulseDacVoltage_mv);",(removed),caught,amplitude ramp,yes,caught
+9698ff6d5b,App/Src/app_mode_therapy_session.c,199,true/false,app_func_stim_stimulus_enable(true);,app_func_stim_stimulus_enable(false);,caught,polarity timing handover,yes,missed
+63a4d1e959,App/Src/app_mode_therapy_session.c,204,true/false,app_func_stim_mux_enable(true);,app_func_stim_mux_enable(false);,caught,polarity timing handover,yes,missed
+a4166b864b,App/Src/app_mode_therapy_session.c,204,missing line,app_func_stim_mux_enable(true);,(removed),caught,polarity timing handover,yes,missed
+8bc45a040b,App/Src/app_mode_therapy_session.c,210,true/false,therapy_session_status = true;,therapy_session_status = false;,caught,polarity timing amplitude ramp impedance stop handover,yes,missed
+6528116a79,App/Src/app_mode_therapy_session.c,211,missing line,"app_func_logs_event_write(EVENT_STIM_START, NULL);",(removed),caught,logged,yes,missed
+c733392eab,App/Src/app_mode_therapy_session.c,222,missing line,app_func_stim_off();,(removed),caught,stop,yes,missed
+727375d3dd,App/Src/app_mode_therapy_session.c,223,missing line,therapy_session_status = false;,(removed),missed,,no,missed
+afa94f3e39,App/Src/app_mode_impedance_test.c,38,missing line,"app_func_para_data_get((const uint8_t*)SPID_SNS_CATHODE_ELECTRODE_NUMBER, (uint8_t*)&sns_cathode_electrode_number, (uint8_t)sizeof(_Float64));",(removed),caught,impedance handover,yes,missed
+c975a880b5,App/Src/app_mode_impedance_test.c,39,missing line,"app_func_para_data_get((const uint8_t*)SPID_SNS_ANODE_ELECTRODE_NUMBER, (uint8_t*)&sns_anode_electrode_number, (uint8_t)sizeof(_Float64));",(removed),caught,impedance handover,yes,missed
+8b1b805077,App/Src/app_mode_impedance_test.c,51,wrong channel,".snk3 = false,",".snk4 = false,",missed,,no,caught
+7bac5fabd9,App/Src/app_mode_impedance_test.c,52,true/false,".snk4 = false,",".snk4 = true,",missed,,yes,missed
+5247f6b54d,App/Src/app_mode_impedance_test.c,52,wrong channel,".snk4 = false,",".snk1 = false,",missed,,no,caught
+4c6ea3b4c1,App/Src/app_mode_impedance_test.c,60,wrong channel,".sel_ch.ch1 	= STIM_SEL_CH1_SINK_CH1,",".sel_ch.ch2 	= STIM_SEL_CH1_SINK_CH1,",missed,,no,caught
+500a7681d1,App/Src/app_mode_impedance_test.c,61,wrong channel,".sel_ch.ch2 	= STIM_SEL_CH2_SINK_CH2,",".sel_ch.ch3 	= STIM_SEL_CH2_SINK_CH2,",missed,,no,caught
+e4d075c9db,App/Src/app_mode_impedance_test.c,62,wrong channel,".sel_ch.ch3 	= STIM_SEL_CH3_SINK_CH3,",".sel_ch.ch4 	= STIM_SEL_CH3_SINK_CH3,",missed,,no,caught
+efb856bc99,App/Src/app_mode_impedance_test.c,66,off by one,bool imp_n_sel0 = ((sns_snkN_select - 1) >> 0) & 0x01;,bool imp_n_sel0 = ((sns_snkN_select - 2) >> 0) & 0x01;,missed,,yes,missed
+df44185a61,App/Src/app_mode_impedance_test.c,67,arithmetic,bool imp_n_sel1 = ((sns_snkN_select - 1) >> 1) & 0x01;,bool imp_n_sel1 = ((sns_snkN_select + 1) >> 1) & 0x01;,missed,,yes,missed
+a4a753b3bf,App/Src/app_mode_impedance_test.c,67,off by one,bool imp_n_sel1 = ((sns_snkN_select - 1) >> 1) & 0x01;,bool imp_n_sel1 = ((sns_snkN_select - 1) >> 2) & 0x01;,missed,,yes,missed
+3496691615,App/Src/app_mode_impedance_test.c,68,arithmetic,bool imp_n_sel2 = ((sns_snkN_select - 1) >> 2) & 0x01;,bool imp_n_sel2 = ((sns_snkN_select + 1) >> 2) & 0x01;,missed,,yes,missed
+33d2d8f07b,App/Src/app_mode_impedance_test.c,74,wrong channel,sel.stimA = STIMA_SEL_STIM1;,sel.stimA = STIMA_SEL_STIM2;,caught,impedance handover,yes,missed
+ed80e74dc5,App/Src/app_mode_impedance_test.c,74,missing line,sel.stimA = STIMA_SEL_STIM1;,(removed),missed,,no,missed
+5669f54cbf,App/Src/app_mode_impedance_test.c,75,missing line,sel.stimB = STIMB_SEL_STIM1;,(removed),missed,,no,missed
+66d741135d,App/Src/app_mode_impedance_test.c,76,wrong channel,sel.sel_ch.ch1 = STIM_SEL_CH1_STIMA;,sel.sel_ch.ch2 = STIM_SEL_CH1_STIMA;,caught,impedance handover,yes,missed
+3eef88a1f3,App/Src/app_mode_impedance_test.c,76,missing line,sel.sel_ch.ch1 = STIM_SEL_CH1_STIMA;,(removed),caught,impedance handover,yes,missed
+07afebf7db,App/Src/app_mode_impedance_test.c,80,missing line,configuration.snk2 = true;,(removed),caught,impedance handover,yes,missed
+e1da6badc5,App/Src/app_mode_impedance_test.c,81,wrong channel,sel.stimA = STIMA_SEL_STIM1;,sel.stimA = STIMA_SEL_STIM2;,caught,impedance handover,yes,missed
+3bfd417f6b,App/Src/app_mode_impedance_test.c,81,missing line,sel.stimA = STIMA_SEL_STIM1;,(removed),missed,,no,missed
+5e9d433a15,App/Src/app_mode_impedance_test.c,82,wrong channel,sel.stimB = STIMB_SEL_STIM1;,sel.stimB = STIMB_SEL_STIM2;,caught,impedance handover,yes,missed
+5f682a6db1,App/Src/app_mode_impedance_test.c,82,missing line,sel.stimB = STIMB_SEL_STIM1;,(removed),missed,,no,missed
+85b6e48ce7,App/Src/app_mode_impedance_test.c,83,wrong channel,sel.sel_ch.ch2 = STIM_SEL_CH2_STIMA;,sel.sel_ch.ch3 = STIM_SEL_CH2_STIMA;,caught,impedance handover,yes,missed
+509f9f5fd1,App/Src/app_mode_impedance_test.c,83,missing line,sel.sel_ch.ch2 = STIM_SEL_CH2_STIMA;,(removed),caught,impedance handover,yes,missed
+ed0c373199,App/Src/app_mode_impedance_test.c,84,missing line,imp_p_sel  = IMPIN_P_STIMA;,(removed),missed,,no,missed
+4a6ad9489b,App/Src/app_mode_impedance_test.c,87,wrong channel,configuration.snk3 = true;,configuration.snk4 = true;,caught,impedance handover,yes,missed
+c1e19a1d1d,App/Src/app_mode_impedance_test.c,90,wrong channel,sel.sel_ch.ch3 = STIM_SEL_CH3_STIMB;,sel.sel_ch.ch4 = STIM_SEL_CH3_STIMB;,caught,impedance,yes,missed
+f7e7bd0dab,App/Src/app_mode_impedance_test.c,90,missing line,sel.sel_ch.ch3 = STIM_SEL_CH3_STIMB;,(removed),caught,impedance handover,yes,missed
+f316d5f5b7,App/Src/app_mode_impedance_test.c,94,missing line,configuration.snk4 = true;,(removed),caught,impedance handover,yes,missed
+18f72cc6cd,App/Src/app_mode_impedance_test.c,95,wrong channel,sel.stimA = STIMA_SEL_STIM1;,sel.stimA = STIMA_SEL_STIM2;,caught,impedance switching handover,yes,missed
+3c224ff493,App/Src/app_mode_impedance_test.c,95,missing line,sel.stimA = STIMA_SEL_STIM1;,(removed),missed,,no,missed
+2e54809b95,App/Src/app_mode_impedance_test.c,96,missing line,sel.stimB = STIMB_SEL_STIM1;,(removed),missed,,no,missed
+27d331e22d,App/Src/app_mode_impedance_test.c,97,missing line,sel.sel_ch.ch4 = STIM_SEL_CH4_STIMB;,(removed),caught,impedance handover,yes,missed
+3dc9f37b31,App/Src/app_mode_impedance_test.c,98,missing line,imp_p_sel  = IMPIN_P_STIMB;,(removed),missed,,yes,missed
+f55ef9206b,App/Src/app_mode_impedance_test.c,102,missing line,sel.stimA = STIMA_SEL_STIM1;,(removed),missed,,no,missed
+48177ff959,App/Src/app_mode_impedance_test.c,105,missing line,imp_p_sel  = IMPIN_P_STIMA;,(removed),missed,,no,missed
+682ab363db,App/Src/app_mode_impedance_test.c,111,true/false,configuration.snk1 = true;,configuration.snk1 = false;,caught,impedance handover,yes,missed
+840df7d12d,App/Src/app_mode_impedance_test.c,111,missing line,configuration.snk1 = true;,(removed),caught,impedance handover,yes,missed
+11416a01d5,App/Src/app_mode_impedance_test.c,114,wrong channel,configuration.snk2 = true;,configuration.snk3 = true;,caught,impedance,yes,missed
+7934aa2a75,App/Src/app_mode_impedance_test.c,114,missing line,configuration.snk2 = true;,(removed),caught,impedance handover,yes,missed
+673cc1ba61,App/Src/app_mode_impedance_test.c,117,true/false,configuration.snk3 = true;,configuration.snk3 = false;,caught,impedance handover,yes,missed
+12bcf0244f,App/Src/app_mode_impedance_test.c,117,wrong channel,configuration.snk3 = true;,configuration.snk4 = true;,caught,impedance,yes,missed
+4dd9685c2f,App/Src/app_mode_impedance_test.c,117,missing line,configuration.snk3 = true;,(removed),caught,impedance handover,yes,missed
+b6499308ef,App/Src/app_mode_impedance_test.c,120,true/false,configuration.snk4 = true;,configuration.snk4 = false;,caught,impedance handover,yes,missed
+8566f02fc7,App/Src/app_mode_impedance_test.c,120,missing line,configuration.snk4 = true;,(removed),caught,impedance handover,yes,missed
+37941b304d,App/Src/app_mode_impedance_test.c,123,true/false,configuration.snk5 = true;,configuration.snk5 = false;,caught,impedance handover,yes,missed
+cecba2acdd,App/Src/app_mode_impedance_test.c,130,off by one,"memset(impVoltageBufferA, 0, sizeof(impVoltageBufferA));","memset(impVoltageBufferA, 1, sizeof(impVoltageBufferA));",missed,,no,missed
+be24e9990d,App/Src/app_mode_impedance_test.c,131,off by one,"memset(impVoltageBufferB, 0, sizeof(impVoltageBufferB));","memset(impVoltageBufferB, 1, sizeof(impVoltageBufferB));",missed,,no,missed
+bd67a65da7,App/Src/app_mode_impedance_test.c,131,missing line,"memset(impVoltageBufferB, 0, sizeof(impVoltageBufferB));",(removed),missed,,no,missed
+fc322a3f57,App/Src/app_mode_impedance_test.c,133,missing line,bsp_wdg_refresh();,(removed),missed,,yes,missed
+cd98060b51,App/Src/app_mode_impedance_test.c,146,off by one,"HAL_ERROR_CHECK(app_func_stim_dac_volt_set(dacVoltage_mv, 0));","HAL_ERROR_CHECK(app_func_stim_dac_volt_set(dacVoltage_mv, 1));",missed,,yes,missed
+e29891d39f,App/Src/app_mode_impedance_test.c,146,missing line,"HAL_ERROR_CHECK(app_func_stim_dac_volt_set(dacVoltage_mv, 0));",(removed),caught,impedance handover,yes,missed
+8ff2d3b7fb,App/Src/app_mode_impedance_test.c,149,true/false,app_func_stim_stimulus_enable(true);,app_func_stim_stimulus_enable(false);,caught,impedance handover,yes,missed
+a34376290b,App/Src/app_mode_impedance_test.c,151,missing line,"app_func_meas_imp_sel_set(imp_n_sel0, imp_n_sel1, imp_n_sel2, imp_p_sel);",(removed),missed,,yes,caught
+198aa33617,App/Src/app_mode_impedance_test.c,152,true/false,app_func_meas_imp_enable(true);,app_func_meas_imp_enable(false);,caught,impedance handover,yes,missed
+6bb2d512c9,App/Src/app_mode_impedance_test.c,154,off by one,HAL_Delay(100);,HAL_Delay(101);,missed,,yes,missed
+f6ae972091,App/Src/app_mode_impedance_test.c,154,missing line,HAL_Delay(100);,(removed),missed,,yes,missed
+cfec274ed5,App/Src/app_mode_impedance_test.c,155,missing line,bsp_wdg_refresh();,(removed),missed,,yes,missed
+d2b37854fd,App/Src/app_mode_impedance_test.c,157,true/false,app_func_stim_mux_enable(true);,app_func_stim_mux_enable(false);,caught,impedance handover,yes,missed
+bbf604f935,App/Src/app_mode_impedance_test.c,157,missing line,app_func_stim_mux_enable(true);,(removed),caught,impedance handover,yes,missed
+60625a32e3,App/Src/app_mode_impedance_test.c,160,missing line,app_func_stim_sync();,(removed),missed,,no,missed
+303670e09d,App/Src/app_mode_impedance_test.c,161,missing line,"app_func_meas_imp_volt_meas(IMPIN_CH_P, impVoltageBufferA, periodPoints, samplingFrequency_hz);",(removed),caught,impedance handover,yes,missed
+10468ce123,App/Src/app_mode_impedance_test.c,162,missing line,app_func_stim_sync();,(removed),missed,,no,missed
+3eb4af21b9,App/Src/app_mode_impedance_test.c,165,true/false,app_func_meas_imp_enable(false);,app_func_meas_imp_enable(true);,caught,stop,yes,missed
+770960f399,App/Src/app_mode_impedance_test.c,187,arithmetic,impVoltage = impVoltageA + impVoltageB;,impVoltage = impVoltageA - impVoltageB;,caught,impedance handover,yes,missed
+0cf3386051,App/Src/app_mode_impedance_test.c,187,missing line,impVoltage = impVoltageA + impVoltageB;,(removed),caught,impedance handover,yes,caught
+20101d4d0d,App/Src/app_mode_impedance_test.c,190,missing line,app_func_logs_imped_write((uint32_t)impedance);,(removed),caught,logged,yes,missed
+fdcfc30283,App/Src/app_mode_impedance_test.c,204,missing line,"app_func_para_data_get((const uint8_t*)SPID_MIN_SAFE_IMPEDANCE, (uint8_t*)&min_safe_impedance_ohm, (uint8_t)sizeof(_Float64));",(removed),caught,impedance,yes,missed
+eff545f80b,App/Src/app_mode_impedance_test.c,208,missing line,"app_func_logs_event_write((const char*)EVENT_SHORT_CIRCUIT, NULL);",(removed),caught,impedance,yes,missed
+563b88b887,App/Src/app_mode_impedance_test.c,212,missing line,"present_max_amplitude_mA = app_func_para_val_quant_clip((const uint8_t*)SPID_MAX_SAFE_AMPLITUDE, present_max_amplitude_mA);",(removed),missed,,yes,missed
+4d076f6141,App/Src/app_mode_impedance_test.c,215,comparison,if (present_max_amplitude_mA < max_safe_amplitude_mA) {,if (present_max_amplitude_mA <= max_safe_amplitude_mA) {,missed,,no,missed
+4dff31cb03,App/Src/app_mode_impedance_test.c,222,missing line,"app_func_para_data_set((const uint8_t*)SPID_MAX_SAFE_AMPLITUDE, (uint8_t*)&max_safe_amplitude_mA);",(removed),missed,,yes,missed
+607e2dabfb,App/Src/app_mode_impedance_test.c,226,missing line,app_func_sm_impedance_timer_enable();,(removed),missed,,yes,missed
+35ac8f35ff,App/Functions/Src/app_func_measurement.c,51,true/false,"HAL_GPIO_WritePin(IMP_EN_GPIO_Port, IMP_EN_Pin, (enable)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(IMP_EN_GPIO_Port, IMP_EN_Pin, (enable)?GPIO_PIN_SET:GPIO_PIN_SET);",caught,stop,yes,missed
+98c1e59c59,App/Functions/Src/app_func_measurement.c,51,missing line,"HAL_GPIO_WritePin(IMP_EN_GPIO_Port, IMP_EN_Pin, (enable)?GPIO_PIN_SET:GPIO_PIN_RESET);",(removed),caught,impedance handover,yes,caught
+0d5efc5887,App/Functions/Src/app_func_measurement.c,63,true/false,"HAL_GPIO_WritePin(IMP_IN_N_SEL0_GPIO_Port, IMP_IN_N_SEL0_Pin, (impin_n_sel0)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(IMP_IN_N_SEL0_GPIO_Port, IMP_IN_N_SEL0_Pin, (impin_n_sel0)?GPIO_PIN_RESET:GPIO_PIN_RESET);",missed,,yes,missed
+f116445e89,App/Functions/Src/app_func_measurement.c,63,missing line,"HAL_GPIO_WritePin(IMP_IN_N_SEL0_GPIO_Port, IMP_IN_N_SEL0_Pin, (impin_n_sel0)?GPIO_PIN_SET:GPIO_PIN_RESET);",(removed),missed,,yes,caught
+c69267bb85,App/Functions/Src/app_func_measurement.c,64,true/false,"HAL_GPIO_WritePin(IMP_IN_N_SEL1_GPIO_Port, IMP_IN_N_SEL1_Pin, (impin_n_sel1)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(IMP_IN_N_SEL1_GPIO_Port, IMP_IN_N_SEL1_Pin, (impin_n_sel1)?GPIO_PIN_SET:GPIO_PIN_SET);",missed,,yes,missed
+48737c8081,App/Functions/Src/app_func_measurement.c,64,missing line,"HAL_GPIO_WritePin(IMP_IN_N_SEL1_GPIO_Port, IMP_IN_N_SEL1_Pin, (impin_n_sel1)?GPIO_PIN_SET:GPIO_PIN_RESET);",(removed),missed,,yes,caught
+694011101d,App/Functions/Src/app_func_measurement.c,65,true/false,"HAL_GPIO_WritePin(IMP_IN_N_SEL2_GPIO_Port, IMP_IN_N_SEL2_Pin, (impin_n_sel2)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(IMP_IN_N_SEL2_GPIO_Port, IMP_IN_N_SEL2_Pin, (impin_n_sel2)?GPIO_PIN_SET:GPIO_PIN_SET);",missed,,yes,missed
+e348c5d2b9,App/Functions/Src/app_func_measurement.c,65,missing line,"HAL_GPIO_WritePin(IMP_IN_N_SEL2_GPIO_Port, IMP_IN_N_SEL2_Pin, (impin_n_sel2)?GPIO_PIN_SET:GPIO_PIN_RESET);",(removed),missed,,yes,caught
+4e638485f7,App/Functions/Src/app_func_measurement.c,66,true/false,"HAL_GPIO_WritePin(IMP_IN_P_SEL_GPIO_Port, IMP_IN_P_SEL_Pin, (impin_p_sel)?GPIO_PIN_SET:GPIO_PIN_RESET);","HAL_GPIO_WritePin(IMP_IN_P_SEL_GPIO_Port, IMP_IN_P_SEL_Pin, (impin_p_sel)?GPIO_PIN_RESET:GPIO_PIN_RESET);",missed,,yes,missed
+e2fef1a27f,App/Functions/Src/app_func_measurement.c,66,missing line,"HAL_GPIO_WritePin(IMP_IN_P_SEL_GPIO_Port, IMP_IN_P_SEL_Pin, (impin_p_sel)?GPIO_PIN_SET:GPIO_PIN_RESET);",(removed),missed,,yes,caught
+fb89d5224d,App/Functions/Src/app_func_measurement.c,78,off by one,_Float64 samplingTime_s = samplingTime_us * 1e-6;,_Float64 samplingTime_s = samplingTime_us * 1e-7;,caught,impedance handover,yes,missed
+52897e43ed,App/Functions/Src/app_func_measurement.c,80,arithmetic,uint32_t samplingPoints = (uint32_t)(samplingFrequency_hz * samplingTime_s + 0.5);,uint32_t samplingPoints = (uint32_t)(samplingFrequency_hz * samplingTime_s - 0.5);,missed,,yes,missed
+48ce514415,App/Functions/Src/app_func_measurement.c,80,arithmetic,uint32_t samplingPoints = (uint32_t)(samplingFrequency_hz * samplingTime_s + 0.5);,uint32_t samplingPoints = (uint32_t)(samplingFrequency_hz / samplingTime_s + 0.5);,caught,impedance handover memory,yes,missed
+82d7e4379f,App/Functions/Src/app_func_measurement.c,83,off by one,samplingPoints = 1;,samplingPoints = 2;,missed,,no,missed
+219fac9e53,App/Functions/Src/app_func_measurement.c,83,missing line,samplingPoints = 1;,(removed),does not compile,,,
+09443ff719,App/Functions/Src/app_func_measurement.c,85,missing line,samplingPoints = ADC_MAX_SAMPLE_POINTS;,(removed),caught,impedance handover,yes,caught
+a600486f95,App/Functions/Src/app_func_measurement.c,99,missing line,"bsp_adc_single_sampling(HANDLE_ID_ADC4, channel, voltageBuffer, samplingPoints, samplingFrequency_hz);",(removed),caught,impedance handover,yes,caught
+b5ce3f7553,App/Functions/Src/app_func_measurement.c,115,off by one,_Float64 impVolt = 0;,_Float64 impVolt = 1;,missed,,yes,missed
+d0bb2dd78d,App/Functions/Src/app_func_measurement.c,117,off by one,uint8_t periodPulses = 2;,uint8_t periodPulses = 3;,caught,impedance handover,yes,missed
+cd5d7e85db,App/Functions/Src/app_func_measurement.c,119,off by one,uint16_t halfWidthPoints = widthPoints / 2;,uint16_t halfWidthPoints = widthPoints / 3;,missed,,no,missed
+8b5d84446b,App/Functions/Src/app_func_measurement.c,123,off by one,for (uint8_t pulse = 0;pulse < periodPulses;pulse++) {,for (uint8_t pulse = 1;pulse < periodPulses;pulse++) {,caught,impedance handover,yes,missed
+4dffcf928d,App/Functions/Src/app_func_measurement.c,124,missing line,maxV = 0;,(removed),caught,impedance handover,yes,caught
+838dac974b,App/Functions/Src/app_func_measurement.c,126,arithmetic,startPoint = halfWidthPoints + (halfPeriodPoints * pulse);,startPoint = halfWidthPoints - (halfPeriodPoints * pulse);,caught,crash,yes,missed
+1cbbc782eb,App/Functions/Src/app_func_measurement.c,126,missing line,startPoint = halfWidthPoints + (halfPeriodPoints * pulse);,(removed),caught,crash,yes,caught
+2c40a6090b,App/Functions/Src/app_func_measurement.c,127,missing line,stopPoint = startPoint + (halfPeriodPoints / 2);,(removed),caught,impedance handover,yes,caught
+136c3602cd,App/Functions/Src/app_func_measurement.c,129,comparison,for(uint16_t i = startPoint; i < stopPoint; i++) {,for(uint16_t i = startPoint; i <= stopPoint; i++) {,missed,,no,missed
+5065036c89,App/Functions/Src/app_func_measurement.c,130,missing line,maxV = (maxV > p_buff[i])?maxV:p_buff[i];,(removed),caught,impedance handover,yes,missed
+eb0c2e0bef,App/Functions/Src/app_func_measurement.c,133,arithmetic,impVolt += (_Float64)(maxV - minV);,impVolt += (_Float64)(maxV + minV);,caught,impedance handover,yes,missed
+edd7ab4d1f,App/Functions/Src/app_func_measurement.c,135,arithmetic,impVolt = impVolt / (_Float64)periodPulses;,impVolt = impVolt * (_Float64)periodPulses;,caught,impedance handover,yes,missed
+ac3fec7669,App/Functions/Src/app_func_measurement.c,135,missing line,impVolt = impVolt / (_Float64)periodPulses;,(removed),caught,impedance handover,yes,missed
+6118922ebd,App/Functions/Src/app_func_measurement.c,148,arithmetic,_Float64 iref = vdac_mV / 1000.0f / BSP_STIM_RREF;,_Float64 iref = vdac_mV / 1000.0f * BSP_STIM_RREF;,caught,impedance handover,yes,missed
+c4ce92e8a3,App/Functions/Src/app_func_measurement.c,152,arithmetic,_Float64 iout = iref * (BSP_MIRROR_RREF / BSP_MIRROR_ROUT);,_Float64 iout = iref * (BSP_MIRROR_RREF * BSP_MIRROR_ROUT);,caught,impedance handover,yes,missed
+e16859a337,App/Functions/Src/app_func_measurement.c,154,comparison,for (uint8_t iter = 0; iter < 20; iter++) {,for (uint8_t iter = 0; iter <= 20; iter++) {,missed,,no,missed
+56645103f7,App/Functions/Src/app_func_measurement.c,154,off by one,for (uint8_t iter = 0; iter < 20; iter++) {,for (uint8_t iter = 1; iter < 20; iter++) {,missed,,no,missed
+bb21a03bd7,App/Functions/Src/app_func_measurement.c,154,off by one,for (uint8_t iter = 0; iter < 20; iter++) {,for (uint8_t iter = 0; iter < 21; iter++) {,missed,,no,missed
+8d90c08a8f,App/Functions/Src/app_func_measurement.c,155,arithmetic,_Float64 f  = BSP_VT * logf(iref / iout) - (iout * BSP_MIRROR_ROUT - iref * BSP_MIRROR_RREF);,_Float64 f  = BSP_VT / logf(iref / iout) - (iout * BSP_MIRROR_ROUT - iref * BSP_MIRROR_RREF);,caught,impedance handover,yes,missed
+4c7869223f,App/Functions/Src/app_func_measurement.c,155,arithmetic,_Float64 f  = BSP_VT * logf(iref / iout) - (iout * BSP_MIRROR_ROUT - iref * BSP_MIRROR_RREF);,_Float64 f  = BSP_VT * logf(iref / iout) - (iout / BSP_MIRROR_ROUT - iref * BSP_MIRROR_RREF);,caught,impedance handover,yes,missed
+a2b4e2198d,App/Functions/Src/app_func_measurement.c,155,arithmetic,_Float64 f  = BSP_VT * logf(iref / iout) - (iout * BSP_MIRROR_ROUT - iref * BSP_MIRROR_RREF);,_Float64 f  = BSP_VT * logf(iref / iout) - (iout * BSP_MIRROR_ROUT - iref / BSP_MIRROR_RREF);,caught,impedance handover,yes,missed
+5c978b2313,App/Functions/Src/app_func_measurement.c,156,arithmetic,_Float64 df = -(BSP_VT / iout) - BSP_MIRROR_ROUT;,_Float64 df = -(BSP_VT / iout) + BSP_MIRROR_ROUT;,caught,impedance handover,yes,missed
+cb543dc647,App/Functions/Src/app_func_measurement.c,156,arithmetic,_Float64 df = -(BSP_VT / iout) - BSP_MIRROR_ROUT;,_Float64 df = -(BSP_VT * iout) - BSP_MIRROR_ROUT;,missed,,no,missed
+f8badec081,App/Functions/Src/app_func_measurement.c,157,arithmetic,_Float64 delta = f / df;,_Float64 delta = f * df;,caught,impedance handover,yes,missed
+e5d8d298cb,App/Functions/Src/app_func_measurement.c,160,comparison,if (fabsf(delta) < 1e-12f),if (fabsf(delta) <= 1e-12f),missed,,no,missed
+3bbaf374ed,App/Functions/Src/app_func_measurement.c,164,missing line,iout = 1e-12f;,(removed),missed,,no,missed
+460058a447,App/Functions/Src/app_func_logs.c,38,missing line,"HAL_ERROR_CHECK(HAL_RTC_GetDate(&hrtc, &curr_date, RTC_FORMAT_BIN));",(removed),caught,memory,yes,caught
+4a32de69ab,App/Functions/Src/app_func_logs.c,55,missing line,p_log_buff = log_buff_write;,(removed),caught,memory,yes,missed
+38b45cf6ef,App/Functions/Src/app_func_logs.c,61,comparison,for(uint8_t i = 0;i < sizeof(keyword) - 1U;i++) {,for(uint8_t i = 0;i <= sizeof(keyword) - 1U;i++) {,caught,memory,yes,missed
+2ca9126bb1,App/Functions/Src/app_func_logs.c,61,arithmetic,for(uint8_t i = 0;i < sizeof(keyword) - 1U;i++) {,for(uint8_t i = 0;i < sizeof(keyword) + 1U;i++) {,caught,memory,yes,missed
+d493e99557,App/Functions/Src/app_func_logs.c,61,off by one,for(uint8_t i = 0;i < sizeof(keyword) - 1U;i++) {,for(uint8_t i = 0;i < sizeof(keyword) - 2U;i++) {,caught,memory,yes,missed
+ba3e78095b,App/Functions/Src/app_func_logs.c,63,arithmetic,str_pattern[posi] 		= '0' + (timestamp[i] / 10U);,str_pattern[posi] 		= '0' - (timestamp[i] / 10U);,caught,memory,yes,missed
+510f231223,App/Functions/Src/app_func_logs.c,63,arithmetic,str_pattern[posi] 		= '0' + (timestamp[i] / 10U);,str_pattern[posi] 		= '0' + (timestamp[i] * 10U);,caught,crash,yes,missed
+b441b5c857,App/Functions/Src/app_func_logs.c,63,off by one,str_pattern[posi] 		= '0' + (timestamp[i] / 10U);,str_pattern[posi] 		= '1' + (timestamp[i] / 10U);,caught,memory,yes,missed
+62bb90b3cd,App/Functions/Src/app_func_logs.c,63,off by one,str_pattern[posi] 		= '0' + (timestamp[i] / 10U);,str_pattern[posi] 		= '0' + (timestamp[i] / 11U);,caught,memory,yes,missed
+b3005a7a85,App/Functions/Src/app_func_logs.c,63,missing line,str_pattern[posi] 		= '0' + (timestamp[i] / 10U);,(removed),caught,memory,yes,missed
+b70a2b5d8d,App/Functions/Src/app_func_logs.c,64,arithmetic,str_pattern[posi+1U] 	= '0' + (timestamp[i] % 10U);,str_pattern[posi+1U] 	= '0' - (timestamp[i] % 10U);,caught,memory,yes,missed
+e0573485d7,App/Functions/Src/app_func_logs.c,64,off by one,str_pattern[posi+1U] 	= '0' + (timestamp[i] % 10U);,str_pattern[posi+2U] 	= '0' + (timestamp[i] % 10U);,caught,memory,yes,missed
+f625149255,App/Functions/Src/app_func_logs.c,64,off by one,str_pattern[posi+1U] 	= '0' + (timestamp[i] % 10U);,str_pattern[posi+1U] 	= '1' + (timestamp[i] % 10U);,caught,memory,yes,missed
+614789257b,App/Functions/Src/app_func_logs.c,66,arithmetic,str_pattern[22] = '0' + (timestamp[6] / 100U);,str_pattern[22] = '0' - (timestamp[6] / 100U);,caught,memory,yes,missed
+276040b2bf,App/Functions/Src/app_func_logs.c,66,arithmetic,str_pattern[22] = '0' + (timestamp[6] / 100U);,str_pattern[22] = '0' + (timestamp[6] * 100U);,caught,crash,yes,missed
+e3cf585b4b,App/Functions/Src/app_func_logs.c,66,off by one,str_pattern[22] = '0' + (timestamp[6] / 100U);,str_pattern[22] = '0' + (timestamp[6] / 101U);,missed,,no,missed
+0247c5fe3b,App/Functions/Src/app_func_logs.c,66,missing line,str_pattern[22] = '0' + (timestamp[6] / 100U);,(removed),caught,memory,yes,missed
+6ba74d0197,App/Functions/Src/app_func_logs.c,67,arithmetic,str_pattern[23] = '0' + (timestamp[6] % 100U / 10U);,str_pattern[23] = '0' - (timestamp[6] % 100U / 10U);,caught,memory,yes,missed
+864322c1f7,App/Functions/Src/app_func_logs.c,67,off by one,str_pattern[23] = '0' + (timestamp[6] % 100U / 10U);,str_pattern[23] = '1' + (timestamp[6] % 100U / 10U);,caught,memory,yes,missed
+53484c1ae1,App/Functions/Src/app_func_logs.c,67,off by one,str_pattern[23] = '0' + (timestamp[6] % 100U / 10U);,str_pattern[23] = '0' + (timestamp[6] % 100U / 11U);,missed,,no,missed
+c9da14e7e3,App/Functions/Src/app_func_logs.c,68,off by one,str_pattern[24] = '0' + (timestamp[6] % 10U);,str_pattern[25] = '0' + (timestamp[6] % 10U);,caught,memory,yes,missed
+c2c967cce7,App/Functions/Src/app_func_logs.c,68,off by one,str_pattern[24] = '0' + (timestamp[6] % 10U);,str_pattern[24] = '0' + (timestamp[7] % 10U);,caught,memory,yes,caught
+27013c1e77,App/Functions/Src/app_func_logs.c,71,off by one,return (uint16_t)(sizeof(str_pattern) - 1U);,return (uint16_t)(sizeof(str_pattern) - 2U);,caught,memory,yes,missed
+b44525e595,App/Functions/Src/app_func_logs.c,115,missing line,offset += LEN_EVENT_TYPE_STR;,(removed),caught,memory,yes,missed
+dae71af5cb,App/Functions/Src/app_func_logs.c,120,missing line,"app_func_logs_write(log_buff_write, offset);",(removed),caught,memory,yes,caught

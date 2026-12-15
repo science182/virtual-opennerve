@@ -1,0 +1,26 @@
+anode,cathode,result
+CH1,CH1,no current path
+CH1,CH2,two phases
+CH1,CH3,one phase
+CH1,CH4,one phase
+CH1,ENCL,two phases
+CH2,CH1,two phases
+CH2,CH2,no current path
+CH2,CH3,one phase
+CH2,CH4,one phase
+CH2,ENCL,two phases
+CH3,CH1,one phase
+CH3,CH2,one phase
+CH3,CH3,no current path
+CH3,CH4,two phases
+CH3,ENCL,one phase
+CH4,CH1,one phase
+CH4,CH2,one phase
+CH4,CH3,two phases
+CH4,CH4,no current path
+CH4,ENCL,one phase
+ENCL,CH1,two phases
+ENCL,CH2,two phases
+ENCL,CH3,one phase
+ENCL,CH4,one phase
+ENCL,ENCL,no current path

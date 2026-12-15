@@ -46,3 +46,18 @@ def test_high_impedance_is_never_reported():
             s = firmware.Stimulator(SP13=limit)
             s.therapy_starts_after_impedance_test(ohm)
             assert s.facts()["highs_logged"] == 0 and s.get("SP13") == limit
+
+
+def test_dead_short_leaves_an_invalid_limit_that_caps_nothing():
+    s = firmware.Stimulator(SP02=5.0, SP13=0.5)
+    s.run(4)
+    assert s.get("SP02") == 0.5                                     # normally capped
+
+    s = firmware.Stimulator(SP02=5.0, SP13=0.5)
+    assert not s.therapy_starts_after_impedance_test(0)             # blocked while the short is in the log
+    s.therapy_starts_after_impedance_test(1000)
+    limit = s.get("SP13")
+    assert limit != limit                                           # still not a number after a good reading
+
+    s = firmware.Stimulator(SP02=5.0, SP13=limit)                   # the same settings with an empty log
+    assert s.run(4) is not None and s.get("SP02") == 5.0            # starts, uncapped

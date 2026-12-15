@@ -1,4 +1,4 @@
-"""Draws the figures from fresh runs and results/planted_final.csv. Run: python firmware_check/figures.py"""
+"""Draws the figures from fresh runs and results/planted_*.csv. Run: python firmware_check/figures.py"""
 import csv
 import json
 import os
@@ -84,8 +84,8 @@ out = [float(x) for x in r[:, 1, 6]]
     fig.savefig(OUT / "2_ramp.png")
 
 
-def caught():
-    rows = [x for x in csv.DictReader(open(HERE.parent / "results/planted_final.csv")) if x["result"] != "does not compile" and x["changes_behaviour"] == "yes"]
+def caught(which, title, note, name):
+    rows = [x for x in csv.DictReader(open(HERE.parent / f"results/planted_{which}.csv")) if x["result"] != "does not compile" and x["changes_behaviour"] == "yes"]
     kinds = sorted({x["kind"] for x in rows}, key=lambda k: np.mean([x["result"] == "caught" for x in rows if x["kind"] == k]))
     groups = [(k, [x for x in rows if x["kind"] == k]) for k in kinds] + [("ALL", rows)]
     fig, ax = plt.subplots(figsize=(7, 4.2))
@@ -102,9 +102,9 @@ def caught():
     ax.set_axisbelow(True)
     ax.spines["left"].set_visible(False)
     ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(0, -0.08), ncols=2)
-    ax.set_title("Planted mistakes caught, by type of mistake", fontsize=12, fontweight="bold")
-    fig.text(0.01, -0.07, f"{len(rows)} held-out mistakes that change what the firmware does, scored once after the rules were frozen.", color=SOFT, fontsize=8)
-    fig.savefig(OUT / "3_caught.png")
+    ax.set_title(title, fontsize=12, fontweight="bold")
+    fig.text(0.01, -0.07, f"{len(rows)} {note}", color=SOFT, fontsize=8)
+    fig.savefig(OUT / f"{name}.png")
 
 
 if __name__ == "__main__":
@@ -113,4 +113,7 @@ if __name__ == "__main__":
         roots = (("Original", REPO), ("Fixed", fixes.make_copy(d)))
         pulses(roots)
         ramp(roots)
-    caught()
+    caught("final", "Planted mistakes caught, by type of mistake",
+           "held-out mistakes that change what the firmware does, scored once after the rules were frozen.", "3_caught")
+    caught("new", "New types of mistake caught",
+           "mistakes of types not used before, scored once after the rules were frozen.", "4_caught_new")

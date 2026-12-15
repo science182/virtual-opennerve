@@ -37,3 +37,12 @@ def test_overlapping_ramps_drop_suddenly():
 
 def test_log_timestamp_writes_past_its_buffer():
     assert "stack-buffer-overflow" in study.log_overflow()
+
+
+def test_high_impedance_is_never_reported():
+    """A broken lead reads far above any load, but the test compares the current with itself."""
+    for limit in (0.5, 1.0, 3.0, 5.0):
+        for ohm in (1000, 10_000, 1e9):
+            s = firmware.Stimulator(SP13=limit)
+            s.therapy_starts_after_impedance_test(ohm)
+            assert s.facts()["highs_logged"] == 0 and s.get("SP13") == limit

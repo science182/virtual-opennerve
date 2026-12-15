@@ -1,4 +1,4 @@
-"""Candidate fixes for the seven findings, applied to a private copy. The original repository is never changed.
+"""Candidate fixes for the findings, applied to a private copy. The original repository is never changed.
 
 These are suggestions for the OpenNerve team to judge. They pass the rules in rules.py on a computer only.
 """
@@ -42,6 +42,7 @@ FIXES = {
 	pulseWave1.ramp.rampUpDuration_us 	= ramp_up_duration_ms * 1000;
 """)],
     7: [(LOGS, "for(uint8_t i = 0;i < sizeof(timestamp);i++) {", "for(uint8_t i = 0;i < sizeof(keyword) - 1U;i++) {")],
+    8: [(IMP, "	if (present_max_amplitude_mA != max_safe_amplitude_mA) {", "	if (impedance > 0.0 && present_max_amplitude_mA != max_safe_amplitude_mA) {")],
 }
 
 

@@ -128,9 +128,10 @@ class Stimulator(_Library):
         return self.lib.st_still_on()
 
     def facts(self):
-        f = (ctypes.c_double * 7)()
+        f = (ctypes.c_double * 14)()
         self.lib.st_facts(f)
-        return dict(zip(("switched_live", "supply_v", "starts_logged", "stops_logged", "impedances_logged", "source2_used", "wrong_electrode"), f))
+        return dict(zip(("switched_live", "supply_v", "starts_logged", "stops_logged", "impedances_logged", "source2_used", "wrong_electrode",
+                         "longest_gap_ms", "settle_ms", "step_ms", "connected_unready", "connected_live", "output_b_used", "highs_logged"), f))
 
     def history(self):
         return self.lib.st_history()

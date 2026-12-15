@@ -3,8 +3,9 @@
 Every mistake the operators below can make in the listed functions is used. Mistakes are split in two by a hash:
 "tune" (rules.py may be improved by looking at these) and "final" (scored once, after rules.py is frozen).
 
-Run: python firmware_check/plant.py tune|final
+Run: python firmware_check/plant.py tune|final|new
 """
+import collections
 import concurrent.futures
 import csv
 import hashlib
@@ -60,22 +61,71 @@ def functions(text, names):
     return lines, inside
 
 
+# A second set of mistake types, added after the first set had been used up. rules.py was frozen before these were scored.
+MIXED_UP = [("anode", "cathode"), ("ramp_up", "ramp_down"), ("rampUp", "rampDown"), ("train_on", "train_off"), ("trainOn", "trainOff"),
+            ("Width", "Period"), ("width", "period"), ("BufferA", "BufferB"), ("impVoltageA", "impVoltageB"), ("snkP", "snkN"), ("maxV", "minV"),
+            ("sel_ch_snk_set", "sel_ch_src_set"), ("stimA", "stimB"), ("Minutes", "Hours"), ("Month", "Date"), ("startPoint", "stopPoint")]
+NEW_OPERATORS = {
+    "wrong variable": [(re.escape(x), y) for a, b in MIXED_UP for x, y in ((a, b), (b, a))],
+    "wrong units": [(r"\b1000000(?=\D)", "1000"), (r"\b1000(?![0-9])", "100"), (r"\b1000(?![0-9])", "10000")],
+    "narrow type": [(r"\buint32_t\b", "uint16_t"), (r"\buint16_t\b", "uint8_t"), (r"\b_Float64\b(?!\))", "int")],
+    "inverted condition": [(r"if \((?!.*[!=]=)(.*)\)(\s*\{?)$", lambda m: f"if (!({m[1]})){m[2]}")],
+}
+STATEMENT = re.compile(r"^(\s+)(?!return|break|uint|int|bool|_Float64|char|const|static|RTC_|DAC8|Stim|Current)\w[\w.\->\[\]]*\s*(\(.*\)|[-+*]?=.*);$")
+
+
+def new_mistakes(root):
+    old = {(m["file"], m["line"], m["new"]) for m in mistakes(root)}
+    out = {}
+
+    def add(file, line, kind, code, edits, new):
+        if (file, line + 1, new) not in old and new != code.strip():
+            out[file, line + 1, new] = {"file": file, "line": line + 1, "kind": kind, "old": code.strip(), "new": new, "edits": edits}
+    for file, names in SCOPE.items():
+        lines, usable = usable_lines(root, file, names)
+        settings = sorted({x for code in usable.values() for x in re.findall(r"SPID_\w+", code)})
+        for i, code in usable.items():
+            for kind, rules in NEW_OPERATORS.items():
+                for pattern, new in rules:
+                    for m in re.finditer(pattern, code):
+                        text = code[:m.start()] + (new(m) if callable(new) else new) + code[m.end():]
+                        add(file, i, kind, code, {i: text}, text.strip())
+            for m in re.finditer(r"SPID_\w+", code):
+                text = code[:m.start()] + settings[(settings.index(m[0]) + 1) % len(settings)] + code[m.end():]
+                add(file, i, "wrong setting", code, {i: text}, text.strip())
+            if STATEMENT.match(code):
+                add(file, i, "repeated line", code, {i: code + " " + code.strip()}, code.strip() + " " + code.strip())
+                after = usable.get(i + 1, "")
+                if STATEMENT.match(after) and after != code and STATEMENT.match(after)[1] == STATEMENT.match(code)[1]:
+                    add(file, i, "swapped lines", code, {i: after, i + 1: code}, after.strip() + " " + code.strip())
+    for (file, line, new), m in out.items():
+        m["id"], m["half"] = hashlib.sha256(f"{file}:{line}:{new}".encode()).hexdigest()[:10], "new"
+    return list(out.values())
+
+
+def usable_lines(root, file, names):
+    """{line number: code} for lines that these checks run."""
+    lines, inside = functions((root / FW_DIR / file).read_text(), names)
+    usable, skipping = {}, None
+    for i in inside:
+        code = re.split(r"/\*|//", lines[i])[0].rstrip()
+        if skipping:
+            skipping = None if code == skipping else skipping
+            continue
+        if code.startswith("#ifdef"):
+            skipping = "#endif"
+        elif code.strip() == "if (vnsb_en) {":
+            skipping = code[:len(code) - len(code.lstrip())] + "}"
+        if not (skipping or not code.strip() or code.strip().startswith(("case", "default", "#")) or OTHER_MODE.search(code)):
+            usable[i] = code
+    return lines, usable
+
+
 def mistakes(root):
     out = []
     for file, names in SCOPE.items():
-        lines, inside = functions((root / FW_DIR / file).read_text(), names)
-        skipping = None                                                # code these checks never run, or that is not compiled
-        for i in inside:
-            code = re.split(r"/\*|//", lines[i])[0].rstrip()
-            if skipping:
-                skipping = None if code.rstrip() == skipping else skipping
-                continue
-            if code.startswith("#ifdef"):
-                skipping = "#endif"
-            elif code.strip() == "if (vnsb_en) {":
-                skipping = code[:len(code) - len(code.lstrip())] + "}"
-            if skipping or not code.strip() or code.strip().startswith(("case", "default", "#")) or OTHER_MODE.search(code):
-                continue
+        lines, usable = usable_lines(root, file, names)
+        for i, code in usable.items():
             for kind, rules in OPERATORS.items():
                 for pattern, new in rules:
                     for m in re.finditer(pattern, code):
@@ -108,7 +158,8 @@ def try_one(m, clean, quiet, same):
         shutil.copytree(clean, root, dirs_exist_ok=True)
         path = root / FW_DIR / m["file"]
         lines = path.read_text().split("\n")
-        lines[m["line"] - 1] = m["text"]
+        for i, text in m.get("edits", {m["line"] - 1: m.get("text")}).items():
+            lines[i] = text
         path.write_text("\n".join(lines))
         ok, said = tools(root, m["file"])
         if not ok:
@@ -117,7 +168,7 @@ def try_one(m, clean, quiet, same):
         proc = subprocess.Popen([sys.executable, str(HERE / "rules.py")], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, env=env)
         try:
             text, _ = proc.communicate(timeout=240)
-            how = "" if proc.returncode in (0, 1) and len(text.splitlines()) == 12 else "crash"
+            how = "" if proc.returncode in (0, 1) and len(text.splitlines()) == 16 else "crash"
         except subprocess.TimeoutExpired:
             proc.kill()
             text, how = proc.communicate()[0], "hang"
@@ -133,8 +184,11 @@ if __name__ == "__main__":
     half = sys.argv[1]
     with tempfile.TemporaryDirectory(prefix="clean-") as d:
         clean = fixes.make_copy(d)
-        every = mistakes(clean)
+        every = new_mistakes(clean) if half == "new" else mistakes(clean)
         todo = [m for m in every if m["half"] == half]
+        if sys.argv[2:] == ["list"]:
+            print(collections.Counter(m["kind"] for m in todo))
+            sys.exit()
         if len(sys.argv) > 2:
             todo = todo[::int(sys.argv[2])]
         print(f"{len(every)} mistakes, {len(todo)} in this run", flush=True)

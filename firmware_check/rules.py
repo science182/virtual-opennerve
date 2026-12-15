@@ -179,6 +179,62 @@ def handover():
         s.stop()
 
 
+def power_up():
+    """The converter is set up after every power-up, outputs connect at zero, and supplies get time to settle.
+
+    The firmware gives no reason for its delays, so the two times below are our choice: half of what it uses today.
+    """
+    for a, c in ((2, 1), (3, 4), (1, 3)):
+        s = Stimulator(SP10=a, SP09=c)
+        s.run(6)
+        s.stop()
+        s.impedance(1000)
+        s.run(6)
+        f = s.facts()
+        for key, problem in (("connected_unready", "output connected before the converter was set up"),
+                             ("connected_live", "therapy connected with the strength already above zero"),
+                             ("output_b_used", "second converter output is not at zero")):
+            if f[key]:
+                yield f"{a}/{c}: {problem}"
+        if f["settle_ms"] < 50:
+            yield f"{a}/{c}: output connected {f['settle_ms']:.0f} ms after power"
+        if f["step_ms"] < 5:
+            yield f"{a}/{c}: supplies switched on {f['step_ms']:.0f} ms apart"
+
+
+def watchdog():
+    """Starting therapy or measuring impedance never goes 4 s without a refresh (the limit in Core/Src/iwdg.c)."""
+    s = Stimulator()
+    s.run(4)
+    s.stop()
+    s.impedance(1000)
+    if s.facts()["longest_gap_ms"] >= 4000:
+        yield f"{s.facts()['longest_gap_ms']:.0f} ms without a refresh"
+
+
+def restart():
+    """Starting again without stopping first replaces the old session."""
+    s = Stimulator(SP05=0, SP06=0)
+    for a, c, width in ((2, 1, 500), (3, 4, 200), (1, 2, 800)):
+        s.set("SP10", a), s.set("SP09", c), s.set("SP03", width)
+        r = s.run(4)
+        if r is None:
+            yield f"{a}/{c} refused"
+        elif r[2, 0, a] != 1 or r[2, 0, c] != -1 or s.timer()[1] != width:
+            yield f"{a}/{c} {width} us: old session still running"
+
+
+def safe_limit():
+    """A scheduled impedance test leaves the maximum safe strength valid and never raises it, whatever the load."""
+    for mA in (0.5, 1.0, 3.3, 5.0):
+        for ohm in (0, 300, 1000, 5000, 1e9):
+            s = Stimulator(SP13=mA)
+            s.therapy_starts_after_impedance_test(ohm)
+            got = s.get("SP13")
+            if not 0.5 <= got <= mA + 1e-9:
+                yield f"limit {mA} mA becomes {got} after a {ohm:.0f} ohm load"
+
+
 def logged():
     """Starting, stopping and measuring impedance each leave one log entry."""
     s = Stimulator()
@@ -267,7 +323,7 @@ def memory():
             yield f"accelerometer {args}: {r.stdout[:40]}"
 
 
-RULES = (polarity, timing, amplitude, ramp, impedance, stop, switching, handover, logged, settings, recording, memory)
+RULES = (polarity, timing, amplitude, ramp, impedance, stop, switching, handover, power_up, watchdog, restart, safe_limit, logged, settings, recording, memory)
 
 
 def check():

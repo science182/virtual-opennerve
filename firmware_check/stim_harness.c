@@ -222,7 +222,9 @@ void app_func_para_data_get(const uint8_t *id, uint8_t *d, uint8_t n) {
 void app_func_para_data_set(const uint8_t *id, uint8_t *d) { _Float64 v; memcpy(&v, d, sizeof v); note(204, round(v * 1000)); st_set((const char *)id, v); }
 uint8_t bsp_sp_DAC80502_write(uint8_t r, uint8_t *d) { if (r == DAC8050x_REG_GAIN) dac_ready = true; note(205 + r, d[0] * 256 + d[1]); memcpy(dac_reg[r], d, 2); return 0; }
 uint8_t bsp_sp_DAC80502_read(uint8_t r, uint8_t *d) { memcpy(d, dac_reg[r], 2); return 0; }
+#ifndef NERVE_BLOCK
 void bsp_sp_DAC80502_write_IT(uint8_t r, uint8_t *d) { note(205 + r, d[0] * 256 + d[1]); memcpy(dac_reg[r], d, 2); }
+#endif
 uint8_t bsp_sp_ISL23315T_write(uint16_t r, uint8_t d) { (void)r; (void)d; return 0; }
 uint16_t app_func_sm_current_state_get(void) { return state; }
 void app_func_sm_current_state_set(uint16_t s) { state = s; }

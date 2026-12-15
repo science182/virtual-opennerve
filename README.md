@@ -39,6 +39,7 @@ Sensor data streams over the serial port here. On the current firmware it goes o
 ## Safety rules and planted mistakes
 
 - `python firmware_check/rules.py` checks 16 rules on the firmware, such as "every pulse has its reverse". Set `OPENNERVE_FW` to check another copy.
+- `python firmware_check/block_rules.py` checks 7 more rules for nerve-block mode.
 - `firmware_check/fixes.py` holds one candidate fix per finding and applies them to a private copy.
 - `python firmware_check/plant.py final` plants small mistakes one at a time and counts how many the rules notice. `new` does the same with types of mistake added later.
 - `python firmware_check/figures.py` redraws `figures/`.

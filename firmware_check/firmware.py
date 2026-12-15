@@ -2,6 +2,7 @@
 import ctypes
 import os
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -25,6 +26,13 @@ def build(harness="harness.c", sources=SOURCES, extra=()):
     out = pathlib.Path(tempfile.mkdtemp(prefix="vnerve-")) / "firmware.so"
     inc = [HERE / "stubs", FW / "App/Config", FW / "App/Functions/Inc", FW / "App/Inc", FW / "App/Inc/DVT",
            FW / "App/Bsp/Inc", FW / "Core/Inc"]
+    if harness == "block_harness.c":         # this one runs the firmware's own converter-write function
+        text = (FW / "App/Bsp/Src/bsp_serialport.c").read_text().replace("\r\n", "\n")
+        start = text.index("static uint8_t DAC8050x_reg_addr;")
+        shared = text[start:text.index("static bool XL_en", start)]
+        body = re.search(r"(?:/\* DAC queue \*/.*?)?__weak (?:void bsp_sp_DAC80502_write_IT)\(.*?\n}\n(?:void HAL_I2C_MemTxCpltCallback.*?\n}\n)?", text, re.S)[0]
+        (out.parent / "dac_write.inc").write_text(("#define HAS_CALLBACK\n" if "TxCpltCallback" in body else "") + shared + body.replace("__weak ", ""))
+        inc.append(out.parent)
     subprocess.run(["cc", "-std=gnu11", "-shared", "-fPIC", "-g", "-w", *(["-DFW_SHARED"] if sys.platform == "darwin" else []),
                     *(["-D_Float64=double"] if sys.platform == "darwin" else []), *extra, *[f"-I{i}" for i in inc],
                     str(HERE / harness), *[str(FW / "App" / s) for s in sources], "-lm", "-o", str(out)], check=True)
@@ -80,8 +88,10 @@ class Firmware(_Library):
 class Stimulator(_Library):
     """The firmware's therapy-start and pulse code. Rows: time (us), CH1, CH2, CH3, CH4, enclosure, DAC (mV)."""
 
+    harness = "stim_harness.c"
+
     def __init__(self, **settings):
-        super().__init__("stim_harness.c", STIM_SOURCES)
+        super().__init__(self.harness, STIM_SOURCES)
         self.lib.st_history.restype = ctypes.c_uint64
         self.lib.st_open_mv.argtypes = [ctypes.c_double]
         self.lib.st_set.argtypes = [ctypes.c_char_p, ctypes.c_double]
@@ -135,3 +145,30 @@ class Stimulator(_Library):
 
     def history(self):
         return self.lib.st_history()
+
+
+class NerveBlock(Stimulator):
+    """Nerve-block mode: pulses on CH1/CH2 and a sine wave on CH3/CH4, sharing one converter over one I2C link."""
+
+    harness = "block_harness.c"
+    COLUMNS = ("t", "ch1", "ch2", "ch3", "ch4", "encl", "dac1", "dac2", "pulse_on", "guard_off")
+
+    def run(self, seconds, block=True):
+        """{column: array}, one entry per change. Times in us, dac1 and dac2 in mV. None if refused."""
+        n = int(seconds * 20000) + 1000
+        out = np.zeros((n, len(self.COLUMNS)))
+        self.lib.nb_run.argtypes = [ctypes.c_bool, ctypes.c_double, ctypes.c_void_p, ctypes.c_int]
+        used = self.lib.nb_run(block, seconds * 1e6, out.ctypes.data, n)
+        assert used < n, "too many changes to record"
+        return dict(zip(self.COLUMNS, out[:used].T)) if used else None
+
+    def delay(self, us):
+        """Time the pulse interrupt spends computing before it updates the converter."""
+        self.lib.nb_delay.argtypes = [ctypes.c_double]
+        self.lib.nb_delay(us)
+
+    def link(self):
+        """Converter updates (sent, dropped because the link was busy, sent with another update's value)."""
+        n = (ctypes.c_int * 3)()
+        self.lib.nb_link(n)
+        return tuple(n)

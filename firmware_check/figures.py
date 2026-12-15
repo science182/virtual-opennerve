@@ -16,6 +16,7 @@ import matplotlib.pyplot as plt                                                 
 sys.path.insert(0, str(pathlib.Path(__file__).parent.parent))
 from firmware import HERE, REPO                                                     # noqa: E402
 import fixes                                                                        # noqa: E402
+from rules import dac_mv                                                             # noqa: E402
 
 BLUE, ORANGE, INK, SOFT, GRID = "#257de0", "#f47230", "#191919", "#666666", "#e6e6e6"
 OUT = HERE.parent / "figures"
@@ -84,6 +85,31 @@ out = [float(x) for x in r[:, 1, 6]]
     fig.savefig(OUT / "2_ramp.png")
 
 
+def block(roots):
+    code = """
+from firmware import NerveBlock
+r = NerveBlock(SP02=0.2, SP13=0.5, SP15=2, SP17=10, SP03=1000).run(12)
+out = [[float(a), float(b)] for a, b in zip(r["t"], r["dac1"])]
+"""
+    grid = np.arange(0, 12, 0.01)
+    mA = np.linspace(0.001, 3, 3000)
+    mv = [dac_mv(x) for x in mA]
+    fig, ax = plt.subplots(figsize=(6.5, 3.2))
+    for (name, root), color in zip(roots, (BLUE, ORANGE)):
+        t, v = np.array(run(root, code)).T
+        v = v[np.searchsorted(t, grid * 1e6, "right") - 1]
+        ax.plot(grid, np.where(v > 0, np.interp(v, mv, mA), 0), color=color, lw=2, label=f"{name} firmware")
+    ax.axhline(0.5, color=SOFT, lw=1, ls="--")
+    ax.text(11.95, 0.53, "pulse safety limit", ha="right", color=SOFT, fontsize=9)
+    ax.set(xlabel="time (s)", ylabel="strength sent to pulse output (mA)", xlim=(0, 12), ylim=(0, 2.1))
+    ax.grid(axis="y", color=GRID, lw=0.8)
+    ax.tick_params(length=0)
+    ax.legend(frameon=False, loc="upper center", ncols=2)
+    ax.set_title("Nerve-block mode: pulses can get the sine wave's strength", fontsize=12, fontweight="bold")
+    fig.text(0.01, -0.14, "Pulse set to 0.2 mA, 1000 us, 5 Hz. Sine set to 2 mA, 10 Hz. Pulses pause at 10 s.\nFirmware run in software with a modelled I2C link.", color=SOFT, fontsize=8)
+    fig.savefig(OUT / "5_block.png")
+
+
 def caught(which, title, note, name):
     rows = [x for x in csv.DictReader(open(HERE.parent / f"results/planted_{which}.csv")) if x["result"] != "does not compile" and x["changes_behaviour"] == "yes"]
     kinds = sorted({x["kind"] for x in rows}, key=lambda k: np.mean([x["result"] == "caught" for x in rows if x["kind"] == k]))
@@ -113,6 +139,8 @@ if __name__ == "__main__":
         roots = (("Original", REPO), ("Fixed", fixes.make_copy(d)))
         pulses(roots)
         ramp(roots)
+    with tempfile.TemporaryDirectory() as d:
+        block((("Original", REPO), ("Fixed", fixes.make_copy(d, [*fixes.FIXES, *fixes.BLOCK_FIXES]))))
     caught("final", "Planted mistakes caught, by type of mistake",
            "held-out mistakes that change what the firmware does, scored once after the rules were frozen.", "3_caught")
     caught("new", "New types of mistake caught",

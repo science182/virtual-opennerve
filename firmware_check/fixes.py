@@ -45,6 +45,51 @@ FIXES = {
     8: [(IMP, "	if (present_max_amplitude_mA != max_safe_amplitude_mA) {", "	if (impedance > 0.0 && present_max_amplitude_mA != max_safe_amplitude_mA) {")],
 }
 
+# Nerve-block fixes are separate so that the copy used for the planted-mistake scores stays exactly as it was.
+BSP = APP + "Bsp/Src/bsp_serialport.c"
+BLOCK_FIXES = {
+    10: [(STIM, "	sineWave.train_on_duration_us = nerveBlock_waveform.trainOnDuration_ms * 1000;\n",
+          """	sineWave.train_on_duration_us = nerveBlock_waveform.trainOnDuration_ms * 1000;
+	/* start and end every train on a whole wave, so that both directions carry the same charge */
+	uint32_t off_us = sineWave.train_period_us - sineWave.train_on_duration_us;
+	uint32_t waves = (sineWave.train_on_duration_us + sineWave.period_us / 2) / sineWave.period_us;
+	sineWave.train_on_duration_us = ((waves > 0U) ? waves : 1U) * sineWave.period_us;
+	waves = (off_us + sineWave.period_us / 2) / sineWave.period_us;
+	sineWave.train_period_us = sineWave.train_on_duration_us + (((off_us > 0U) && (waves == 0U)) ? 1U : waves) * sineWave.period_us;
+""")],
+    11: [(BSP, """__weak void bsp_sp_DAC80502_write_IT(uint8_t reg_addr, uint8_t* reg_data) {
+	DAC8050x_reg_addr = reg_addr;
+	(void)memcpy((uint8_t*)DAC8050x_reg_data, reg_data, 2);
+	(void)HAL_I2C_Mem_Write_IT(&HANDLE_ISL23315T_DAC8050x_I2C, BSP_DAC80502_DEVICE_ADDR, DAC8050x_reg_addr, I2C_MEMADD_SIZE_8BIT, DAC8050x_reg_data, 2);
+}
+""", """/* DAC queue */
+static uint8_t DAC8050x_next[2][2];		/* the newest value waiting for each output */
+static bool DAC8050x_waiting[2];
+static void DAC8050x_send_next(void) {
+	for (uint8_t i = 0U; i < 2U; i++) {
+		if (DAC8050x_waiting[i] && (HAL_I2C_GetState(&HANDLE_ISL23315T_DAC8050x_I2C) == HAL_I2C_STATE_READY)) {
+			DAC8050x_reg_addr = DAC8050x_REG_DAC1 + i;
+			(void)memcpy(DAC8050x_reg_data, DAC8050x_next[i], 2);
+			if (HAL_I2C_Mem_Write_IT(&HANDLE_ISL23315T_DAC8050x_I2C, BSP_DAC80502_DEVICE_ADDR, DAC8050x_reg_addr, I2C_MEMADD_SIZE_8BIT, DAC8050x_reg_data, 2) == HAL_OK) {
+				DAC8050x_waiting[i] = false;
+			}
+		}
+	}
+}
+__weak void bsp_sp_DAC80502_write_IT(uint8_t reg_addr, uint8_t* reg_data) {
+	uint8_t i = reg_addr - DAC8050x_REG_DAC1;
+	(void)memcpy(DAC8050x_next[i], reg_data, 2);
+	DAC8050x_waiting[i] = true;
+	DAC8050x_send_next();
+}
+void HAL_I2C_MemTxCpltCallback(I2C_HandleTypeDef *hi2c) {
+	if (hi2c == &HANDLE_ISL23315T_DAC8050x_I2C) {
+		DAC8050x_send_next();
+	}
+}
+""")],
+}
+
 
 def make_copy(dest, fixes=FIXES):
     """Copies the firmware files the checks need into `dest`, applies the fixes, and returns the copy's root."""
@@ -53,7 +98,7 @@ def make_copy(dest, fixes=FIXES):
     shutil.copytree(FW / "App", fw / "App", dirs_exist_ok=True)
     shutil.copytree(FW / "Core/Inc", fw / "Core/Inc", dirs_exist_ok=True)
     for n in fixes:
-        for file, old, new in FIXES[n]:
+        for file, old, new in {**FIXES, **BLOCK_FIXES}[n]:
             text = (fw / file).read_bytes().decode("utf-8").replace("\r\n", "\n")
             if text.count(old) != 1:
                 raise ValueError(f"fix {n}: expected one match in {file}, found {text.count(old)}")

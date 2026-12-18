@@ -35,3 +35,20 @@ def test_rodent_change_during_a_pulse_leaves_it_on():
     stuck = rodent_phases(rodent((t0 + 8e4) / 1e6, DEFAULT + [(t0 - 800, 1, 7500, 90, 60, 0)]))
     calm = rodent_phases(rodent((t0 + 8e4) / 1e6, DEFAULT + [(t0 - 3000, 1, 7500, 90, 60, 0)]))
     assert stuck[:, 1].max() > 10000 and calm[:, 1].max() == 60
+
+
+def test_ministimo_fix_keeps_settings_after_restart():
+    from fixes import fixed
+    folder = fixed("ministimo_flash")
+    _, flash, _ = ministimo(1, [(1e5, "id", 7), (2e5, "current", 50)], folder=folder)
+    rows, _, after = ministimo(1, flash=flash, folder=folder)
+    assert after["current"] == 50 and after["id"] == 7 and rows[:, 3].max() == 50
+
+
+def test_rodent_fix_closes_the_window():
+    from fixes import fixed
+    folder = fixed("rodent_restart")
+    t0 = rodent_phases(rodent(0.2, DEFAULT))[3 * 2, 0]
+    for dt in range(-900, -700, 5):                  # the original's 120 us window is inside this range
+        p = rodent_phases(rodent((t0 + 8e4) / 1e6, DEFAULT + [(t0 + dt, 1, 7500, 90, 60, 0)], folder=folder))
+        assert p[:, 1].max() == 60

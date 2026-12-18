@@ -37,6 +37,7 @@ static void pass(int us) {
 		record();
 	}
 }
+uint16_t fake_ta0r(void) { return (uint16_t)now; }
 void fake_sleep(void) { do pass(1); while ((long)now % 1000 && !RF430InterruptTriggered); }
 void I2CSetup(void) {}
 void BatteryStatusSetup(void) {}

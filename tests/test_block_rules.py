@@ -10,6 +10,9 @@ import pytest
 CHECK = pathlib.Path(__file__).parent.parent / "firmware_check"
 sys.path.insert(0, str(CHECK))
 import fixes                                                                        # noqa: E402
+from firmware import FW                                                              # noqa: E402
+
+pytestmark = pytest.mark.skipif(not FW.exists(), reason="firmware source not found")
 
 ALL = [*fixes.FIXES, *fixes.BLOCK_FIXES]
 

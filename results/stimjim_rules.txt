@@ -1,0 +1,17 @@
+rule  1: ok
+rule  2: ok
+rule  3: ok
+rule  4: ok
+rule  5: ok
+rule  6: ok
+rule  7: ok
+rule  8: BROKEN
+   mode 2 on ch1 after M1,0 + V1,5000: ch1 delivers 5000 mV (mode 0) during the train
+   mode 3 on ch1 after M1,0 + V1,5000: ch1 delivers 5000 mV (mode 0) during the train
+rule  9: ok
+rule 10: ok
+rule 11: BROKEN
+   R1,2,1 + falling edge on input 1: train 2 did not run; firmware replied ['Detaching interrupt to IN1', 'Programming IN1 as output that indicates activity on output 1']; ['falling edge into a pin set as output (contention)']
+rule 12: ok
+rule 13: ok
+rule 14: ok

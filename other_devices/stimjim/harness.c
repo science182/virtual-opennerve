@@ -30,7 +30,7 @@ irq_handler_t fake_trigger_isr;
 /* ---- time, turns, script ---- */
 static uint64_t cyc, end_cyc = ~0ull, slice = CLOCK_HZ / 1000000, next_core0, core0_wake;
 static __thread int core;
-static int turn, core1_started;
+static int turn, core1_started, core0_idle;
 static pthread_mutex_t mu = PTHREAD_MUTEX_INITIALIZER;
 static pthread_cond_t cv = PTHREAD_COND_INITIALIZER;
 typedef struct { uint64_t at; int kind; int ch; int rise; char text[1100]; } ev_t;   /* kind 0 serial, 1 edge */
@@ -79,7 +79,12 @@ void pio_sm_put(PIO p, uint sm, uint32_t v) {
     } else if (v >> 16) {
         adc_cfg[ch] = (uint16_t)(v >> 16);
     } else {                                            /* a reading of the output, in ADC units */
-        adc_val[ch] = (int16_t)lround((dac_out[ch] - board_offset[ch]) * 0.6);
+        /* ADC zero error -11 units (README example). Current line: proportional to the DAC code minus the code that gives
+         * zero current. Voltage line: zero when grounded, otherwise follows the DAC. */
+        const uint pin0 = ch ? OE0_B : OE0_A, pin1 = ch ? OE1_B : OE1_A;
+        const bool grounded = ((out >> pin0) & 1) && ((out >> pin1) & 1);
+        if (adc_cfg[ch] & (1u << 10)) adc_val[ch] = (int16_t)lround(-11 + (dac_out[ch] - board_offset[ch]) * 0.6);
+        else adc_val[ch] = (int16_t)lround(-11 + (grounded ? 0 : dac_out[ch] * 0.1876));
         adc_full[ch] = true;
     }
 }
@@ -132,7 +137,7 @@ static uint64_t next_time(void) {
 }
 void fake_yield(int advance) {
     apply_sio();
-    if (core == 0) { if (core1_started) switch_to(1); return; }
+    if (core == 0) { if (core1_started) switch_to(1); core0_idle = 0; return; }
     if (advance) cyc += 6;
     run_events();
     if (cyc >= end_cyc) finish();
@@ -146,7 +151,7 @@ fake_m33_t *fake_m33(void) {
 }
 /* core1's idle loop: nothing queued and no train running, so jump to the next thing that happens */
 static void idle_check(void) {
-    if (core == 1 && !queue_get_level_unsafe(&q_core1_cmd) && !(doorbells & DOORBELL_TRAIN_RUNNING)) {
+    if (core == 1 && core0_idle && !queue_get_level_unsafe(&q_core1_cmd) && !(doorbells & DOORBELL_TRAIN_RUNNING)) {
         const uint64_t t = next_time();
         if (t > cyc + slice) { cyc = t - slice; next_core0 = cyc; }
     }
@@ -155,14 +160,14 @@ void sleep_us(uint64_t us) {
     const uint64_t until = cyc + us * 150;
     if (core == 1) { while (cyc < until) { cyc += 6; fake_yield(0); } return; }
     core0_wake = until;
-    while (cyc < until) fake_yield(0);
+    while (cyc < until) { core0_idle = 1; fake_yield(0); }
     core0_wake = 0;
 }
 int getchar_timeout_us(uint32_t us) {
     (void)us;
     if (!serial_now) {
         if (next_ev < n_ev && ev[next_ev].kind == 0 && ev[next_ev].at <= cyc) { serial_now = ev[next_ev++].text; serial_pos = 0; }
-        else { fake_yield(0); return PICO_ERROR_TIMEOUT; }
+        else { core0_idle = 1; fake_yield(0); return PICO_ERROR_TIMEOUT; }
     }
     const int c = serial_now[serial_pos++];
     if (c == '\n') serial_now = NULL;

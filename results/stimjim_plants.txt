@@ -1,0 +1,6 @@
+11 stages accepted                     -> caught by rule  6
+stage times stop accumulating          -> caught by rule  3, rule  4
+pulse count rounds down                -> caught by rule  5
+DAC code not clamped                   -> caught by rule  1
+not grounded between pulses            -> MISSED
+channel 1 gets channel 0's values      -> caught by rule  9

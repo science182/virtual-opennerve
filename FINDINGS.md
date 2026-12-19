@@ -20,6 +20,8 @@
 
 Candidate fixes for each are in `firmware_check/fixes.py`. With all of them applied, the rules pass.
 
+**Telling finding 4 apart on a bench:** a cross-bus pair should still show a *reversed* blip, from the series capacitors discharging through the load, but it should be small and fading (about 18% of the pulse with 4 x 22 uF in series per output, at 1 mA, 500 us, 1 k), not a flat full-height phase like CH1/CH2.
+
 ## MiniStiMo and RodentDBS (Rice University)
 
 - **MiniStiMo** (`715363e`): settings are saved to flash bytes 5-6 but read back from 4-5, so current and ID are lost on restart. ckemere/MiniStiMo-Firmware#8

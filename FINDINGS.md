@@ -25,7 +25,7 @@ Candidate fixes for each are in `firmware_check/fixes.py`. With all of them appl
 - **MiniStiMo** (`715363e`): settings are saved to flash bytes 5-6 but read back from 4-5, so current and ID are lost on restart. ckemere/MiniStiMo-Firmware#8
 - **RodentDBS** (`91a35eb`): a settings change arriving in a ~120 us window can leave one direction on for ~43 ms (up to 65.5 ms). kemerelab/RodentDBS#8
 
-Fixes and tests: `other_devices/fixes.py`, `tests/test_other_devices.py`.
+Fixes and tests: `other_devices/device_fixes.py`, `tests/test_other_devices.py`.
 
 ## Stimjim (Open Ephys, `80aae6c`): blind test
 

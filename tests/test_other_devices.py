@@ -41,7 +41,7 @@ def test_rodent_change_during_a_pulse_leaves_it_on():
 
 
 def test_ministimo_fix_keeps_settings_after_restart():
-    from fixes import fixed
+    from device_fixes import fixed
     folder = fixed("ministimo_flash")
     _, flash, _ = ministimo(1, [(1e5, "id", 7), (2e5, "current", 50)], folder=folder)
     rows, _, after = ministimo(1, flash=flash, folder=folder)
@@ -49,7 +49,7 @@ def test_ministimo_fix_keeps_settings_after_restart():
 
 
 def test_rodent_fix_closes_the_window():
-    from fixes import fixed
+    from device_fixes import fixed
     folder = fixed("rodent_restart")
     t0 = rodent_phases(rodent(0.2, DEFAULT))[3 * 2, 0]
     for dt in range(-900, -700, 5):                  # the original's 120 us window is inside this range

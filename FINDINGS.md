@@ -1,0 +1,40 @@
+# What the checks predict
+
+**Every item here comes from simulation.** The firmware's own C code ran unmodified, but on simulated hardware. None of it has been confirmed on a real board, and none of it is a claim that anyone was harmed. Device teams have been told before anything was posted here. Corrections are welcome as issues.
+
+## OpenNerve Gen2 IPG (CARSSCenter, firmware `3ee8bd0`)
+
+| # | Prediction | Where | Rule / test |
+|---|---|---|---|
+| 1 | Settings 4.3, 8.1, 8.6 and 9.1 read back one step low (`uint16_t` cast rounds 42.999 down). The stored value is right. | `app_mode_ble_connection.c` | `tests/test_against_firmware.py` |
+| 2 | The reply to "start sensor" is a full packet of leftover samples, numbered 0 | sensor start path | `tests/test_against_firmware.py` |
+| 3 | Accelerometer replies point at a stack buffer after it goes out of scope (AddressSanitizer) | `OP_START_ACC` | rule `memory` |
+| 4 | When anode and cathode are on different output buses (12 of 20 pairs, e.g. CH1/CH3), the reverse phase drives no current. Series capacitors are on every output. | `app_func_stim_stim1_start()` | rules `polarity`, `switching` |
+| 5 | Impedance on those same 12 pairs isn't the load's impedance (the second test pulse has no path) | impedance test | rule `impedance` |
+| 6 | If ramp-up + ramp-down is longer than train-on, the ramp-down is skipped (37 of 110 settings fall >20% in one step) | train timing | rule `ramp` |
+| 7 | Every timestamped log entry writes one byte past a buffer (AddressSanitizer) | `app_func_logs.c:64` | rule `memory` |
+| 8 | A reading of exactly 0 ohms stores NaN as the max safe amplitude, which disables the cap once the log is cleared. Probably rare. | `app_mode_impedance_test.c` | rule `safe_limit` |
+| 9 | "High impedance" is never logged (the test current is derived from the limit it's compared with) | impedance test | rule `logged` |
+| 10 | Nerve-block mode: sine trains that stop part-way restart at the same phase, so charge can be uneven (worst case fully one-sided) | nerve-block timing | block rule `balance` |
+| 11 | Nerve-block mode: pulse and sine share one 2-byte I2C buffer; an update during the ~45 us transfer can give the pulse the sine's value (0.2 mA set, ~1.7 mA out in one case) | `bsp_sp_DAC80502_write_IT()` | block rule `updates` |
+
+Candidate fixes for each are in `firmware_check/fixes.py`. With all of them applied, the rules pass.
+
+## MiniStiMo and RodentDBS (Rice University)
+
+- **MiniStiMo** (`715363e`): settings are saved to flash bytes 5-6 but read back from 4-5, so current and ID are lost on restart. ckemere/MiniStiMo-Firmware#8
+- **RodentDBS** (`91a35eb`): a settings change arriving in a ~120 us window can leave one direction on for ~43 ms (up to 65.5 ms). kemerelab/RodentDBS#8
+
+Fixes and tests: `other_devices/fixes.py`, `tests/test_other_devices.py`.
+
+## Stimjim (Open Ephys, `80aae6c`): blind test
+
+14 rules were written from the README only and committed (`89cf33b`) before the firmware was opened. 12 hold. The two that don't are README/code mismatches, not crashes:
+- `R1,2,1` (README: falling-edge trigger) makes IN1 a sync **output**.
+- Mode 3 (README: grounded) leaves a channel set by hand (`M`/`V`) at its voltage during a train.
+
+Planted mistakes: 5 of 6 caught. The miss has no effect on the output. See `tests/test_stimjim.py`, `results/stimjim_*.txt`.
+
+## How good are the checks?
+
+Planted single-line mistakes in the OpenNerve firmware, scored with the rules frozen first: 311 of 368 caught (85%) that compiled and changed behaviour, against 16 (4%) for `clang -Wall -Wextra` plus `clang --analyze`. On a second set of mistake types written afterwards: 258 of 375 (69%), tools 35 (9%). No false alarms: the fixed firmware breaks no rule in 10 of 10 runs. "Changed behaviour" is measured on a sample of settings, so these rates are upper bounds. Scripts are in `audit/`.

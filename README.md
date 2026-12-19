@@ -1,8 +1,28 @@
 # Virtual OpenNerve
 
-A simulated OpenNerve IPG, so people without a board can develop and test against the real packet protocol.
+Runs real, unmodified firmware from open-source neural stimulators on simulated hardware, then checks it against written safety rules. It started as a simulated [OpenNerve](https://github.com/CARSSCenter/OpenNerve-Implantable-Pulse-Generator) IPG, so people without a board can develop against the real packet protocol. It has also been used on three other stimulators.
 
-**Simulation only.** It never talks to a stimulator, its signals are synthetic, and it is not evidence that anything is safe for use on animals or people.
+**Simulation only.** It never talks to a stimulator, and it is not evidence that anything is safe for use on animals or people. What it finds are predictions until a real board confirms them: see [FINDINGS.md](FINDINGS.md).
+
+| Device | Firmware | Result |
+|---|---|---|
+| OpenNerve Gen2 IPG (USC) | STM32, C | 16 + 7 rules; 11 predictions; rules caught 85% of planted mistakes vs 4% for compiler warnings + static analysis |
+| MiniStiMo (Rice) | PSoC 4 BLE | settings lost on restart (issue #8) |
+| RodentDBS (Rice) | MSP430 | stuck pulse after a mistimed update (issue #8) |
+| Stimjim (Open Ephys) | RP2354B, two cores | blind test: 12 of 14 rules written beforehand hold |
+
+## Quick start
+
+```bash
+pip install numpy pytest matplotlib
+./fetch_firmware.sh                      # the exact firmware versions used, into ./firmware-sources
+OPENNERVE_FW=firmware-sources/OpenNerve-Implantable-Pulse-Generator OTHER_DEVICES=firmware-sources \
+  STIMJIM_FW=firmware-sources/stimjim/firmware python -m pytest
+```
+
+No firmware is included here; each project keeps its own license. Tests whose firmware isn't found are skipped. A C compiler with AddressSanitizer is needed (clang or gcc).
+
+## Simulated OpenNerve device
 
 ```bash
 pip install numpy pytest
@@ -45,3 +65,16 @@ Sensor data streams over the serial port here. On the current firmware it goes o
 - `python firmware_check/figures.py` redraws `figures/`.
 
 Everything here runs with fake hardware. Results are predictions until a real board confirms them.
+
+## Other devices
+
+- `other_devices/devices.py`: MiniStiMo and RodentDBS with stand-ins for the radio, timers and pins (`stubs/`).
+- `other_devices/stimjim/`: a simulated RP2354B. The two cores take turns in two threads so runs are repeatable, and time is counted in 150 MHz cycles. It also simulates the DACs, ADCs, output switches and trigger inputs. `check_rules.py` holds the frozen rules, and `plant_stimjim.py` plants mistakes to check that the rules can fail.
+
+## How this was made
+
+Written by Sujaal Gelle with substantial AI assistance (Claude). Every number in FINDINGS.md was re-derived from a fresh run (`audit/`). Rules were committed before the results they were scored on; the commit history shows the order.
+
+## License
+
+MIT for the code in this repository. The firmware it runs belongs to its authors under their own licenses.

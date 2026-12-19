@@ -5,7 +5,10 @@ import sys
 import numpy as np
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent.parent / "other_devices"))
-from devices import ministimo, rodent, rodent_phases                                 # noqa: E402
+from devices import MINI, RODENT, ministimo, rodent, rodent_phases                   # noqa: E402
+import pytest                                                                        # noqa: E402
+
+pytestmark = pytest.mark.skipif(not (MINI.exists() and RODENT.exists()), reason="Rice firmware not found")
 
 DEFAULT = [(20000, 1, 7500, 100, 60, 0)]
 

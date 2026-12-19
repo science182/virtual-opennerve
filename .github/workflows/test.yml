@@ -5,15 +5,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with:
-          repository: CARSSCenter/OpenNerve-Implantable-Pulse-Generator
-          ref: 3ee8bd022ae54cea05031b7f80ca368aceed0687
-          path: firmware
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install numpy pytest
-      - run: python -m pytest
+      - run: pip install numpy pytest matplotlib
+      - run: ./fetch_firmware.sh
+      - run: python -m pytest -q
         env:
-          OPENNERVE_FW: firmware
+          OPENNERVE_FW: firmware-sources/OpenNerve-Implantable-Pulse-Generator
+          OTHER_DEVICES: firmware-sources
+          STIMJIM_FW: firmware-sources/stimjim/firmware

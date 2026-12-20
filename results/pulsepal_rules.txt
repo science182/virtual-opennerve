@@ -1,0 +1,19 @@
+rule  1: ok
+rule  2: ok
+rule  3: ok
+rule  4: ok
+rule  5: ok
+rule  6: ok
+rule  7: ok
+rule  8: ok
+rule  9: ok
+rule 10: ok
+rule 11: ok
+rule 12: ok
+rule 13: ok
+rule 14: ok
+rule 15: ok
+rule 16: ok
+rule 17: ok
+rule 18: ok
+TTL edge to output: 17.6 to 27.2 us over 25 edge phases

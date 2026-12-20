@@ -59,10 +59,10 @@ def try_one(m, clean_fp, clean_warn):
             return {**m, "result": "does not compile"}
         env = {**os.environ, "PULSEPAL_FW": str(pathlib.Path(d)), "TMPDIR": d}
         try:
-            r = subprocess.run([sys.executable, str(HERE / "check_rules.py")], capture_output=True, text=True, env=env, timeout=900)
+            r = subprocess.run([sys.executable, str(HERE / "pulsepal_rules.py")], capture_output=True, text=True, env=env, timeout=900)
             broken = [x.split(":")[0].split()[1] for x in r.stdout.splitlines() if x.startswith("rule") and "BROKEN" in x]
             if len([x for x in r.stdout.splitlines() if x.startswith("rule")]) != 18: broken.append("crash")
-            fp = subprocess.run([sys.executable, str(HERE / "check_rules.py"), "fingerprint"], capture_output=True, text=True, env=env, timeout=900).stdout.strip()
+            fp = subprocess.run([sys.executable, str(HERE / "pulsepal_rules.py"), "fingerprint"], capture_output=True, text=True, env=env, timeout=900).stdout.strip()
         except subprocess.TimeoutExpired:
             broken, fp = ["hang"], "hang"
         tools = warnings(pathlib.Path(d) / [x for x in os.listdir(d) if x.startswith("pulsepal-")][0] / "src/sketch.cpp")
@@ -75,7 +75,7 @@ if __name__ == "__main__":
     every = candidates(pulsepal.FW)
     todo = random.Random(2026).sample(every, min(n, len(every)))
     clean = pulsepal.build()
-    clean_fp = subprocess.run([sys.executable, str(HERE / "check_rules.py"), "fingerprint"], capture_output=True, text=True).stdout.strip()
+    clean_fp = subprocess.run([sys.executable, str(HERE / "pulsepal_rules.py"), "fingerprint"], capture_output=True, text=True).stdout.strip()
     clean_warn = warnings(clean.parent / "src/sketch.cpp")
     print(f"{len(every)} possible edits; {len(todo)} planted; clean copy has {len(clean_warn)} warnings", flush=True)
     with concurrent.futures.ThreadPoolExecutor(8) as pool:

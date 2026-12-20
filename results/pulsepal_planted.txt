@@ -1,0 +1,52 @@
+1167 possible edits; 120 planted; clean copy has 23 warnings
+USBOps.ino:140:9: error: use of undeclared identifier 'customTrainTarget'; did you mean 'CustomTrainTarget'?
+  140 |     if (customTrainTarget[i] > 1) {customTrainTarget[i] = 0; allValid = 0;}
+      |         ^~~~~~~~~~~~~~~~~
+      |         CustomTrainTarget
+PulsePal.ino:413:9: note: 'CustomTrainTarget' declared here
+  413 | uint8_t CustomTrainTarget[4] = {0}; // If 0, custom times define start-times of pulses. If 1, custom times are start-times of bursts.
+      |         ^
+USBOps.ino:140:36: error: use of undeclared identifier 'customTrainTarget'; did you mean 'CustomTrainTarget'?
+  140 |     if (customTrainTarget[i] > 1) {customTrainTarget[i] = 0; allValid = 0;}
+      |                                    ^~~~~~~~~~~~~~~~~
+      |                                    CustomTrainTarget
+PulsePal.ino:413:9: note: 'CustomTrainTarget' declared here
+  413 | uint8_t CustomTrainTarget[4] = {0}; // If 0, custom times define start-times of pulses. If 1, custom times are start-times of bursts.
+      |         ^
+2 errors generated.
+USBOps.ino:982:46: error: use of undeclared identifier 'nPulses'
+  982 |   if ((trainID >= N_CUSTOM_PULSE_TRAINS) || (nPulses == 0) || (nPulses > MAX_CUSTOM_PULSES)) {
+      |                                              ^
+USBOps.ino:982:64: error: use of undeclared identifier 'nPulses'
+  982 |   if ((trainID >= N_CUSTOM_PULSE_TRAINS) || (nPulses == 0) || (nPulses > MAX_CUSTOM_PULSES)) {
+      |                                                                ^
+USBOps.ino:983:28: error: use of undeclared identifier 'nPulses'
+  983 |     discardBytes((uint64_t)nPulses * 6);
+      |                            ^
+USBOps.ino:1002:50: error: use of undeclared identifier 'nPulses'
+ 1002 |   PPUSB.readUint32Array(CustomPulseTimes[block], nPulses); // One block read for the times, and one for the voltages
+      |                                                  ^
+USBOps.ino:1003:48: error: use of undeclared identifier 'nPulses'
+ 1003 |   PPUSB.readUint16Array(CustomVoltages[block], nPulses);
+      |                                                ^
+USBOps.ino:1009:30: error: use of undeclared identifier 'nPulses'
+ 1009 |     for (uint32_t i = 0; i < nPulses; i++) {
+      |                              ^
+USBOps.ino:1014:31: error: use of undeclared identifier 'nPulses'
+ 1014 |   CustomTrainNpulses[block] = nPulses;
+      |                               ^
+7 errors generated.
+USBOps.ino:144:31: error: use of undeclared identifier 'phase2Duration'; did you mean 'phase1Duration'?
+  144 |     if (!requireNonZeroCycles(phase2Duration, i)) {allValid = 0;}
+      |                               ^~~~~~~~~~~~~~
+      |                               phase1Duration
+USBOps.ino:126:12: note: 'phase1Duration' declared here
+  126 |   uint8_t *phase1Duration = nextByte;     nextByte += sizeof(Phase1Duration);
+      |            ^
+1 error generated.
+compiled 117; change behaviour 48
+rules caught 45 of 48; tools caught 6 of 48
+missed:
+  Playback.ino:734 '||' -> '&&': if ((BurstDuration[channel] == 0) || (BurstInterval[channel] == 0)) {U
+  Playback.ino:330 number +1: StimulatingState = 1;
+  Playback.ino:125 '==' -> '!=': if ((IsBiphasic[channel] == 0) && (pulse + 1 < (int)CustomTrainNpulses

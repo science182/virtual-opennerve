@@ -40,3 +40,7 @@ Planted mistakes: 5 of 6 caught. The miss has no effect on the output. See `test
 ## How good are the checks?
 
 Planted single-line mistakes in the OpenNerve firmware, scored with the rules frozen first: 311 of 370 caught (84%) that compiled and changed behaviour, against 16 (4%) for `clang -Wall -Wextra` plus `clang --analyze`. On a second set of mistake types written afterwards: 258 of 377 (68%), tools 35 (9%). No false alarms: the fixed firmware breaks no rule in 10 of 10 runs. "Changed behaviour" was first judged on a sample of settings (up to 100 Hz, trains up to 20 s). A second, wider sample (100-2,000 Hz, trains of 20-300 s) re-checked every change judged "no effect": 4 of 495 did change the output, and are counted above as missed. It also showed that all 8 caught changes the first sample couldn't see are real changes, so none of the 569 catches is a false alarm. Scripts are in `audit/`.
+
+## Pulse Pal 3 (Sanworks), blind test
+
+18 rules written from Pulse Pal's documentation and committed before its firmware was read; firmware v22 then run unmodified on a simulated Teensy 4.1. All 18 hold. Trigger-to-output latency in simulation, 17.6-27.2 µs, matches Sanworks' bench measurement of 18-28 µs. Of 48 planted mistakes that change behaviour, the rules caught 45 (94%) and compiler warnings plus static analysis 6 (13%). Details: `other_devices/PULSEPAL_RESULTS.md`.

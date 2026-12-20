@@ -111,7 +111,9 @@ out = [[float(a), float(b)] for a, b in zip(r["t"], r["dac1"])]
 
 
 def caught(which, title, note, name):
-    rows = [x for x in csv.DictReader(open(HERE.parent / f"results/planted_{which}.csv")) if x["result"] != "does not compile" and x["changes_behaviour"] == "yes"]
+    wide = HERE.parent / "results/wide_fingerprint.csv"      # changes first judged 'no effect' that do change output at wider settings
+    late = {x["id"] for x in csv.DictReader(open(wide)) if x["half"] == which and x["changes_at_wide_settings"] == "yes"} if wide.exists() else set()
+    rows = [x for x in csv.DictReader(open(HERE.parent / f"results/planted_{which}.csv")) if x["result"] != "does not compile" and (x["changes_behaviour"] == "yes" or x["id"] in late)]
     kinds = sorted({x["kind"] for x in rows}, key=lambda k: np.mean([x["result"] == "caught" for x in rows if x["kind"] == k]))
     groups = [(k, [x for x in rows if x["kind"] == k]) for k in kinds] + [("ALL", rows)]
     fig, ax = plt.subplots(figsize=(7, 4.2))

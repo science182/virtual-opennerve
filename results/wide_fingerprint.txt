@@ -1,0 +1,4 @@
+final: 92 'no effect' misses re-checked; 2 do change output at wide settings
+new: 403 'no effect' misses re-checked; 2 do change output at wide settings
+quiet caught changes now visible: 8 of 8 [('2edfd79dde', True), ('c8ed0f70e0', True), ('ad38ecfb0e', True), ('836d60003a', True), ('e41174c213', True), ('f5f069d622', True), ('f206f66f94', True), ('355ef09c1a', True)]
+python audit/wide_fingerprint.py  909.35s user 159.82s system 129% cpu 13:44.45 total

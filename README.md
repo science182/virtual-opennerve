@@ -6,7 +6,7 @@ Runs real, unmodified firmware from open-source neural stimulators on simulated 
 
 | Device | Firmware | Result |
 |---|---|---|
-| OpenNerve Gen2 IPG (USC) | STM32, C | 16 + 7 rules; 11 predictions; rules caught 85% of planted mistakes vs 4% for compiler warnings + static analysis |
+| OpenNerve Gen2 IPG (USC) | STM32, C | 16 + 7 rules; 11 predictions; rules caught 84% of planted mistakes vs 4% for compiler warnings + static analysis |
 | MiniStiMo (Rice) | PSoC 4 BLE | settings lost on restart (issue #8) |
 | RodentDBS (Rice) | MSP430 | stuck pulse after a mistimed update (issue #8) |
 | Stimjim (Open Ephys) | RP2354B, two cores | blind test: 12 of 14 rules written beforehand hold |

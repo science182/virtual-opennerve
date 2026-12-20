@@ -295,6 +295,27 @@ def fingerprint():
     return repr(out)
 
 
+def fingerprint_wide():
+    """Like fingerprint(), but at the settings it skips: 100-2000 Hz, and trains of 20-300 s at low rates."""
+    import random
+    r, out = random.Random(2), []
+    for i in range(40):
+        s = Stimulator()
+        for key in ("SP02", "SP03", "SP05", "SP06", "SP09", "SP10", "SP13"):
+            low, high, _, step = VALUES[key]
+            s.set(key, low + step * r.randrange(round((high - low) / step) + 1))
+        if i % 2:
+            s.set("SP04", r.choice((101, 150, 250, 400, 500, 625, 800, 1000, 1250, 1500, 2000)))
+            s.set("SP07", 10); s.set("SP08", r.choice((0, 10)))
+        else:
+            s.set("SP04", r.choice((1, 2, 3)))
+            s.set("SP07", r.choice((30, 60, 120, 300))); s.set("SP08", r.choice((0, 30, 300)))
+        got = s.run(int(min(40000, 2.4 * s.get("SP04") * (s.get("SP07") + s.get("SP08")))))
+        out += [None if got is None else zlib.crc32(got.tobytes()), s.timer(), s.get("SP03"), s.get("SP04"), s.history()]
+        s.stop()
+    return repr(out)
+
+
 def _sanitized(main, *sources):
     exe = pathlib.Path(tempfile.mkdtemp(prefix="vnerve-")) / "check"
     inc = [HERE / "stubs", *[FW / q for q in ("App/Config", "App/Functions/Inc", "App/Inc", "App/Inc/DVT", "App/Bsp/Inc", "Core/Inc")]]
@@ -340,5 +361,8 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["fingerprint"]:
         import hashlib
         print(hashlib.sha256(fingerprint().encode()).hexdigest())
+    elif sys.argv[1:] == ["fingerprint-wide"]:
+        import hashlib
+        print(hashlib.sha256(fingerprint_wide().encode()).hexdigest())
     else:
         sys.exit(bool(check()))

@@ -1,0 +1,6 @@
+messages on the clean code: OpenNerve 156 in 5 files; Pulse Pal 439
+OpenNerve tune: 357 change behaviour; rules 308, usual tools 26, strict tools 80 (70 with a new message); strict tools caught 17 the rules missed; flagged 14 of 86 that change nothing seen
+OpenNerve final: 370 change behaviour; rules 311, usual tools 16, strict tools 70 (61 with a new message); strict tools caught 13 the rules missed; flagged 10 of 90 that change nothing seen
+OpenNerve new: 377 change behaviour; rules 258, usual tools 35, strict tools 65 (65 with a new message); strict tools caught 7 the rules missed; flagged 57 of 401 that change nothing seen
+Pulse Pal first: 94 change behaviour; rules 45, usual tools 11, strict tools 20 (16 with a new message); strict tools caught 10 the rules missed; flagged 1 of 23 that change nothing seen
+Pulse Pal fresh: 148 change behaviour; rules 135, usual tools 4, strict tools 17 (15 with a new message); strict tools caught 1 the rules missed; flagged 2 of 48 that change nothing seen

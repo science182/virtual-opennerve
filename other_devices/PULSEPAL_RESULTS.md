@@ -21,6 +21,8 @@
 - No false alarms: the simulation repeats exactly and the unchanged firmware breaks no rule, so each catch is a real difference. 4 of the 45 are ones the wider check doesn't see.
 - Most misses are in commands no rule covers: setting one parameter on all channels (op 91), the older set-everything command (op 73), settings files (op 90), and small commands.
 
+**Stricter tools (2026-12-21).** The tool scores in this file are for clang's usual settings. With nearly every check on, it catches 20 of these 94 (21%), 10 of them missed by the rules, and 17 of 148 (11%) on the new set below, 1 of them missed by the rules (`audit/stronger_tools.py`).
+
 ## Rules 19-37 and a new set of mistakes (2026-12-21)
 
 The correction above showed the gap, so 19 more rules were written from `PROTOCOL.md` for the commands rules 1-18 leave out, and committed (`caa006b`) before they were run (`PULSEPAL_RULES_EXTENSION.md`). **All 19 hold on the real firmware** (`results/pulsepal_rules2.txt`). They were then scored on 200 new random mistakes, leaving out the first 120, drawn after the rules and checks were committed (`pulsepal/plant_fresh.py`, seed 20261221). One edit was drawn twice, so 199 are different; 196 compiled and 148 change behaviour.

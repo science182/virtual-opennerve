@@ -114,11 +114,13 @@ def caught(which, title, note, name):
     wide = HERE.parent / "results/wide_fingerprint.csv"      # changes first judged 'no effect' that do change output at wider settings
     late = {x["id"] for x in csv.DictReader(open(wide)) if x["half"] == which and x["changes_at_wide_settings"] == "yes"} if wide.exists() else set()
     rows = [x for x in csv.DictReader(open(HERE.parent / f"results/planted_{which}.csv")) if x["result"] != "does not compile" and (x["changes_behaviour"] == "yes" or x["id"] in late)]
+    strict = {(x["file"], x["line"], x["new"]): x["strict"] for x in csv.DictReader(open(HERE.parent / "results/stronger_tools.csv")) if x["set"] == f"OpenNerve {which}"}
+    for x in rows: x["strict"] = strict[x["file"], x["line"], x["new"]]
     kinds = sorted({x["kind"] for x in rows}, key=lambda k: np.mean([x["result"] == "caught" for x in rows if x["kind"] == k]))
     groups = [(k, [x for x in rows if x["kind"] == k]) for k in kinds] + [("ALL", rows)]
     fig, ax = plt.subplots(figsize=(7, 4.2))
     for i, (kind, g) in enumerate(groups):
-        for field, color, dy, label in (("result", BLUE, 0.19, "safety rules"), ("tools", ORANGE, -0.19, "compiler warnings + static analysis")):
+        for field, color, dy, label in (("result", BLUE, 0.19, "safety rules"), ("strict", ORANGE, -0.19, "clang, nearly every check on")):
             n = sum(x[field] == "caught" for x in g)
             ax.barh(i + dy, 100 * n / len(g), 0.34, color=color, label=label if i == 0 else None)
             ax.text(100 * n / len(g) + 1, i + dy, f"{100 * n / len(g):.0f}%", va="center", fontsize=9, fontweight="bold" if kind == "ALL" else None)

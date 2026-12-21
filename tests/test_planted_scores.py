@@ -25,3 +25,13 @@ def test_pulsepal_fresh_score():
     rows = {(r["file"], r["line"], r["new"]): r for r in csv.DictReader(open(ROOT / "results/pulsepal_fresh.csv")) if r["result"] != "does not compile"}
     real = [r for r in rows.values() if r["changes_behaviour"] == "yes"]
     assert (len(rows), len(real), sum(r["result"] == "caught" for r in real), sum(bool(r["rules_1_18"]) for r in real), sum(r["tools"] == "caught" for r in real)) == (196, 148, 135, 63, 4)
+
+
+def test_strict_tool_scores():
+    rows = [r for r in csv.DictReader(open(ROOT / "results/stronger_tools.csv")) if r["real"] == "yes"]
+    got = {}
+    for s in dict.fromkeys(r["set"] for r in rows):
+        mine = [r for r in rows if r["set"] == s]
+        got[s] = (len(mine), sum(r["strict"] == "caught" for r in mine), sum("caught" in (r["strict"], r["result"]) for r in mine))
+    assert got == {"OpenNerve tune": (357, 80, 325), "OpenNerve final": (370, 70, 324), "OpenNerve new": (377, 65, 265),
+                   "Pulse Pal first": (94, 20, 55), "Pulse Pal fresh": (148, 17, 136)}

@@ -20,7 +20,8 @@ import fixes, plant, pulsepal                                                   
 KINDS = ["core", "cplusplus", "deadcode", "nullability", "optin", "security", "unix"]
 ALPHA = ["alpha.core", "alpha.clone", "alpha.cplusplus", "alpha.deadcode", "alpha.security", "alpha.unix"]
 FLAGS = (["-Weverything", "-fsyntax-only", "-ferror-limit=0"],
-         ["--analyze", "--analyzer-output", "text", "-Xclang", "-analyzer-checker=" + ",".join(KINDS + ALPHA)])
+         ["--analyze", "--analyzer-output", "text", "-Xclang", "-analyzer-checker=" + ",".join(KINDS + ALPHA),
+          "-Xclang", "-analyzer-config", "-Xclang", "aggressive-binary-operation-simplification=true"])   # the C++ iterator checks need this
 
 
 def says(base, src):

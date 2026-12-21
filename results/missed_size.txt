@@ -1,0 +1,40 @@
+39 looked at; 12 make no difference with two different electrodes
+final app_func_stimulation.c 71 | HAL_GPIO_WritePin(SRC1_GPIO_Port, SRC1_Pin, (connect)?GPIO_PIN_RESET:GPIO_PIN_RESET); | nothing
+final app_func_stimulation.c 181 | if (change.ch1 == true || newState.ch1 == false) { | nothing
+final app_func_stimulation.c 318 | uint32_t train_on_ms = pulseWave1.train_on_duration_us / 1001; | {'strength_mV': 2.0}
+final app_func_stimulation.c 325 | pulseWave1.ramp.rampDownDuration_us = ramp_down_duration_ms * 1001; | {'strength_mV': 711.0}
+final app_func_stimulation.c 329 | pulseWave1.ramp.rampUpStart_us = 1; | {'strength_mV': 1432.0}
+final app_func_stimulation.c 409 | HAL_GPIO_WritePin(STIM_SEL_CH1n_GPIO_Port, STIM_SEL_CH1n_Pin, (sel.sel_ch.ch1)?GPIO_PIN_SE | {'electrode_rows': 33}
+final app_func_stimulation.c 410 | HAL_GPIO_WritePin(STIM_SEL_CH2n_GPIO_Port, STIM_SEL_CH2n_Pin, (sel.sel_ch.ch2)?GPIO_PIN_SE | {'electrode_rows': 23}
+final app_func_stimulation.c 426 | HAL_GPIO_WritePin(SRC1_GPIO_Port, SRC1_Pin, (current_sources.src1)?GPIO_PIN_RESET:GPIO_PIN | {'electrode_rows': 157}
+final app_func_stimulation.c 430 | HAL_GPIO_WritePin(SNK3_GPIO_Port, SNK3_Pin, (current_sources.snk3)?GPIO_PIN_RESET:GPIO_PIN | {'electrode_rows': 32}
+final app_func_stimulation.c 432 | HAL_GPIO_WritePin(SNK5_GPIO_Port, SNK5_Pin, (current_sources.snk5)?GPIO_PIN_RESET:GPIO_PIN | {'electrode_rows': 42}
+final app_func_stimulation.c 485 | pulseWave1.ramp.timer_us = 1; | {'strength_mV': 1.0}
+final app_func_stimulation.c 522 | (removed) | {'electrode_rows': 47, 'timing_us': 249440.0}
+final app_func_stimulation.c 642 | if (curr_timer <= pulseWave1.train_on_duration_us && !pulseWave1.pause_output) { | nothing
+final app_func_stimulation.c 670 | uint32_t arr = __HAL_TIM_GET_AUTORELOAD(&HANDLE_PULSE1_TIM) - 1; | {'strength_mV': 1432.0}
+final app_func_stimulation.c 670 | uint32_t arr = __HAL_TIM_GET_AUTORELOAD(&HANDLE_PULSE1_TIM) + 2; | {'strength_mV': 2064.0}
+final app_func_stimulation.c 685 | ramp_amplitude = 1; | {'strength_mV': 1.0}
+final app_func_stimulation.c 685 | (removed) | {'strength_mV': 1474.0}
+final app_func_stimulation.c 689 | (removed) | {'strength_mV': 1474.0}
+final app_mode_therapy_session.c 195 | HAL_ERROR_CHECK(app_func_stim_dac_volt_set(1U, 0U)); | {'strength_mV': 1.0}
+final app_mode_impedance_test.c 49 | .snk1 = true, | nothing
+final app_mode_impedance_test.c 50 | .snk2 = true, | nothing
+final app_mode_impedance_test.c 51 | .snk3 = true, | nothing
+final app_mode_impedance_test.c 53 | .snk5 = true, | nothing
+final app_mode_impedance_test.c 211 | _Float64 present_max_amplitude_mA = impVoltage * impedance; | {'limit_mA': 4.5}
+final app_mode_impedance_test.c 214 | if (present_max_amplitude_mA == max_safe_amplitude_mA) { | nothing
+final app_mode_impedance_test.c 221 | (removed) | nothing
+new app_func_stimulation.c 520 | uint16_t switching_time = 0; | {'timing_us': 196608.0}
+new app_mode_therapy_session.c 71 | .trainOnDuration_ms = (uint16_t)(train_on_duration_s * 1000.0), | nothing
+new app_mode_impedance_test.c 185 | _Float64 impVoltageA = app_func_meas_imp_volt_calc(impVoltageBufferB, periodPoints, pulseP | {'impedance_pct': 9.09}
+new app_mode_impedance_test.c 185 | int impVoltageA = app_func_meas_imp_volt_calc(impVoltageBufferA, periodPoints, pulsePoints | {'impedance_pct': 0.56}
+new app_mode_impedance_test.c 186 | _Float64 impVoltageB = app_func_meas_imp_volt_calc(impVoltageBufferA, periodPoints, pulseP | {'impedance_pct': 9.09}
+new app_mode_impedance_test.c 186 | int impVoltageB = app_func_meas_imp_volt_calc(impVoltageBufferB, periodPoints, pulsePoints | {'impedance_pct': 0.56}
+new app_mode_impedance_test.c 187 | impVoltage = impVoltageB + impVoltageB; | {'impedance_pct': 9.09}
+new app_mode_impedance_test.c 187 | impVoltage = impVoltageA + impVoltageA; | {'impedance_pct': 9.09}
+new app_mode_impedance_test.c 189 | int impedance = app_func_meas_imp_calc(dacVoltage_mv, impVoltage); | {'impedance_pct': 0.25}
+new app_mode_impedance_test.c 200 | int max_safe_amplitude_mA = 0.0; | nothing
+new app_mode_impedance_test.c 221 | app_func_para_data_set((const uint8_t*)SPID_MAX_SAFE_AMPLITUDE, (uint8_t*)&max_safe_amplit | nothing
+new app_mode_impedance_test.c 222 | app_func_para_data_set((const uint8_t*)SPID_MIN_SAFE_IMPEDANCE, (uint8_t*)&max_safe_amplit | {'refused': 3, 'timing_us': 5869.0, 'may_start': 7}
+new app_func_measurement.c 160 | if (!(fabsf(delta) < 1e-12f)) | {'impedance_pct': 2.15}

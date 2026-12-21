@@ -1,0 +1,14 @@
+178 missed changes
+OpenNerve final: 59 missed; output 26, warning 16, order only 17, no difference seen 0
+    true/false {1: 10, 2: 1, 3: 4}
+    arithmetic {1: 3}
+    off by one {1: 7, 2: 6, 3: 4}
+    missing line {1: 4, 2: 9, 3: 8}
+    comparison {1: 2, 3: 1}
+OpenNerve new: 119 missed; output 13, warning 36, order only 70, no difference seen 0
+    inverted condition {1: 1, 2: 6, 3: 1}
+    swapped lines {1: 1, 2: 7, 3: 36}
+    repeated line {2: 22, 3: 29}
+    narrow type {1: 6}
+    wrong variable {1: 4, 3: 4}
+    wrong setting {1: 1, 2: 1}

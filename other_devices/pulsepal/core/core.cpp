@@ -108,7 +108,9 @@ static void advanceTo(uint64_t t) {
   }
 }
 void step(uint32_t ns) { advanceTo(now + ns); service(); }
-void idle() { if (inIsr) { step(10); return; } uint64_t n = nextEvent(); advanceTo(n > now ? n : now + 10); }
+// A polling loop that finds nothing. Never skips more than one timer period: with the timer stopped, jumping to the
+// next event would hide quiet time from firmware that measures it (discardUntilQuiet() after a comm failure).
+void idle() { if (inIsr) { step(10); return; } uint64_t n = std::min(nextEvent(), now + PERIOD); advanceTo(n > now ? n : now + 10); }
 }  // namespace sim
 
 using namespace sim;

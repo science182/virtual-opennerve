@@ -1,0 +1,81 @@
+65 scenarios; the clean copy run twice differs: strict False, loose False
+clean copy exit codes: ['0']
+wide_loose: 94 of 117 change behaviour; rules 45, tools 11
+wide_strict: 97 of 117 change behaviour; rules 45, tools 11
+caught by the rules but invisible here: 4
+missed USBOps.ino:196 '+' -> '-' loose=yes tools=missed | return (uint32_t)(((uint64_t)cycles + (usbTimeFactor / 2)) / usbTimeFa | op73 ok 1; op74 ok 1; op91 ok 1; op92 ok 1 (+19)
+missed USBOps.ino:817 '+' -> '-' loose=yes tools=missed | memcpy(&Phase1Voltage[channel], nextByte + channel*sizeof(Phase1Voltag | op92 ok 0; op92 bad 0; op92 ok 1; op92 bad 1 (+13)
+missed Playback.ino:404 missing line loose=yes tools=missed | LineTriggerEvent[y] = TRIGGER_EVENT_NONE; | param sync 0; param sync 1; param sync 2; param sync 3
+missed USBOps.ino:959 '++' -> '--' loose=yes tools=missed | for (byte i = 0; i < length; i++) { | small commands
+missed USBOps.ino:529 number +1 loose=no tools=missed | delayMicroseconds(10); | 
+missed USBOps.ino:580 missing line loose=yes tools=missed | confirmBit = sd.remove(currentSettingsFileNameChar); // 0 if there was | settings file 0; settings file 1; settings file 2
+missed Playback.ino:734 '||' -> '&&' loose=yes tools=missed | if ((BurstDuration[channel] == 0) || (BurstInterval[channel] == 0)) {U | op73 bad 0; op74 bad 0; op91 bad 0; op73 ok 1 (+23)
+missed Playback.ino:389 number +1 loose=yes tools=missed | for (int y = 0; y < 2; y++) { | param sync 1; param sync 3
+missed USBOps.ino:608 number +1 loose=yes tools=missed | PPUSB.writeByte(0); | cut short 2
+missed USBOps.ino:770 number +1 loose=yes tools=caught | digitalWriteDirect(InputLEDLines[1], HIGH); | cut short 0; cut short 1; cut short 2; cut short 3 (+1)
+missed USBOps.ino:161 '+' -> '-' loose=yes tools=missed | memcpy(timeArray + channel * sizeof(cycles), &cycles, sizeof(cycles)); | op92 bad 0; op92 bad 1; op92 bad 2; op92 bad 3
+missed USBOps.ino:464 number +1 loose=yes tools=missed | PPUSB.writeByte(0); | small commands
+missed Playback.ino:754 '+' -> '-' loose=yes tools=missed | if ((StimulusStatus[x] || PreStimulusStatus[x]) && (customTrainPlayID[ | custom trains 2
+missed USBOps.ino:329 number +1 loose=yes tools=missed | for (int x = 0; x < 4; x++) { // Read voltage parameters (2 byte integ | op73 ok 0; op73 bad 0; op73 ok 1; op73 bad 1 (+6)
+missed USBOps.ino:340 '++' -> '--' loose=yes tools=missed | for (int x = 0; x < 2; x++) { // Read 8 bytes that link trigger channe | op73 ok 0; op73 bad 0; op73 ok 1; op73 bad 1 (+6)
+missed Playback.ino:330 number +1 loose=no tools=missed | StimulatingState = 1; | 
+missed USBOps.ino:315 number +1 loose=yes tools=missed | PPUSB.writeByte(0); | cut short 0
+missed USBOps.ino:630 number +1 loose=yes tools=caught | case PARAM_TRIGGER_MODE: {memcpy(TriggerMode, values, 2);} break; | op91 ok 0; op91 bad 0; op91 ok 1; op91 bad 1 (+6)
+missed Playback.ino:125 '==' -> '!=' loose=yes tools=missed | if ((IsBiphasic[channel] == 0) && (pulse + 1 < (int)CustomTrainNpulses | op91 ok 0; op92 ok 0; op73 bad 0; op92 bad 0 (+19)
+missed USBOps.ino:346 missing line loose=yes tools=missed | TriggerMode[1] = *next++; | op73 ok 0; op73 bad 0; op73 ok 1; op73 ok 3 (+3)
+missed USBOps.ino:534 '++' -> '--' loose=yes tools=missed | for (int x = 0; x < 6; x++) { | small commands
+missed USBOps.ino:467 number +1 loose=yes tools=missed | myChannel = myChannel - 1; // Convert for zero-indexing | small commands
+missed USBOps.ino:957 '-' -> '+' loose=yes tools=missed | byte length = (usb_string_serial_number.bLength - 2) / 2; // UTF-16 ch | small commands
+missed USBOps.ino:810 '+' -> '-' loose=yes tools=missed | memcpy(&InterPhaseInterval[channel], nextByte + channel*sizeof(InterPh | op92 ok 0; op92 bad 0; op92 ok 1; op92 bad 1 (+13)
+missed USBOps.ino:467 '-' -> '+' loose=yes tools=missed | myChannel = myChannel - 1; // Convert for zero-indexing | small commands
+missed USBOps.ino:836 number +1 loose=yes tools=missed | for (int i = 0; i < 4; i++) { | op92 ok 0; op92 bad 0; op92 ok 1; op92 bad 1 (+14)
+missed USBOps.ino:527 missing line loose=yes tools=missed | inByte2 = PPUSB.readByte(); | small commands
+missed USBOps.ino:742 missing line loose=yes tools=missed | inByte2 = PPUSB.readByte(); // Seconds allowed for each of the test's  | small commands
+missed USBOps.ino:820 missing line loose=yes tools=missed | IsBiphasic[channel] = nextByte[channel]; nextByte += sizeof(IsBiphasic | op92 ok 0; op92 bad 0; op92 ok 1; op92 bad 1 (+14)
+missed Playback.ino:209 '<' -> '<=' loose=yes tools=missed | if (next < nBursts) { | op73 ok 1; op73 ok 3; custom trains 0
+missed USBOps.ino:836 '<' -> '<=' loose=yes tools=missed | for (int i = 0; i < 4; i++) { | op92 ok 0; op92 bad 0; op92 ok 1; op92 bad 1 (+14)
+missed USBOps.ino:698 '- 1' -> '- 2' loose=yes tools=missed | byte key[sizeof(FORMAT_SD_CARD_KEY) - 1]; | format card
+missed USBOps.ino:629 number +1 loose=yes tools=caught | case PARAM_CONTINUOUS_LOOP: {memcpy(ContinuousLoopMode, values, 4);} b | op91 ok 0; op91 bad 0; op91 ok 1; op91 bad 1 (+6)
+missed USBOps.ino:691 number +1 loose=yes tools=missed | PPUSB.writeByte(1); // Send confirm byte | small commands
+missed Playback.ino:754 '+ 1' -> '+ 2' loose=yes tools=missed | if ((StimulusStatus[x] || PreStimulusStatus[x]) && (customTrainPlayID[ | custom trains 0; custom trains 1
+missed USBOps.ino:483 '++' -> '--' loose=yes tools=missed | for (int i = 0; i < 16; i++) { | small commands
+missed USBOps.ino:145 number +1 loose=yes tools=missed | if ((isBiphasic[i] == 0) && !requireNonZeroCycles(interPulseInterval,  | op92 bad 0; op92 bad 4
+missed USBOps.ino:728 number +1 loose=yes tools=missed | PPUSB.writeByte(1); // Send confirm byte. Like every command, this one | small commands
+missed USBOps.ino:550 '||' -> '&&' loose=yes tools=caught | if ((settingsOp < 1) || (settingsOp > 3) || (settingsFileNameLength == | settings file 0; settings file 1; settings file 2
+missed USBOps.ino:634 '++' -> '--' loose=yes tools=missed | for (int iChan = 0; iChan < 4; iChan++) { | op91 ok 0; op91 bad 0; op91 ok 1; op91 bad 1 (+6)
+missed USBOps.ino:826 missing line loose=yes tools=missed | TriggerAddress[1][channel] = nextByte[channel + sizeof(TriggerAddress[ | op92 ok 0; op92 bad 0; op92 ok 1; op92 bad 1 (+12)
+missed USBOps.ino:767 missing line loose=no tools=missed | SerialReadStartTime = millis(); | 
+missed USBOps.ino:342 '++' -> '--' loose=yes tools=missed | TriggerAddress[x][y] = *next++; | op73 ok 0; op73 bad 0; op73 ok 1; op73 bad 1 (+6)
+missed USBOps.ino:77 '<=' -> '<' loose=yes tools=missed | if ((paramCode >= 1) && (paramCode <= PARAM_CONTINUOUS_LOOP)) { | op74 ok 0; op91 ok 0; op74 bad 0; op91 bad 0 (+16)
+missed USBOps.ino:762 '-' -> '+' loose=no tools=missed | if ((SerialCurrentTime - SerialReadStartTime) > 100) { // Time to flas | 
+missed USBOps.ino:684 missing line loose=yes tools=missed | inByte = PPUSB.readByte(); // Output channel, zero-indexed | small commands
+missed USBOps.ino:550 number +1 loose=yes tools=missed | if ((settingsOp < 1) || (settingsOp > 3) || (settingsFileNameLength == | settings file 0; settings file 1; settings file 2
+missed USBOps.ino:180 '<' -> '<=' loose=yes tools=missed | for (int i = 0; i < nTimes; i++) { | op92 ok 1; op92 bad 1; op92 ok 3; op92 bad 3
+missed USBOps.ino:634 '<' -> '<=' loose=yes tools=missed | for (int iChan = 0; iChan < 4; iChan++) { | op91 ok 0; op91 bad 0; op91 ok 1; op91 bad 1 (+6)
+missed USBOps.ino:571 missing line loose=yes tools=missed | validProgram = RestoreParametersFromSD(); | settings file 0; settings file 1; settings file 2; format card
+missed Playback.ino:249 number +1 loose=yes tools=missed | if ((CustomTrainID[channel] > 0) && (CustomTrainTarget[channel] == 1)) | op73 ok 0; op74 ok 0; op91 ok 0; op92 ok 0 (+29)
+missed USBOps.ino:614 number +1 loose=yes tools=caught | case PARAM_PHASE2_VOLTAGE: {memcpy(Phase2Voltage, values, 4 * 2);} bre | op91 ok 0; op91 bad 0; op91 ok 1; op91 bad 1 (+6)
+silent missed USBOps.ino:812 number +1 | memcpy(&InterPulseInterval[channel], nextByte + channel*sizeof(InterPulseInterva
+silent missed USBOps.ino:771 number +1 | FlashState = 0;
+silent missed Playback.ino:68 '<' -> '<=' | if (dacCode < 32768) {
+silent caught USBOps.ino:113 '>' -> '>=' | if (TriggerMode[i] > MAX_TRIGGER_MODE) {TriggerMode[i] = TRIGGER_MODE_NORMAL; al
+silent missed Playback.ino:660 missing line | NextPulseTransitionTime[x] = SystemTime + BurstInterval[x];
+silent missed USBOps.ino:963 number +1 | PPUSB.writeByte(0);
+silent caught USBOps.ino:368 number +1 | PPUSB.writeByte(0);
+silent missed USBOps.ino:650 'false' -> 'true' | paramSyncPending = false; // A set buffered earlier and never loaded is replaced
+silent missed Playback.ino:361 '==' -> '!=' | if (InputValues[x] == TriggerLevel) {
+silent missed Playback.ino:432 number +1 | KillChannel = 1;
+silent missed USBOps.ino:537 number +1 | for (int x = 6; x < 16; x++) {
+silent missed USBOps.ino:814 number +1 | memcpy(&BurstInterval[channel], nextByte + channel*sizeof(BurstInterval[0]), siz
+silent missed Playback.ino:789 'false' -> 'true' | return false;
+silent missed USBOps.ino:1000 missing line | CustomTrainNpulses[block] = 0;
+silent missed USBOps.ino:817 number +1 | memcpy(&Phase1Voltage[channel], nextByte + channel*sizeof(Phase1Voltage[0]), siz
+silent missed USBOps.ino:757 missing line | ClickerButtonState = 1;
+silent caught Playback.ino:708 missing line | SoftTriggerScheduled[outputChannel] = 0;
+silent caught Playback.ino:639 '==' -> '!=' | !((UsesBursts[x] == 1) && !pulseFitsInBurst(x)) && pulseFitsInTrain(x);
+silent missed Playback.ino:495 missing line | PulseStatus[x] = PULSE_IDLE;
+silent missed USBOps.ino:809 number +1 | memcpy(&Phase1Duration[channel], nextByte + channel*sizeof(Phase1Duration[0]), s
+silent missed USBOps.ino:5 number +1 | Copyright (C) 2026 Sanworks LLC, Rochester, NY, USA
+silent missed USBOps.ino:623 number +1 | case PARAM_LINK_TRIGGER1: {memcpy(TriggerAddress[0], values, 4);} break;
+silent missed USBOps.ino:504 number +1 | uint8_t fileBytes[SETTINGS_FILE_N_PARAM_BYTES + 1] = {0};
+silent missed Playback.ino:5 number +1 | Copyright (C) 2026 Sanworks LLC, Rochester, NY, USA

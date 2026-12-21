@@ -1,3 +1,4 @@
+SUPERSEDED 2026-12-21: 'change behaviour 48' is an undercount. See pulsepal_wide.txt (94; rules 45, tools 11).
 1167 possible edits; 120 planted; clean copy has 23 warnings
 USBOps.ino:140:9: error: use of undeclared identifier 'customTrainTarget'; did you mean 'CustomTrainTarget'?
   140 |     if (customTrainTarget[i] > 1) {customTrainTarget[i] = 0; allValid = 0;}

@@ -3,13 +3,14 @@
 Same edit generator as plant_pulsepal.py, leaving out the 120 edits of the first set. A mistake changes behaviour if
 audit/pulsepal_wide.py sees a difference (its 'loose' comparison) or a rule catches it. Rules 1-18 are also scored alone.
 Usage: python plant_fresh.py N"""
-import concurrent.futures, csv, os, pathlib, random, shutil, subprocess, sys, tempfile
+import concurrent.futures, csv, hashlib, json, os, pathlib, random, shutil, subprocess, sys, tempfile
 import pulsepal, plant_pulsepal as plant
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "audit"))
 import pulsepal_wide as wide
 SEED = 20261221
+SAVE = pathlib.Path(tempfile.gettempdir()) / "pulsepal-fresh-results"      # delete to start again
 
 
 def broken(script, n, env):
@@ -20,6 +21,13 @@ def broken(script, n, env):
 
 
 def one(m):
+    """One mistake's result, saved as soon as it is known, so an interrupted run carries on where it stopped."""
+    f = SAVE / (hashlib.sha256(repr((m["file"], m["line"], m["new"])).encode()).hexdigest()[:16] + ".json")
+    if not f.exists(): f.write_text(json.dumps(score(m)))
+    return json.loads(f.read_text())
+
+
+def score(m):
     with tempfile.TemporaryDirectory(prefix="pp-fresh-") as d:
         fw = pathlib.Path(d) / "PulsePal"; shutil.copytree(pulsepal.FW, fw)
         p = fw / m["file"]; lines = p.read_text().split("\n")
@@ -39,6 +47,7 @@ if __name__ == "__main__":
     old = {(m["file"], int(m["line"]), m["new"]) for m in csv.DictReader(open(ROOT / "results/pulsepal_planted.csv"))}
     left = [m for m in plant.candidates(pulsepal.FW) if (m["file"], m["line"], m["new"]) not in old]
     todo = random.Random(SEED).sample(left, int(sys.argv[1]))
+    SAVE.mkdir(exist_ok=True)
     exe = pulsepal.build(); CLEAN = wide.behave(exe); CLEAN_WARN = plant.warnings(exe.parent / "src/sketch.cpp")
     assert not wide.differ(CLEAN, wide.behave(exe))[0] and not broken("pulsepal_rules.py", 18, os.environ) and not broken("pulsepal_rules2.py", 19, os.environ)
     print(f"{len(left)} edits left; {len(todo)} planted, seed {SEED}", flush=True)

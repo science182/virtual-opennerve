@@ -134,7 +134,7 @@ def scripts():
 def behave(exe):
     out = {}
     for name, text in SCRIPTS.items():
-        try: r = pulsepal.run(text, exe, timeout=120)
+        try: r = pulsepal.run(text, exe, timeout=30)
         except subprocess.TimeoutExpired: out[name] = ("hang", [], []); continue
         ev = [x.split(" ", 2) for x in r.stdout.splitlines() if x[0] != "E"]
         out[name] = (r.returncode, [(k, int(t), rest[0] if rest else "") for k, t, *rest in ev])

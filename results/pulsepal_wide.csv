@@ -7,7 +7,7 @@ Playback.ino,404,missing line,              LineTriggerEvent[y] = TRIGGER_EVENT_
 Playback.ino,692,number +1,          if (((CustomTrainID[x] > 0) && (CustomTrainLoop[x] == 1)) ||,          if (((CustomTrainID[x] > 0) && (CustomTrainLoop[x] == 2)) ||,caught,16,yes,missed,yes,yes,op73 ok 0; op74 ok 0; op92 ok 0; op73 bad 0 (+30)
 USBOps.ino,959,'++' -> '--',    for (byte i = 0; i < length; i++) {,    for (byte i = 0; i < length; i--) {,missed,,no,missed,yes,yes,small commands
 USBOps.ino,529,number +1,          delayMicroseconds(10);,          delayMicroseconds(11);,missed,,no,missed,yes,no,
-USBOps.ino,935,missing line,    starts[x] = channelStartCount[x];,,caught,2 14,yes,missed,yes,yes,op73 ok 0; op74 ok 0; op91 ok 0; op92 ok 0 (+47)
+USBOps.ino,935,missing line,    starts[x] = channelStartCount[x];,,caught,2 14,yes,missed,yes,yes,op73 ok 0; op74 ok 0; op91 ok 0; op92 ok 0 (+52)
 USBOps.ino,771,number +1,        FlashState = 0;,        FlashState = 1;,missed,,no,missed,no,no,
 USBOps.ino,580,missing line,            confirmBit = sd.remove(currentSettingsFileNameChar); // 0 if there was no such file,,missed,,no,missed,yes,yes,settings file 0; settings file 1; settings file 2
 Playback.ino,734,'||' -> '&&',  if ((BurstDuration[channel] == 0) || (BurstInterval[channel] == 0)) {UsesBursts[channel] = false;} else {UsesBursts[channel] = true;},  if ((BurstDuration[channel] == 0) && (BurstInterval[channel] == 0)) {UsesBursts[channel] = false;} else {UsesBursts[channel] = true;},missed,,yes,missed,yes,yes,op73 bad 0; op74 bad 0; op91 bad 0; op73 ok 1 (+23)
@@ -29,9 +29,9 @@ USBOps.ino,387,missing line,             case PARAM_BURST_DURATION: {BurstDurati
 USBOps.ino,817,missing line,"  memcpy(&Phase1Voltage[channel], nextByte + channel*sizeof(Phase1Voltage[0]), sizeof(Phase1Voltage[0])); nextByte += sizeof(Phase1Voltage);",,caught,17,yes,missed,yes,yes,op92 ok 0; op92 bad 0; op92 ok 1; op92 bad 1 (+14)
 Playback.ino,330,number +1,       StimulatingState = 1;,       StimulatingState = 2;,missed,,yes,missed,yes,no,
 USBOps.ino,315,number +1,            PPUSB.writeByte(0);,            PPUSB.writeByte(1);,missed,,no,missed,yes,yes,cut short 0
-Playback.ino,357,'&&' -> '||',           if (triggerEdgeLatched(x) && (InputValues[x] == InputValuesLastCycle[x])) {,           if (triggerEdgeLatched(x) || (InputValues[x] == InputValuesLastCycle[x])) {,caught,2 6 13 14 17,yes,missed,yes,yes,op73 ok 0; op74 ok 0; op91 ok 0; op92 ok 0 (+48)
+Playback.ino,357,'&&' -> '||',           if (triggerEdgeLatched(x) && (InputValues[x] == InputValuesLastCycle[x])) {,           if (triggerEdgeLatched(x) || (InputValues[x] == InputValuesLastCycle[x])) {,caught,2 6 13 14 17,yes,missed,yes,yes,op73 ok 0; op74 ok 0; op91 ok 0; op92 ok 0 (+53)
 USBOps.ino,963,number +1,    PPUSB.writeByte(0);,    PPUSB.writeByte(1);,missed,,no,missed,no,no,
-USBOps.ino,910,number +1,"    PPUSB.writeByteArray(CustomTrainID, 4);","    PPUSB.writeByteArray(CustomTrainID, 5);",caught,9 10 17 18,yes,missed,yes,yes,op73 ok 0; op74 ok 0; op91 ok 0; op92 ok 0 (+48)
+USBOps.ino,910,number +1,"    PPUSB.writeByteArray(CustomTrainID, 4);","    PPUSB.writeByteArray(CustomTrainID, 5);",caught,9 10 17 18,yes,missed,yes,yes,op73 ok 0; op74 ok 0; op91 ok 0; op92 ok 0 (+53)
 USBOps.ino,131,'+' -> '-',  nextByte += sizeof(Phase1Voltage) + sizeof(Phase2Voltage) + sizeof(RestingVoltage); // Times and voltages use their full range,  nextByte += sizeof(Phase1Voltage) - sizeof(Phase2Voltage) + sizeof(RestingVoltage); // Times and voltages use their full range,caught,17,yes,missed,yes,yes,op92 ok 0; op92 bad 0; op92 ok 1; op92 bad 1 (+14)
 USBOps.ino,113,number +1,    if (TriggerMode[i] > MAX_TRIGGER_MODE) {TriggerMode[i] = TRIGGER_MODE_NORMAL; allValid = 0;},    if (TriggerMode[i] > MAX_TRIGGER_MODE) {TriggerMode[i] = TRIGGER_MODE_NORMAL; allValid = 1;},caught,10,yes,missed,yes,yes,op74 bad 0; op73 bad 2; op74 bad 2; op74 bad 4
 USBOps.ino,630,number +1,"             case PARAM_TRIGGER_MODE: {memcpy(TriggerMode, values, 2);} break;","             case PARAM_TRIGGER_MODE: {memcpy(TriggerMode, values, 3);} break;",missed,,no,caught,yes,yes,op91 ok 0; op91 bad 0; op91 ok 1; op91 bad 1 (+6)
@@ -70,7 +70,7 @@ Playback.ino,708,missing line,  SoftTriggerScheduled[outputChannel] = 0;,,caught
 Playback.ino,450,'||' -> '&&',            ) || SoftTriggered[x]) {,            ) && SoftTriggered[x]) {,caught,3 4 5 6 7 9 11 12 13 14 15 16 17,yes,missed,yes,yes,op73 ok 0; op74 ok 0; op91 ok 0; op92 ok 0 (+60)
 USBOps.ino,629,number +1,"             case PARAM_CONTINUOUS_LOOP: {memcpy(ContinuousLoopMode, values, 4);} break;","             case PARAM_CONTINUOUS_LOOP: {memcpy(ContinuousLoopMode, values, 5);} break;",missed,,no,caught,yes,yes,op91 ok 0; op91 bad 0; op91 ok 1; op91 bad 1 (+6)
 USBOps.ino,691,number +1,          PPUSB.writeByte(1); // Send confirm byte,          PPUSB.writeByte(2); // Send confirm byte,missed,,no,missed,yes,yes,small commands
-USBOps.ino,931,'++' -> '--',  for (int x = 0; x < 4; x++) {,  for (int x = 0; x < 4; x--) {,caught,2 14 18,yes,caught,yes,yes,op73 ok 0; op74 ok 0; op91 ok 0; op92 ok 0 (+47)
+USBOps.ino,931,'++' -> '--',  for (int x = 0; x < 4; x++) {,  for (int x = 0; x < 4; x--) {,caught,2 14 18,yes,caught,yes,yes,op73 ok 0; op74 ok 0; op91 ok 0; op92 ok 0 (+52)
 Playback.ino,754,'+ 1' -> '+ 2',    if ((StimulusStatus[x] || PreStimulusStatus[x]) && (customTrainPlayID[x] == train + 1) &&,    if ((StimulusStatus[x] || PreStimulusStatus[x]) && (customTrainPlayID[x] == train + 2) &&,missed,,no,missed,yes,yes,custom trains 0; custom trains 1
 USBOps.ino,982,'||' -> '&&',  if ((trainID >= N_CUSTOM_PULSE_TRAINS) || (nPulses == 0) || (nPulses > MAX_CUSTOM_PULSES)) {,  if ((trainID >= N_CUSTOM_PULSE_TRAINS) && (nPulses == 0) || (nPulses > MAX_CUSTOM_PULSES)) {,caught,15,yes,caught,yes,yes,custom trains 0; custom trains 1; custom trains 2
 USBOps.ino,483,'++' -> '--',          for (int i = 0; i < 16; i++) {,          for (int i = 0; i < 16; i--) {,missed,,no,missed,yes,yes,small commands
@@ -118,4 +118,4 @@ Playback.ino,95,number +1,  if ((IsBiphasic[channel] == 0) || (ContinuousLoopMod
 Playback.ino,368,missing line,           LineTriggerEvent[x] = TRIGGER_EVENT_LOW_TO_HIGH; // Low to high transition,,caught,6 13 14 17,yes,missed,yes,yes,op73 ok 0; op74 ok 0; op91 ok 0; op92 ok 0 (+46)
 Playback.ino,5,number +1,"Copyright (C) 2026 Sanworks LLC, Rochester, NY, USA","Copyright (C) 2027 Sanworks LLC, Rochester, NY, USA",missed,,no,missed,no,no,
 USBOps.ino,614,number +1,"             case PARAM_PHASE2_VOLTAGE: {memcpy(Phase2Voltage, values, 4 * 2);} break;","             case PARAM_PHASE2_VOLTAGE: {memcpy(Phase2Voltage, values, 5 * 2);} break;",missed,,no,caught,yes,yes,op91 ok 0; op91 bad 0; op91 ok 1; op91 bad 1 (+6)
-USBOps.ino,931,number +1,  for (int x = 0; x < 4; x++) {,  for (int x = 0; x < 5; x++) {,caught,2 14 18,yes,missed,yes,yes,op73 ok 0; op74 ok 0; op91 ok 0; op92 ok 0 (+47)
+USBOps.ino,931,number +1,  for (int x = 0; x < 4; x++) {,  for (int x = 0; x < 5; x++) {,caught,2 14 18,yes,missed,yes,yes,op73 ok 0; op74 ok 0; op91 ok 0; op92 ok 0 (+52)

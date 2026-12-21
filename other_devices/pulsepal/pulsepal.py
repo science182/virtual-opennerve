@@ -109,12 +109,12 @@ def build(fw=FW, out=None):
     return exe
 
 
-def run(script, exe=None, timeout=300):
+def run(script, exe=None, timeout=30):
     exe = exe or build()
     with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as f:
         f.write(script)
     try:
-        r = subprocess.run([str(exe), f.name], capture_output=True, text=True, timeout=timeout)
+        r = subprocess.run([str(exe), f.name], capture_output=True, text=True, errors="replace", timeout=timeout)   # a planted mistake can put any byte on the screen
     finally:
         os.unlink(f.name)
     return r

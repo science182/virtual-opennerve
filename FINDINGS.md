@@ -17,8 +17,9 @@
 | 9 | "High impedance" is never logged (the test current is derived from the limit it's compared with) | impedance test | rule `logged` |
 | 10 | Nerve-block mode: sine trains that stop part-way restart at the same phase, so charge can be uneven (worst case fully one-sided) | nerve-block timing | block rule `balance` |
 | 11 | Nerve-block mode: pulse and sine share one 2-byte I2C buffer; an update during the ~45 us transfer can give the pulse the sine's value (0.2 mA set, ~1.7 mA out in one case) | `bsp_sp_DAC80502_write_IT()` | block rule `updates` |
+| 12 | With ramp-up and ramp-down both 0, trains at some rates (5 Hz included) deliver one unpaired reversed pulse: 49 forward, 50 reversed. Near zero with the default ramps. Series capacitors are on every output. | `app_func_stim_stim1_cb()` | gap rule `one_sided_ramp`, `audit/train_balance.py` |
 
-Candidate fixes for each are in `firmware_check/fixes.py`. With all of them applied, the rules pass.
+Candidate fixes for each except 9 and 12 are in `firmware_check/fixes.py`. With all of them applied, the rules pass.
 
 **Telling finding 4 apart on a bench:** a cross-bus pair should still show a *reversed* blip, from the series capacitors discharging through the load, but it should be small and fading (about 18% of the pulse with 4 x 22 uF in series per output, at 1 mA, 500 us, 1 k), not a flat full-height phase like CH1/CH2.
 
@@ -40,6 +41,8 @@ Planted mistakes: 5 of 6 caught. The miss has no effect on the output. See `test
 ## How good are the checks?
 
 Planted single-line mistakes in the OpenNerve firmware, scored with the rules frozen first: 311 of 370 caught (84%) that compiled and changed behaviour, against 16 (4%) for `clang -Wall -Wextra` plus `clang --analyze`. On a second set of mistake types written afterwards: 258 of 377 (68%), tools 35 (9%). No false alarms: the fixed firmware breaks no rule in 10 of 10 runs. "Changed behaviour" was first judged on a sample of settings (up to 100 Hz, trains up to 20 s). A second, wider sample (100-2,000 Hz, trains of 20-300 s) re-checked every change judged "no effect": 4 of 495 did change the output, and are counted above as missed. It also showed that all 8 caught changes the first sample couldn't see are real changes, so none of the 569 catches is a false alarm. Scripts are in `audit/`.
+
+**What the misses were (2026-12-21).** The rules missed 178 mistakes across the two sets (59 + 119). For 87 only the order, number or length of internal steps changed, and for 52 a warning count or log did. 39 reach the output: 12 of those do nothing with two different electrodes, 8 are small (2 mV or 3% at most), and 19 are sizeable. Most of the 19 fall in three gaps: the first pulse, one-sided ramps, and resistors other than 500 and 2000 ohm. Six rules now cover such gaps (`firmware_check/gap_rules.py`). They were written after seeing the misses, so no score uses them. One of them led to prediction 12: with both ramps set to 0, a train can deliver one unpaired pulse.
 
 **Stricter tools (2026-12-21).** The tool scores above are for clang's usual settings. With nearly every clang warning and analyzer check on, experimental ones included, the tools catch 70 of 370 (19%) and 65 of 377 (17%). 13 and 7 of those are ones the rules missed, so using both catches 324 (88%) and 265 (70%). Details in `audit/README.md`.
 

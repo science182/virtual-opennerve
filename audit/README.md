@@ -27,3 +27,19 @@ Is the tools' low score just their settings? Runs clang with `-Weverything` and 
 - Not tested: cppcheck, commercial or MISRA checkers.
 
 About 11 minutes. Results in `results/stronger_tools.txt`, `.csv`.
+
+## `missed_reach.py`, `missed_size.py`, `train_balance.py` (2026-12-21)
+Many missed mistakes looked harmless, but nobody had checked. `missed_reach.py` (plan committed before its first run) sorts all 178 misses on the two scored OpenNerve sets by the most important thing that changed:
+
+| | Final | New types | Total |
+|---|---|---|---|
+| Reaches the output, a reading, a saved setting or whether therapy starts | 26 | 13 | 39 |
+| Only a warning count, settling or watchdog time, or the log | 16 | 36 | 52 |
+| Only the order, number or length of internal steps | 17 | 70 | 87 |
+
+- For repeated and swapped lines, 1 of 95 misses reaches the output, and that one does nothing with two different electrodes. That explains the 21-22% scores on those types.
+- `missed_size.py` (exploratory, written after that result) measures the 39 at 300 settings with two different electrodes: 12 do nothing there, 8 are small (2 mV or 3% at most), 19 are sizeable.
+- Every one still counts as missed. "Order only" doesn't prove harmless: states lasting microseconds and real parts are not modelled.
+- `train_balance.py` measures prediction 12.
+
+Results in `results/missed_*.csv`, `.txt` and `results/train_balance.*`.

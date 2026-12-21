@@ -19,3 +19,9 @@ def test_opennerve_scores():
         rows = [r for r in csv.DictReader(open(ROOT / f"results/planted_{half}.csv")) if r["result"] != "does not compile"]
         real = [r for r in rows if r["changes_behaviour"] == "yes" or r["id"] in wide]
         assert (len(real), sum(r["result"] == "caught" for r in real), sum(r["tools"] == "caught" for r in real)) == want
+
+
+def test_pulsepal_fresh_score():
+    rows = {(r["file"], r["line"], r["new"]): r for r in csv.DictReader(open(ROOT / "results/pulsepal_fresh.csv")) if r["result"] != "does not compile"}
+    real = [r for r in rows.values() if r["changes_behaviour"] == "yes"]
+    assert (len(rows), len(real), sum(r["result"] == "caught" for r in real), sum(bool(r["rules_1_18"]) for r in real), sum(r["tools"] == "caught" for r in real)) == (196, 148, 135, 63, 4)

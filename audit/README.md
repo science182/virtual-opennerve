@@ -6,3 +6,5 @@ The scoring fingerprint samples 1-100 Hz and trains up to 20 s. This re-checks, 
 
 ## `pulsepal_wide.py` (2026-12-21)
 The same question for Pulse Pal, where the first fingerprint sent only six kinds of command. Sends every command except op 86 to each of the 117 planted copies. Result (`results/pulsepal_wide.txt`, `.csv`): 94 change behaviour, not 48, so the rules' score is 45/94 (48%), not 45/48 (94%). Takes about 7 minutes. `results/pulsepal_planted.txt` keeps the original, superseded count.
+
+The same check also decides what counts as a change in `other_devices/pulsepal/plant_fresh.py`: 200 new mistakes, 148 that change behaviour, 135 caught by rules 1-37 (`results/pulsepal_fresh.txt`, `.csv`). About 40 minutes.

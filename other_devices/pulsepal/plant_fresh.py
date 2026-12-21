@@ -55,6 +55,8 @@ if __name__ == "__main__":
     cols = ["file", "line", "kind", "old", "new", "result", "rules_1_18", "rules_19_37", "changes_behaviour", "wide_strict", "wide_loose", "tools", "where"]
     with open(ROOT / "results/pulsepal_fresh.csv", "w", newline="") as f:
         w = csv.DictWriter(f, cols, restval=""); w.writeheader(); w.writerows(done)
+    done = list({(m["file"], m["line"], m["new"]): m for m in done}.values())      # the generator can make one edit two ways: count it once
+    print(f"{len(done)} different edits")
     ran = [m for m in done if m["result"] != "does not compile"]
     real = [m for m in ran if m["changes_behaviour"] == "yes"]
     print(f"compiled {len(ran)}; change behaviour {len(real)}")

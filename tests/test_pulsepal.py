@@ -12,7 +12,8 @@ pytestmark = pytest.mark.skipif(not (pulsepal.FW / "PulsePal.ino").exists(), rea
 
 if (pulsepal.FW / "PulsePal.ino").exists():
     import pulsepal_rules as r                                              # noqa: E402
-    RULES = r.RULES
+    import pulsepal_rules2                                                  # noqa: E402
+    RULES = r.RULES + pulsepal_rules2.RULES
 else:
     RULES = []
 

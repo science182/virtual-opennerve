@@ -10,7 +10,7 @@ Runs real, unmodified firmware from open-source neural stimulators on simulated 
 | MiniStiMo (Rice) | PSoC 4 BLE | settings lost on restart (issue #8) |
 | RodentDBS (Rice) | MSP430 | stuck pulse after a mistimed update (issue #8) |
 | Stimjim (Open Ephys) | RP2354B, two cores | blind test: 12 of 14 rules written beforehand hold |
-| Pulse Pal 3 (Sanworks) | Teensy 4.1, C++ | blind test: all 18 rules written beforehand hold; rules caught 48% of planted mistakes vs 12% for the tools; simulated trigger latency matches Sanworks' bench measurement |
+| Pulse Pal 3 (Sanworks) | Teensy 4.1, C++ | blind test: all 18 rules written beforehand hold; they caught 48% of planted mistakes vs 12% for the tools. With 19 more rules (not blind), 91% vs 3% on a new set; simulated trigger latency matches Sanworks' bench measurement |
 
 ## Quick start
 

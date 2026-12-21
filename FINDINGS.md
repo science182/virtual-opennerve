@@ -44,3 +44,5 @@ Planted single-line mistakes in the OpenNerve firmware, scored with the rules fr
 ## Pulse Pal 3 (Sanworks), blind test
 
 18 rules written from Pulse Pal's documentation and committed before its firmware was read; firmware v22 then run unmodified on a simulated Teensy 4.1. All 18 hold. Trigger-to-output latency in simulation, 17.6-27.2 µs, matches Sanworks' bench measurement of 18-28 µs. Of 94 planted mistakes that change behaviour, the rules caught 45 (48%) and compiler warnings plus static analysis 11 (12%). (An earlier version said 45 of 48, 94%: that count missed changes in commands the comparison never sent. Corrected 2026-12-21.) Details: `other_devices/PULSEPAL_RESULTS.md`.
+
+19 more rules, written on 2026-12-21 for the commands the first 18 leave out, also hold. They are not blind. On 148 new planted mistakes that change behaviour, all 37 rules together caught 135 (91%), the first 18 alone 63 (43%), and the tools 4 (3%).

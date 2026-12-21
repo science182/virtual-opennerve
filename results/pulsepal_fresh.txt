@@ -1,1 +1,20 @@
 1042 edits left; 200 planted, seed 20261221
+199 different edits
+compiled 196; change behaviour 148
+all: rules 1-37 135/148, rules 1-18 alone 63/148, tools 4/148
+Playback.ino: rules 1-37 42/53, rules 1-18 alone 33/53, tools 0/53
+USBOps.ino: rules 1-37 93/95, rules 1-18 alone 30/95, tools 4/95
+caught only by a hang or crash: []
+missed Playback.ino:238 number +1 tools=missed | if (CustomTrainLoop[channel] == 0) { | op91 ok 0; op74 bad 0; op73 ok 1; op92 ok 1
+missed Playback.ino:518 number +1 tools=missed | if (IsBiphasic[x] == 0) { | op92 ok 0; op73 bad 0; op91 bad 0; op92 bad 0
+missed Playback.ino:171 '+' -> '-' tools=missed | low = mid + 1; | op91 ok 0; op74 bad 0; op74 ok 1; op91 ok 1
+missed USBOps.ino:349 number +1 tools=missed | for (int x = 0; x < 4; x++) { | op73 ok 0; op73 bad 0; op73 ok 1; op73 bad 1
+missed Playback.ino:236 '==' -> '!=' tools=missed | if ((CustomTrainID[channel] > 0) && (CustomTrainTarget[channel] == 1) && | op74 bad 0; op73 ok 1; op74 ok 2; op73 ok 3
+missed Playback.ino:195 '- 1' -> '- 2' tools=missed | NextPulseTransitionTime[channel] = PulseTrainTimestamps[channel] + CustomPulseTi | op92 ok 1; op91 ok 3; param sync 2
+missed Playback.ino:503 '+' -> '-' tools=missed | NextBurstTransitionTime[x] = SystemTime + CustomPulseTimes[thisBlock][0]; | op73 ok 0; op74 ok 0; op91 ok 0; op92 ok 0
+missed USBOps.ino:859 '+' -> '-' tools=missed | memcpy(TriggerMode, syncedParamBuffer + PARAM_BUFFER_TRIGGER_MODE_OFFSET, sizeof | param sync 0; param sync 1; param sync 2; param sync 3
+missed Playback.ino:190 '-' -> '+' tools=missed | int next = firstCustomTimeFrom(block, CustomPulseTimeIndex[channel], SystemTime  | op91 ok 0; op73 ok 1; op92 ok 1; op74 bad 1
+missed Playback.ino:163 '>=' -> '>' tools=missed | if (CustomPulseTimes[block][first] >= elapsed) { | op91 bad 1
+missed Playback.ino:496 missing line tools=missed | PulseTrainTimestamps[x] = SystemTime; | op73 ok 0; op74 ok 0; op91 ok 0; op92 ok 0
+missed Playback.ino:69 '+' -> '-' tools=missed | uint32_t mirrored = 32768 + (32768 - (uint32_t)dacCode); | op73 ok 0; op91 ok 0; op73 ok 1; op74 ok 1
+missed Playback.ino:225 '+' -> '-' tools=missed | NextBurstTransitionTime[channel] = SystemTime + CustomPulseTimes[block][0]; | op91 bad 0; op73 ok 1; op92 bad 1; op74 ok 2

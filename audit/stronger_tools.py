@@ -54,9 +54,10 @@ def one(m):
     with tempfile.TemporaryDirectory(prefix="strict-") as d:
         d = pathlib.Path(d)
         if m["set"].startswith("OpenNerve"):
-            shutil.copytree(CLEAN, d, dirs_exist_ok=True)
+            copy = COPY[m["set"].split()[1]]
+            shutil.copytree(CLEAN[copy], d, dirs_exist_ok=True)
             edit(d / plant.FW_DIR / m["file"], m["edits"])
-            said, quiet = opennerve(d, m["file"]), QUIET[m["file"]]
+            said, quiet = opennerve(d, m["file"]), QUIET[copy, m["file"]]
         else:
             shutil.copytree(pulsepal.FW, d / "PulsePal")
             edit(d / "PulsePal" / m["file"], m["edits"])
@@ -65,16 +66,19 @@ def one(m):
     return {**m, "strict": "caught" if said != quiet else "missed", "strict_new": "yes" if new else "no", "says": " | ".join(new[:3])}
 
 
+COPY = {"tune": "fixes 1-7", "final": "fixes 1-7", "new": "fixes 1-8"}      # fix 8 was added after the first two sets were scored
+
+
 def saved(name): return [r for r in csv.DictReader(open(ROOT / f"results/{name}.csv")) if r["result"] != "does not compile"]
 
 
 def load():
     wide = {r["id"] for r in saved("wide_fingerprint") if r["changes_at_wide_settings"] == "yes"}
-    every = {m["id"]: m for m in plant.mistakes(CLEAN) + plant.new_mistakes(CLEAN)}
+    every = {c: {m["id"]: m for m in plant.mistakes(CLEAN[c]) + plant.new_mistakes(CLEAN[c])} for c in CLEAN}
     out = []
     for name in ("tune", "final", "new"):
         for r in saved(f"planted_{name}"):
-            m = every[r["id"]]
+            m = every[COPY[name]][r["id"]]
             assert (m["file"], str(m["line"]), m["new"]) == (r["file"], r["line"], r["new"])
             out.append({**r, "set": f"OpenNerve {name}", "edits": m.get("edits", {m["line"] - 1: m.get("text")}), "real": "yes" if r["changes_behaviour"] == "yes" or r["id"] in wide else "no"})
     for name in ("wide", "fresh"):
@@ -88,11 +92,11 @@ def load():
 
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory(prefix="strict-clean-") as d:
-        CLEAN = fixes.make_copy(d)
-        QUIET = {f: opennerve(CLEAN, f) for f in plant.SCOPE}
+        CLEAN = {f"fixes 1-{n}": fixes.make_copy(f"{d}/{n}", [k for k in fixes.FIXES if k <= n]) for n in (7, 8)}
+        QUIET = {(c, f): opennerve(CLEAN[c], f) for c in CLEAN for f in plant.SCOPE}
         QUIET["pulse"] = pulse(pulsepal.FW, d)
-        assert QUIET["pulse"] == pulse(pulsepal.FW, d) and all(opennerve(CLEAN, f) == QUIET[f] for f in plant.SCOPE), "not repeatable"
-        print("messages on the clean code: OpenNerve", sum(QUIET[f].total() for f in plant.SCOPE), "in", len(plant.SCOPE), "files; Pulse Pal", QUIET["pulse"].total(), flush=True)
+        assert QUIET["pulse"] == pulse(pulsepal.FW, d) and all(opennerve(CLEAN[c], f) == QUIET[c, f] for c in CLEAN for f in plant.SCOPE), "not repeatable"
+        print("messages on the clean code: OpenNerve", sum(QUIET["fixes 1-8", f].total() for f in plant.SCOPE), "in", len(plant.SCOPE), "files; Pulse Pal", QUIET["pulse"].total(), flush=True)
         todo = load()[::int(sys.argv[1]) if sys.argv[1:] else 1]
         with concurrent.futures.ThreadPoolExecutor(8) as pool: done = list(pool.map(one, todo))
     if not sys.argv[1:]:

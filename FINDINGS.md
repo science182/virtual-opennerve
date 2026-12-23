@@ -14,7 +14,7 @@
 | 6 | If ramp-up + ramp-down is longer than train-on, the ramp-down is skipped (37 of 110 settings fall >20% in one step) | train timing | rule `ramp` |
 | 7 | Every timestamped log entry writes one byte past a buffer (AddressSanitizer) | `app_func_logs.c:64` | rule `memory` |
 | 8 | A reading of exactly 0 ohms stores NaN as the max safe amplitude, which disables the cap once the log is cleared. Probably rare. | `app_mode_impedance_test.c` | rule `safe_limit` |
-| 9 | "High impedance" is never logged (the test current is derived from the limit it's compared with) | impedance test | rule `logged` |
+| 9 | "High impedance" is never logged (the test current is derived from the limit it's compared with) | impedance test | `tests/test_stimulation_findings.py` |
 | 10 | Nerve-block mode: sine trains that stop part-way restart at the same phase, so charge can be uneven (worst case fully one-sided) | nerve-block timing | block rule `balance` |
 | 11 | Nerve-block mode: pulse and sine share one 2-byte I2C buffer; an update during the ~45 us transfer can give the pulse the sine's value (0.2 mA set, ~1.7 mA out in one case) | `bsp_sp_DAC80502_write_IT()` | block rule `updates` |
 | 12 | With ramp-up and ramp-down both 0, trains at some rates (5 Hz included) deliver one unpaired reversed pulse: 49 forward, 50 reversed. Near zero with the default ramps. Series capacitors are on every output. | `app_func_stim_stim1_cb()` | gap rule `one_sided_ramp`, `audit/train_balance.py` |

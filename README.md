@@ -1,6 +1,6 @@
 # Virtual OpenNerve
 
-Runs real, unmodified firmware from open-source neural stimulators on simulated hardware, then checks it against written safety rules. It started as a simulated [OpenNerve](https://github.com/CARSSCenter/OpenNerve-Implantable-Pulse-Generator) IPG, so people without a board can develop against the real packet protocol. It has also been used on three other stimulators.
+Runs real, unmodified firmware from open-source neural stimulators on simulated hardware, then checks it against written safety rules. It started as a simulated [OpenNerve](https://github.com/CARSSCenter/OpenNerve-Implantable-Pulse-Generator) IPG, so people without a board can develop against the real packet protocol. It has also been used on four other stimulators.
 
 **Simulation only.** It never talks to a stimulator, and it is not evidence that anything is safe for use on animals or people. What it finds are predictions until a real board confirms them: see [FINDINGS.md](FINDINGS.md).
 
@@ -18,10 +18,10 @@ Runs real, unmodified firmware from open-source neural stimulators on simulated 
 pip install numpy pytest matplotlib
 ./fetch_firmware.sh                      # the exact firmware versions used, into ./firmware-sources
 OPENNERVE_FW=firmware-sources/OpenNerve-Implantable-Pulse-Generator OTHER_DEVICES=firmware-sources \
-  STIMJIM_FW=firmware-sources/stimjim/firmware python -m pytest
+  STIMJIM_FW=firmware-sources/stimjim/firmware PULSEPAL_FW=firmware-sources/PulsePal-Firmware python -m pytest
 ```
 
-No firmware is included here; each project keeps its own license. Tests whose firmware isn't found are skipped. A C compiler with AddressSanitizer is needed (clang or gcc).
+No firmware files are included here. The result tables and candidate fixes quote short lines from the firmware they test, and those lines stay under their project's license: OpenNerve is CC BY 4.0 (CARSS Center, USC), and Pulse Pal and RodentDBS are GPL-3.0. Everything else here is MIT. Tests whose firmware isn't found are skipped. A C compiler with AddressSanitizer is needed (clang or gcc).
 
 ## Simulated OpenNerve device
 
